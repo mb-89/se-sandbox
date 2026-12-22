@@ -1,6 +1,5 @@
 # Settings of the flow tool for this test project. The trial runs on the branch flow-trial.
 runner_base: flow-trial
-runner_budget_usd: 3
 batch: off
-max_workers: 1
-day_budget_usd: 5
+max_workers: 3
+day_budget_usd: 50
