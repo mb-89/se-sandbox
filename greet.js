@@ -2,8 +2,8 @@
 'use strict';
 const greet = (names, { loud = false } = {}) => {
   const list = [].concat(names).filter(Boolean);
-  const last = list.pop() || 'world';
-  const text = 'Hello, ' + (list.length ? list.join(', ') + ' and ' : '') + last;
+  const lastName = list.pop() || 'world';
+  const text = 'Hello, ' + (list.length ? list.join(', ') + ' and ' : '') + lastName;
   return loud ? text.toUpperCase() + '!' : text + '.';
 };
 module.exports = { greet };
