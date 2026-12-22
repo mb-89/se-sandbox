@@ -23,3 +23,8 @@ test("greets a name with an apostrophe as it is", () => {
   assert.equal(greet("O'Brien"), "Hello, O'Brien.");
   assert.equal(run("O'Brien"), "Hello, O'Brien.\n");
 });
+
+test('greets four names in one sentence, in the function and in the command', () => {
+  assert.equal(greet(['Ada', 'Ben', 'Cleo', 'Dan']), 'Hello, Ada, Ben, Cleo and Dan.');
+  assert.equal(run('Ada', 'Ben', 'Cleo', 'Dan'), 'Hello, Ada, Ben, Cleo and Dan.\n');
+});
