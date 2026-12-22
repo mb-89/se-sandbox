@@ -572,6 +572,10 @@ details.item .title, details.item .tag { overflow-wrap: anywhere; }
 .g-bar button { width: 44px; flex: none; font-size: 20px; line-height: 1; cursor: pointer; }
 .g-pick { flex: 1; min-width: 0; }
 .g-pick select { width: 100%; font-weight: 600; font-size: 16px; padding: 0 8px; }
+.g-title { margin: 12px 0 0; font-size: 19px; line-height: 1.25; }
+.gc-later { color: var(--warn); font-weight: 600; margin: 6px 0; }
+.gc-later[hidden] { display: none; }
+.gc-again { border-left: 3px solid var(--accent); padding-left: 12px; }
 .g-line { margin: 6px 0 0; font-size: 14px; }
 .g-keys { margin: 6px 0 0; font-size: 14px; }
 .g-keys p { margin: 6px 0; line-height: 1.9; }
@@ -611,14 +615,19 @@ details.item .title, details.item .tag { overflow-wrap: anywhere; }
 .gc-acts button[aria-disabled="true"] { opacity: .5; }
 .gc-full { margin-top: 10px; }
 .gc-over { display: none; }
+.gc-over p { flex: 1; min-width: 0; margin: 0; }
 .gc:not([data-done=""]) { padding: 6px 14px; border-style: dashed; color: var(--muted); }
 .gc:not([data-done=""]) > * { display: none; }
-.gc:not([data-done=""]) > .gc-over { display: block; margin: 0; }
-.g-foot { border-top: 1px solid var(--line); padding-top: 4px; }
+.gc:not([data-done=""]) > .gc-over { display: flex; gap: 12px; align-items: center; margin: 0; }
+.gc-over button, .g-foot { border-top: 1px solid var(--line); padding-top: 4px; }
 .g-foot button { min-height: 44px; font-weight: 600; text-align: left; }
 .g-foot button[data-group-act="bless"]:not(:disabled) { background: var(--ok); border-color: var(--ok); color: #fff; }
 @media (pointer: coarse) { .g-keys { display: none; } .gc:focus { outline: none; } }
 .sw-bar { position: sticky; top: var(--head-h, 0px); z-index: 1; background: var(--bg); padding: 6px 0 8px; border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+.sw-last { display: flex; gap: 12px; align-items: center; margin: 8px 0 0; color: var(--muted); }
+.sw-last[hidden] { display: none; }
+.sw-last span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.sw-last button { font: inherit; min-height: 40px; padding: 4px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); }
 .sw-top { margin: 0 0 6px; color: var(--muted); }
 .sw-top b { color: var(--fg); }
 #sw-acts { display: flex; flex-wrap: wrap; justify-content: flex-start; }
@@ -633,10 +642,12 @@ details.item .title, details.item .tag { overflow-wrap: anywhere; }
 #sw-reason label { display: block; color: var(--muted); font-size: 14px; }
 #sw-reason textarea { font-size: 16px; min-height: 80px; }
 @media (max-width: 600px) {
-  header { flex-wrap: wrap; gap: 8px; padding: 8px 12px; }
-  header .where { order: 5; flex-basis: 100%; white-space: normal; }
+  #tabs { gap: 0; padding: 6px 4px 0; }
+  #tabs button { flex: 1 1 auto; min-width: 0; padding: 8px 2px; font-size: clamp(14px, 4vw, 16px); overflow: hidden; text-overflow: clip; }
+  header { gap: 8px; padding: 6px 12px; }
+  header .where { flex: 1 1 auto; min-width: 0; white-space: normal; }
+  header .spacer { display: none; }
   main { padding: 8px 12px 32px; }
-  #tabs { padding: 6px 12px 0; }
   details.item > summary { flex-wrap: wrap; }
   details.item .title { min-width: 10em; }
   details.item .tag, details.item .repo { white-space: normal; }
@@ -651,7 +662,7 @@ details.item .title, details.item .tag { overflow-wrap: anywhere; }
   #menu .menu-body { min-width: 0; width: min(300px, calc(100vw - 24px)); }
 }
 </style>
-<meta name="flow-built" content="2026-12-22T11:20:06Z">
+<meta name="flow-built" content="2026-12-22T11:25:00Z">
 <script type="application/json" id="flow-manifest">{"name":"se-flow","version":"0.1.0","loader":1,"serve":{"run":["node","\u003cfile>","serve"],"protocol":"json-lines","request":{"id":"any","cmd":"string","args":["string"],"stdin":"string, optional"},"answer":{"id":"the request's","ok":"boolean","exit":"number","answer":"the --json answer","text":"the text answer","error":"the refusal"}},"commands":[{"name":"how","usage":"how \u003crole>","who":"everyone","says":"The role's steps, from this definition: what the dispatcher, the integrator, a worker or the person does.","json":true},{"name":"template","usage":"template \u003ckind>","who":"person, agent","says":"The template to fill, before any writing.","json":true},{"name":"new","usage":"new \u003ckind> \u003cfile>","who":"person, agent","says":"Checks it like the page form; refused with every missing field at once.","json":true},{"name":"pull","usage":"pull --as \u003crole>","who":"person, agent, runner","says":"The next card for that role and the chapters to deliver, or why there is none. For a review: its questions to the person first, then the choices the worker made.","json":true},{"name":"waiting","usage":"waiting","who":"person, dispatcher, integrator","says":"What waits for the person, most valuable first: each card's questions, then the choices the worker made. It only lists; the answers are the person's.","json":true},{"name":"claim","usage":"claim \u003ccard>","who":"agent","says":"A worker session claims its card once it runs: the act pull, as the runner's claim makes it. One that loses its claim ends.","json":true},{"name":"release","usage":"release \u003ccard>","who":"agent, integrator, person","says":"Ends a claim the tool cannot judge: your own when you stop, or with --owner that of a session you know has ended. A claim of a run that lives stays.","json":true},{"name":"end-dead-claims","usage":"end-dead-claims","who":"integrator, person","says":"One look at the claims: ends those of runs that GitHub says have ended, so their cards go back to the queue, and names those it cannot judge, such as a session's.","json":true},{"name":"round","usage":"round","who":"integrator","says":"One round of the integrator: ends the claims of runs and sessions that have ended, asks flow-next to start the runs and the merges, and answers with what only a session can do: the workers to start, the sessions to look at, and what to tell the person.","json":true},{"name":"propose","usage":"propose","who":"integrator","says":"What to start now: for each card a worker may pull, a session (it may need a person), the batch (a design that is not urgent) or either box, and the starts that follow. Above review_ceiling it holds the new designs back, says so in review.why, and names what to do instead; --lift leaves the mark out for one run, when the person asks for it.","json":true},{"name":"start","usage":"start","who":"integrator","says":"Start the runner for one card with an ask, and watch it until it runs or start_check_min passes: started, or why not.","json":true},{"name":"watch","usage":"watch","who":"integrator","says":"The state of a run of the runner, by its id or its ask: queued, starting, started, or how it ended (claim-lost, api-closed, sign-in-refused, budget-out, released, stopped, done).","json":true},{"name":"push","usage":"push \u003ccard> \u003cfile>","who":"person, agent, runner","says":"Checks the chapters of the target state; refused with every gap, and with every point of a refused hand-in or of the card before that is gone without an answer. A refused push leaves its points on the card.","json":true},{"name":"bless","usage":"bless \u003ccard>","who":"person","says":"Blesses what waits for the person; with --text, with changes. The comment is the record.","json":true},{"name":"send-back","usage":"send-back \u003ccard>","who":"person","says":"Sends back what waits for the person, with --text and the reason.","json":true},{"name":"park","usage":"park \u003ccard>","who":"person","says":"Parks a card that waits for the person, or unparks it with --off.","json":true},{"name":"urgent","usage":"urgent \u003ccard>","who":"person","says":"Marks a card urgent, or takes the mark off with --off.","json":true},{"name":"gate","usage":"gate --event \u003cfile>","who":"tool","says":"The gate on writes from outside: undoes a card write that fails its template, and says why.","json":false},{"name":"moves","usage":"moves \u003ccard>","who":"everyone","says":"Where the card stands, the moves open from there, and who may make each.","json":true},{"name":"why","usage":"why \u003ccard>","who":"everyone","says":"Which filter or key keeps the card from being pulled now.","json":true},{"name":"settings","usage":"settings","who":"everyone","says":"The settings and where each value comes from: the default or the project's own section.","json":true},{"name":"check","usage":"check \u003cfile>","who":"person, agent, runner","says":"The page's own checks on a card, before anyone writes it; every problem at once.","json":true},{"name":"flow","usage":"flow","who":"everyone","says":"This definition, as JSON.","json":true},{"name":"run","usage":"run","who":"runner","says":"One run of the runner for one card (--card): the claim, the sign-in, the agent's acknowledgement, the work, the hand-in. --dry-run says whether it would take the card and writes nothing. --stage watchdog ends the claims whose owner has ended, and names the ones it cannot judge.","json":true},{"name":"sweep","usage":"sweep","who":"runner","says":"The cards that are not urgent, in one batch at half the price; each answer is checked, and pushed as soon as it passes. --resume goes on with a sweep that ended before its cards did.","json":true},{"name":"setup","usage":"setup","who":"person","says":"Walks you through putting the runner into a project: the workflows, the labels, the Claude sign-in, the switch. --write writes what it names.","json":true},{"name":"platform","usage":"platform","who":"everyone","says":"Looks at each assumption about Claude Code, the Claude API and GitHub: holds, broken or not probed, with what to do. No session, no model call. It ends with an error when one is broken; --strict also when a probe could not run.","json":true},{"name":"manifest","usage":"manifest","who":"tool","says":"The file's manifest, as the loader contract asks: its name, version, commands and the serve protocol.","json":true},{"name":"serve","usage":"serve","who":"tool","says":"Answers requests as JSON lines on standard input and output, one request per line, with the same answers as --json. A project's loader runs it.","json":false},{"name":"mcp","usage":"mcp","who":"tool","says":"The tool as an MCP server on standard input and output: a project's .mcp.json names it, and its agents call the commands as tools. The person's acts are no tools there.","json":false}]}</script>
 <script>document.addEventListener('DOMContentLoaded',function(){var s='*'+'/';var c=[].slice.call(document.childNodes).reverse().filter(function(n){return n.nodeType===8&&n.data.indexOf(s)===0;})[0];if(c)(new Function(c.data.slice(2)))();});</script>
 </head>
@@ -672,7 +683,7 @@ details.item .title, details.item .tag { overflow-wrap: anywhere; }
   </details>
 </header>
 <nav id="tabs" role="tablist" aria-label="Views">
-  <button type="button" role="tab" data-tab="mvp" aria-selected="true">MVP</button>
+  <button type="button" role="tab" data-tab="mvp" aria-selected="true">Now</button>
   <button type="button" role="tab" data-tab="groups" aria-selected="false">Groups</button>
   <button type="button" role="tab" data-tab="queues" aria-selected="false">Queues</button>
   <button type="button" role="tab" data-tab="plan" aria-selected="false">Plan</button>
@@ -680,6 +691,7 @@ details.item .title, details.item .tag { overflow-wrap: anywhere; }
 <main>
   <div id="banner" role="status"></div>
   <div id="repo-errors"></div>
+  <p id="not-shown" class="repo-error" role="status" hidden></p>
   <div id="view-queues">
     <div id="q-list">
       <details id="needs-list" class="side-list" open hidden><summary>Stands still without you <span class="count">0</span></summary><ul id="needs"></ul></details>
@@ -690,7 +702,9 @@ details.item .title, details.item .tag { overflow-wrap: anywhere; }
     </div>
   </div>
   <div id="swipe" hidden>
+    <p id="sw-last" class="sw-last" role="status" hidden><span></span><button type="button" data-act="undo">Undo</button></p>
     <div id="sw-bar" class="sw-bar">
+      <p id="sw-front" class="sw-top"></p>
       <p class="sw-top"><b id="sw-part"></b> <span id="sw-prog"></span></p>
       <div id="sw-acts" class="buttons row-acts" role="group" aria-label="Answer the card">
         <button type="button" data-act="send-back" title="Send back needs a comment (Left arrow)">Send back</button><button type="button" data-act="park">Park</button><button type="button" data-act="comment" aria-expanded="false" aria-controls="sw-reason">Comment</button><button type="button" data-act="bless" title="Bless with a comment = bless with these changes (Right arrow)">Bless</button>
@@ -702,7 +716,7 @@ details.item .title, details.item .tag { overflow-wrap: anywhere; }
       </div>
     </div>
     <div id="sw-card" class="sw-card" data-card="">
-      <div class="sw-head"><p class="meta" id="sw-meta"></p><h2 id="sw-title"></h2></div>
+      <div class="sw-head"><p class="meta" id="sw-meta"></p><h2 id="sw-title"></h2><p id="sw-later" class="gc-later" hidden></p></div>
       <div class="sw-body" id="sw-body"></div>
     </div>
     <p id="sw-empty" class="meta" hidden>Nothing waits for you.</p>
@@ -713,6 +727,8 @@ details.item .title, details.item .tag { overflow-wrap: anywhere; }
       <span class="g-pick"><select id="g-pick" aria-label="The group"></select></span>
       <button type="button" id="g-next" aria-label="The next group">›</button>
     </div>
+    <h2 id="g-title" class="g-title"></h2>
+    <p id="g-front" class="g-line"></p>
     <p id="g-progress" class="meta g-line" role="status"></p>
     <p id="g-what" class="meta g-line"></p>
     <details class="meta g-keys"><summary>Keys</summary><p id="g-keys"></p></details>
@@ -808,7 +824,7 @@ details.item .title, details.item .tag { overflow-wrap: anywhere; }
     <h3>3. Serve it with GitHub Pages</h3>
     <p><b>The SE address.</b> SE publishes this page to <code>https://mb-89.github.io/SE/cockpit/</code> on each
        change in <code>main</code>. Open that address on your phone, set up the token there (chapter 1), and work
-       on the MVP tab.</p>
+       on the tab Now.</p>
     <p><b>Your own copy.</b> You can also serve the page from a GitHub repository of your own. Then you open it with an https address, also on
        your phone. The page holds no data: publishing it publishes no plan and no token.</p>
     <ol>
@@ -844,11 +860,11 @@ details.item .title, details.item .tag { overflow-wrap: anywhere; }
       <li><b>Every heading folds:</b> click a heading to fold or open it: a queue, a group in a queue (for example
           "Parked"), Blocked, Problems, and a repository in the Plan. The groups in the queues are open at each
           start; the page stores nothing about a fold.</li>
-      <li><b>Waiting for you:</b> "MVPs" comes first: the items of most value, ten by default (the setting "MVPs";
+      <li><b>Waiting for you:</b> "Most important" comes first: the items of most value, ten by default (the setting "Most important";
           0 turns the group off), design inputs and outputs mixed. The value of an item is the number of open cards
-          that wait on it, directly or through other cards, by <code>blocked_by</code> in their front matter. Ties go to
-          the shorter estimate (<code>estimate_min</code>), then to the longer wait. When you answer an MVP, the item of
-          next value fills the list from the bottom. An MVP is not listed again below.
+          that wait on it, by the "blocked by" links on GitHub. A card that waits for an open card itself stands below, under "Later". Ties go to
+          the shorter estimate (<code>estimate_min</code>), then to the longer wait. When you answer one, the item of
+          next value fills the list from the bottom. It is not listed again below.
           "Design inputs: bless the plan" holds what an agent wants to build. "Design outputs: bless the result"
           holds finished work. In an open item, the design input and the design output are each one fold group;
           the design input of a finished item, which you blessed before, is folded below the design output. "Parked" holds what you set aside. Its count is what the agents wait for, parked items included;
@@ -908,15 +924,15 @@ details.item .title, details.item .tag { overflow-wrap: anywhere; }
     <p>Each answer is one comment on the issue, then one label change. If the issue changed after you opened it,
        nothing is written and the new version shows; read it and answer again. Done work (a blessed design output, or closed
        after the merge) is not shown and not read, also not in the Plan. Each answered item shows who answered, and through which app, if any.</p>
-    <p><b>MVP</b> is the first tab, and the cockpit opens on it: it shows one card, the most important one now.
-       That is the first card in the MVPs order over every waiting card that is not parked; the parked ones come
-       last. Answer it, and the next one comes up. The card opens on its Bottom line; answer its lines there. The page
+    <p><b>Now</b> is the first tab, and the cockpit opens on it: it shows one card, the one that matters most now.
+       That is the first card in the order of "Most important" over every waiting card with no open blocker: the front. The line at the top counts
+       it. Then come the cards behind the front, each with the card it waits for, and the parked ones last. Answer it, and the next one comes up. The card opens on its Bottom line; answer its lines there. The page
        scrolls as any page, and the buttons Send back, Park, Comment and Bless float at the top. No move of a finger
        answers: up and down only scroll. Each button writes the same answer as the button of a queue row.
        <b>Comment</b> opens your comment as a speech bubble over the card; tap it again to close it. Bless with a
        comment blesses with these changes; Send back needs a comment, and opens the bubble without one. Bless waits
        while a line waits, and names it. Park on a parked card moves it to the end. The arrow keys Right and Left
-       bless and send back. MVP reads the comments only of the card on screen and the next one, and no dependency
+       bless and send back. Now reads the comments only of the card on screen and the next one, and no dependency
        links, so the phone spends little of the rate limit. <b>Queues</b> and <b>Plan</b> show everything else.</p>
     <p><b>Groups</b> shows all waiting cards of one group on one screen; the address <code>#view=groups</code> opens it.
        The group whose answers unlock most cards comes first. A card alone in its group stands with others of the same
@@ -930,6 +946,10 @@ details.item .title, details.item .tag { overflow-wrap: anywhere; }
        record per card. Untick a card to take it out. A card whose question waits is never in it. If a card changed
        after you read it, nothing is written for it, and its new text shows. The line at the top counts the cards that
        wait and those you answered today in this browser, and tells how long the rest takes at your pace.</p>
+    <p><b>Undo:</b> an answered card folds to one line with <b>Undo</b>. It works while the answer has not left
+       your device: for five seconds. After that the answer stands. <b>No network:</b> go on. Your answers and notes stay on this device and go out
+       when it is back, also if you close the page and open it again. The page opens with
+       no network only where its host serves the file <code>sw.js</code> beside it; else keep the tab open.</p>
   </section>
 
   <section data-chapter-body="problems" hidden>
@@ -1017,6 +1037,19 @@ details.item .title, details.item .tag { overflow-wrap: anywhere; }
   </section>
 </dialog>
 
+<dialog id="renew" aria-labelledby="renew-title">
+  <h2 id="renew-title">GitHub refused the token</h2>
+  <p>It has run out, or it was revoked. What you typed here stays.</p>
+  <ol>
+    <li>Open <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener noreferrer">your tokens on GitHub</a>, open the old one and tap <b>Regenerate token</b>. It keeps its repositories and its right "Issues: Read and write".</li>
+    <li>Copy the new token and paste it here.</li>
+  </ol>
+  <label for="r-token">New token</label>
+  <input id="r-token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
+  <p class="err" id="r-err"></p>
+  <div class="row"><button type="button" id="r-help">More help</button><button type="button" id="r-save">Go on</button></div>
+</dialog>
+
 <dialog id="settings" aria-labelledby="settings-title">
   <h2 id="settings-title">Settings</h2>
   <p class="meta">Kept in this browser's local storage. The token is set in the help.</p>
@@ -1030,7 +1063,7 @@ details.item .title, details.item .tag { overflow-wrap: anywhere; }
   <button type="button" id="s-clear">Clear cache</button>
   <label for="s-workers">Workers: at most this many packages in se:build at once</label>
   <input id="s-workers" type="number" min="1" step="1">
-  <label for="s-mvps">MVPs: this many items of most value at the top of "Waiting for you" (0: none)</label>
+  <label for="s-mvps">Most important: this many items of most value at the top of "Waiting for you" (0: none)</label>
   <input id="s-mvps" type="number" min="0" step="1">
   <label for="s-iter">Iteration</label>
   <select id="s-iter"></select>
@@ -1074,11 +1107,11 @@ details.item .title, details.item .tag { overflow-wrap: anywhere; }
 //                                                   seed { repo: { owner, name } }
 //   transition(state, act, role) -> the transition of flow.json, or a refusal that names the moves listed
 //
-// A step is { method, path, body?, save?, ok404?, unless?, or? }. `path` is below repos/<owner>/<name>/, and `{name.a.b}` in it
+// A step is { method, path, body?, save?, ok404?, unless?, or?, stop? }. `path` is below repos/<owner>/<name>/, and `{name.a.b}` in it
 // is the field a.b of the answer an earlier step saved as `name`. In a body, from('name.a.b') is that field; each string
 // there goes out as it is, for a card's text may hold braces of its own.
 // `unless(results)` skips the step when it answers true. `or` { when, answer }: the answer that stands for a refusal whose
-// text matches `when`.
+// text matches `when`. `stop(results)`: the refusal that ends the act once the step has run.
 //
 // The acts and their opts:
 //   create      { body, title?, role, kind?, plan? (a milestone's number) }       a new card: backlog, or ready when planned
@@ -1094,6 +1127,7 @@ details.item .title, details.item .tag { overflow-wrap: anywhere; }
 'use strict';
 const def = require('./definition.js');
 const B = require('./body.js');
+const R = require('./ref.js');
 const template = require('./template/index.js');
 const model = require('./model.js');
 const bless = require('./template/bless.js');
@@ -1143,7 +1177,8 @@ function transition(state, act, role, to) {
 
 // ---------- helpers ----------
 
-const SAFE_ID = /^[A-Za-z0-9][A-Za-z0-9.-]*$/;
+// An id that Git takes in the name of a branch.
+const SAFE_ID = /^(?!.*\.\.)(?!.*\.(?:lock)?$)[A-Za-z0-9][A-Za-z0-9.-]*$/;
 // The card's id: `id:` of the front matter, else the title's first word, else its number.
 function idOf(card) {
   const f = B.front(card.body).fields;
@@ -1170,7 +1205,12 @@ function relabel(n, add, remove) {
 // The labels of a claim that has ended or was handed in, and the old mark of a watchdog that worked by a clock.
 const claimLabels = (card) => [def.github.claim, def.github.suspect].filter((l) => (card.labels || []).includes(l));
 const comment = (n, text) => ({ method: 'POST', path: `issues/${n}/comments`, body: { body: Array.isArray(text) ? new Text([text[0], text[1]]) : text } });
-const numbersOf = (v) => list(v == null ? [] : v).map((x) => Number(String(x).replace(/^#/, ''))).filter((x) => Number.isInteger(x) && x > 0);
+const unsay = (id) => ({ method: 'DELETE', path: `issues/comments/${id}`, ok404: true });
+// How long a claim's label may come after its comment.
+const SETTLE = 120000;
+// The issues a field names, here or in another repository (src/ref.js), as their paths; a text that names none is refused.
+const issuesOf = (v) => list(v == null ? [] : v).flatMap((x) => String(x).split(/[\s,]+/)).filter(Boolean).map((x) => R.ref(x))
+  .map((r) => `${R.repoOf(r) ? `/repos/${R.repoOf(r)}/` : ''}issues/${R.numberOf(r)}`);
 
 // What the check of a hand-in finds: the gaps of the target state, and what it dropped (src/template/kept.js). opts:
 // { comments, earlier }. The sweep asks the same before it pushes.
@@ -1199,20 +1239,18 @@ const newLabels = (kind, to) => (kind === 'milestone' ? [def.github.milestone] :
 const ACTS = {
   create(card, o) {
     const kind = template.kindOf(o.body) || o.kind;
-    const plan = numbersOf(o.plan)[0] || null;
+    const plan = issuesOf(o.plan)[0];
     const t = transition(null, 'create', o.role, plan ? 'ready' : 'backlog');
     mustHaveNoGaps(template.gaps(o.body, t.to, { kind }), t.to);
     const title = o.title || (B.lines(o.body).find((l) => l.level === 1) || {}).name || '';
     if (!title.trim()) throw refuse('the card has no title', 'a line "# <id> <title>" after the front matter', 'write the title line, or give --title');
-    const steps = [{ method: 'POST', path: 'issues', body: { title: title.trim(), body: o.body, labels: newLabels(kind, t.to) }, save: 'new' }];
-    // A milestone depends on the cards it names; a planned card is one a milestone depends on.
-    if (kind === 'milestone') {
-      for (const b of numbersOf(B.front(o.body).fields.blocked_by)) {
-        steps.push({ method: 'GET', path: `issues/${b}`, save: 'b' + b });
-        steps.push({ method: 'POST', path: 'issues/{new.number}/dependencies/blocked_by', body: { issue_id: from(`b${b}.id`) } });
-      }
-    }
-    if (plan) steps.push({ method: 'POST', path: `issues/${plan}/dependencies/blocked_by`, body: { issue_id: from('new.id') } });
+    // A milestone depends on the cards it names; a planned card is one a milestone depends on. What the card names is
+    // read first: a name that leads nowhere writes no card.
+    const blockers = kind === 'milestone' ? issuesOf(B.front(o.body).fields.blocked_by) : [];
+    const steps = [...blockers, ...(plan ? [plan] : [])].map((path, i) => ({ method: 'GET', path, save: `named${i}` }));
+    steps.push({ method: 'POST', path: 'issues', body: { title: title.trim(), body: o.body, labels: newLabels(kind, t.to) }, save: 'new' });
+    blockers.forEach((b, i) => steps.push({ method: 'POST', path: 'issues/{new.number}/dependencies/blocked_by', body: { issue_id: from(`named${i}.id`) } }));
+    if (plan) steps.push({ method: 'POST', path: `${plan}/dependencies/blocked_by`, body: { issue_id: from('new.id') } });
     return { from: 'new', to: t.to, steps };
   },
 
@@ -1254,7 +1292,23 @@ const ACTS = {
     }
     // The comment names the claim's owner (src/owner.js). It comes before the label: a card that is claimed always has
     // the comment of its own claim. The runner's claim has the claim label too.
-    steps.push(comment(n, `Claimed by ${o.by || o.role} (${t.to}).${claimOwner.mark(o.owner)}`));
+    steps.push({ ...comment(n, `Claimed by ${o.by || o.role} (${t.to}).${claimOwner.mark(o.owner)}`), save: 'mine' });
+    // GitHub has no lock: two may claim at once, each from its own read. The first comment holds the card. Whoever finds
+    // an earlier claim that its read did not have, or one of a moment ago whose label is still to come, or a card that
+    // moved, takes its own comment away and writes no label.
+    const known = o.comments || [];
+    const ids = new Set(known.map((c) => c.id));
+    steps.push({ method: 'GET', path: `issues/${n}/comments?per_page=100&page=${Math.floor(known.length / 100) + 1}`, save: 'since' }, { method: 'GET', path: `issues/${n}`, save: 'now' });
+    const lost = (r) => {
+      const before = known.concat(r.since.filter((c) => !ids.has(c.id) && c.id < r.mine.id)).filter(answers.trusted);
+      const [last] = before.slice(-1);
+      const by = claimOwner.ownerOf(before);
+      const rival = before.some((c) => !ids.has(c.id) && claimOwner.isClaim(c)) || (last && claimOwner.isClaim(last) && Date.parse(r.mine.created_at) - Date.parse(last.created_at) < SETTLE);
+      if (rival && by !== o.owner) return `was claimed by ${by || 'somebody who is not named'}`;
+      const now = cardOf(r.now);
+      return now.state === (card.cut ? null : card.state) ? '' : `moved to ${now.open ? now.state || 'no one state' : 'closed'}`;
+    };
+    steps.push({ ...unsay('{mine.id}'), unless: (r) => !lost(r), stop: (r) => refuse(`#${n} ${lost(r)} at the same moment`, 'a card that nobody else moves', 'take another card; nothing but this claim was written, and it is gone again') });
     const runs = o.role === 'runner';
     steps.push(...relabel(n, [labelOf(t.to), runs ? def.github.claim : null], [labelOf(card.state), ...claimLabels(card).filter((l) => !runs || l !== def.github.claim)]));
     return { from: card.state, to: t.to, steps, branch: t.to === 'build' ? branchOf(card) : null };
@@ -1269,6 +1323,11 @@ const ACTS = {
     const n = card.number;
     if (o.claim !== undefined && !(require('./engine.js').held(card) && claimOwner.ownerOf(o.comments) === o.claim)) {
       throw refuse(`the claim of #${n} is not of ${o.claim || 'this hand-in'} any more`, 'the claim the work was done under', `node flow.html moves ${n} says where it stands`);
+    }
+    // A session holds what it claimed: a hand-in after its claim ended would end the claim, and take the place of the work, of the one that has the card now.
+    const holder = claimOwner.ownerOf(o.comments);
+    if (o.claim === undefined && o.owner && holder && holder !== o.owner) {
+      throw refuse(`the claim of #${n} is of ${holder}, not of ${o.owner}`, 'the claim the work was done under', `look whether ${holder} has ended; then node flow.html release ${n} --owner ${holder}, node flow.html claim ${n}, and push again`);
     }
     mustHaveNoGaps(handInGaps(card, body, t.to, { comments: o.comments }), t.to);
     if (body !== card.body) {
@@ -1315,8 +1374,8 @@ const ACTS = {
   plan(card, o) {
     const t = transition(card.state, 'plan', o.role);
     const steps = relabel(card.number, [labelOf(t.to)], [labelOf(card.state)]);
-    const m = numbersOf(o.milestone)[0];
-    if (m) steps.push({ method: 'GET', path: `issues/${card.number}`, save: 'self' }, { method: 'POST', path: `issues/${m}/dependencies/blocked_by`, body: { issue_id: from('self.id') } });
+    const m = issuesOf(o.milestone)[0];
+    if (m) steps.push({ method: 'GET', path: `issues/${card.number}`, save: 'self' }, { method: 'POST', path: `${m}/dependencies/blocked_by`, body: { issue_id: from('self.id') } });
     return { from: card.state, to: t.to, steps };
   },
   // A design that waits for the person is dropped by an answer, with its record; a ready card just goes.
@@ -1336,7 +1395,7 @@ const ACTS = {
   // the tool wrote it.
   pass(card, o) {
     const t = transition(card.state, 'pass', 'tool');
-    return { from: card.state, to: t.to, steps: [byTool(card, 'bless', o.text), ...relabel(card.number, [labelOf(t.to)], stateLabels(card))] };
+    return { from: card.state, to: t.to, steps: [byTool(card, 'bless', o.text), ...relabel(card.number, [labelOf(t.to)], gone(card, o))] };
   },
   merge(card, o) {
     const t = transition(card.state, 'merge', 'tool');
@@ -1344,12 +1403,13 @@ const ACTS = {
   },
   'merge fails'(card, o) {
     const t = transition(card.state, 'merge fails', 'tool');
-    return { from: card.state, to: t.to, steps: [byTool(card, 'send-back', o.text), ...relabel(card.number, [labelOf(t.to)], stateLabels(card))] };
+    return { from: card.state, to: t.to, steps: [byTool(card, 'send-back', o.text), ...relabel(card.number, [labelOf(t.to)], gone(card, o))] };
   },
   'merge waits'(card, o) {
     const t = transition(card.state, 'merge waits', 'tool');
     const text = `${merge.WAITS}${o.text}${o.detail ? `\n\n${o.detail}` : ''}${merge.headMark(o.head)}`;
-    return { from: card.state, to: t.to, steps: [comment(card.number, text), ...relabel(card.number, [labelOf(t.to)], stateLabels(card))] };
+    // A card that waits already keeps its label.
+    return { from: card.state, to: t.to, steps: [comment(card.number, text), ...(t.to === card.state ? relabel(card.number, [], o.unmark ? [labelOf('with-person')] : []) : relabel(card.number, [labelOf(t.to)], gone(card, o)))] };
   },
   // The claim ends: the card goes back where it was claimed from, with the caller's note and the labels it adds.
   'lease ends'(card, o) {
@@ -1373,6 +1433,8 @@ const ACTS = {
 
 // Every label of the state a card is in: an older card may have an older name of it.
 const stateLabels = (card) => def.states.find((s) => s.id === card.state).labels.filter((l) => card.labels.includes(l));
+// What a move of the tool takes off: the state, and its own mark with-person (`unmark`), which has had its answer.
+const gone = (card, o) => stateLabels(card).concat(o.unmark ? [labelOf('with-person')] : []);
 const byTool = (card, act, text) => comment(card.number, bless.record({ tab: 'output', act, by: 'tool', body: card.body, text }));
 
 // A person's answer: the comment is the record; the labels follow it.
@@ -1402,11 +1464,22 @@ function mark(card, id, o) {
   return { from: card.state, to: card.state, steps, mark: id, on: !o.off };
 }
 
+// The card in the state the act starts from: a move that was cut between its two labels goes on from the first one.
+function standing(card, act) {
+  if (card.state || card.kind !== 'card' || !ACTS_OF_MOVES.has(act)) return card;
+  const engine = require('./engine.js');
+  const t = engine.cutMoves(card).find((x) => x.act === act);
+  if (t) return { ...card, state: t.from, cut: true };
+  throw refuse(`#${card.number} is in two states, ${def.states.filter((s) => s.labels.some((l) => card.labels.includes(l))).map((s) => s.id).join(' and ')}: a move was cut short`, 'a card in one state', engine.cutText(card));
+}
+// The moves; an act of the tool alone finds its state itself.
+const ACTS_OF_MOVES = new Set(def.transitions.filter((t) => !t.by.every((r) => r === 'tool')).map((t) => t.act));
+
 function steps(card, act, opts = {}) {
   const f = ACTS[act];
   if (!f) throw refuse(`no act "${act}"`, `the acts are ${Object.keys(ACTS).join(', ')}`, 'node flow.html help');
   if (act !== 'create' && (!card || card.open === false)) throw refuse(`#${card && card.number} is closed`, 'an open card', 'reopen it first, or pick another card');
-  return f(card, opts);
+  return f(act === 'create' ? card : standing(card, act), opts);
 }
 
 // ---------- running the steps ----------
@@ -1437,11 +1510,15 @@ async function perform(list, request, seed) {
     try {
       answer = await request(s.method, fillPath(s.path, results), s.body === undefined ? undefined : fill(s.body, results));
     } catch (e) {
-      if (s.ok404 && e.status === 404) continue;
-      if (!s.or || !s.or.when.test(e.message)) throw e;
-      answer = s.or.answer;
+      if (!(s.ok404 && e.status === 404)) {
+        // A new card is there from its first step on: written again, it would be there twice.
+        if (results.new) e.message += `\n#${results.new.number} is written, and this link of it is not (${s.method} ${fillPath(s.path, results)}); remedy: do not write it again, add the link on GitHub`;
+        if (!s.or || !s.or.when.test(e.message)) throw e;
+        answer = s.or.answer;
+      }
     }
     if (s.save) results[s.save] = answer;
+    if (s.stop) throw s.stop(results);
   }
   return results;
 }
@@ -1972,6 +2049,7 @@ module.exports = {
 // integrator never claims for a worker; a worker that loses its claim ends.
 const act = require('../node/act.js');
 const { CARD } = require('../node/cli-args.js');
+const project = require('../node/project.js');
 
 module.exports = {
   name: 'claim',
@@ -1979,7 +2057,7 @@ module.exports = {
   async run(args) {
     const a = act.parse(args, { as: 'role', repo: 'owner/name', base: 'branch', 'dry-run': true, json: true });
     const n = act.numberOf(a._[0]);
-    const out = await act.run(n, 'pull', { role: act.roleOf(a), by: 'a worker session', base: a.base, dry: a['dry-run'] }, { repoName: a.repo });
+    const out = await act.run(n, 'pull', { role: act.roleOf(a), by: 'a worker session', base: a.base || project.effective().values.runner_base, dry: a['dry-run'] }, { repoName: a.repo });
     return act.report(out, a.json, 'Claimed');
   },
 };
@@ -2255,7 +2333,7 @@ module.exports = {
       return 0;
     }
     console.log(`${plan.short(c.ref)} ${c.title}: ${c.state == null ? 'in no state (two state labels)' : c.state}`);
-    if (!list.length) console.log('  No moves: it is at the end.');
+    if (!list.length) console.log(c.state == null ? `  A move was cut short; remedy: ${engine.cutText(c)}.` : '  No moves: it is at the end.');
     for (const m of list) {
       console.log(`  ${m.act}: -> ${m.to}, by ${m.by.join(', ')}${m.guard ? `; guard "${m.guard}" ${m.holds ? 'holds' : 'does not hold: ' + m.why}` : ''}${m.git ? `; Git: ${m.git}` : ''}`);
     }
@@ -2500,6 +2578,7 @@ module.exports = {
 // every gap. A build's push opens its pull request from the branch work/<id>.
 const act = require('../node/act.js');
 const { CARD, FILE } = require('../node/cli-args.js');
+const project = require('../node/project.js');
 
 module.exports = {
   name: 'push',
@@ -2508,7 +2587,7 @@ module.exports = {
     const a = act.parse(args, { as: 'role', repo: 'owner/name', base: 'branch', 'dry-run': true, json: true });
     const n = act.numberOf(a._[0]);
     const body = act.readFile(a._[1]);
-    const out = await act.run(n, 'push', { body, base: a.base, role: act.roleOf(a), dry: a['dry-run'] }, { repoName: a.repo });
+    const out = await act.run(n, 'push', { body, base: a.base || project.effective().values.runner_base, role: act.roleOf(a), dry: a['dry-run'] }, { repoName: a.repo });
     return act.report(out, a.json, 'Handed in');
   },
 };
@@ -3104,8 +3183,8 @@ const path = require('path');
 const { parseArgs } = require('util');
 const settingsOf = require('../node/runner/settings.js');
 const { real } = require('../node/runner/deps.js');
-const { repoOf } = require('../node/github-write.js');
 const rest = require('../node/runner/rest.js');
+const { repoOf, tokenOf } = require('../node/github-write.js');
 const { sweep } = require('../node/runner/sweep.js');
 
 module.exports = {
@@ -3131,7 +3210,7 @@ module.exports = {
       return Number(n);
     });
     if (!v.repo) v.repo = repoOf().full;
-    const token = process.env.GH_TOKEN || '';
+    const token = tokenOf(process.env);
     const deps = real();
     const r = await sweep({
       repo: v.repo, deps, settings: settingsOf.load(process.env, deps.settings()), out: path.resolve(v.out), door: v.door, dryRun: v['dry-run'],
@@ -3349,7 +3428,7 @@ const guards = {
     return bless.standsFor(c.body, c.answer) ? null : 'no bless comment fits its body as it stands; remedy: the person blesses the body again';
   },
   'output fits, checks pass': (c, ctx) => checked(ctx, 'fits', c, 'wait-output') || checked(ctx, 'checksPass', c, 'wait-output'),
-  'needs no person': (c) => (c.comments ? merge.needsPerson(c) || null : 'its comments are not read; remedy: read the card with its comments'),
+  'needs no person': (c) => (c.comments ? merge.judge(c).why || null : 'its comments are not read; remedy: read the card with its comments'),
   'a rework is left': (c) => (merge.tries(c.comments) < merge.TRIES ? null : `the tool sent it back ${merge.tries(c.comments)} times: the person says how it goes on`),
   // Holds when the card's own checks fail (SPEC R4.c): ctx.checks gives its problems.
   // Without ctx.checks, card A1's checks of the card in its state.
@@ -3425,7 +3504,18 @@ const claimedStates = new Set(transitions.filter((t) => t.act === 'lease ends').
 const claimedLabels = new Set([...claimedStates].map(card.labelOf));
 const held = (c) => c.claimed || c.labels.some((l) => claimedLabels.has(l));
 
-module.exports = { transitions, guards, moves, act, held, reworkPhase, claimedStates, claimedLabels };
+// A card in two states: a move writes its new label, then takes the old one off, and it was cut short in between. The
+// moves from one of the two states to the other, that somebody makes; the same move again ends it.
+function cutMoves(c) {
+  const both = def.states.filter((s) => s.labels.some((l) => c.labels.includes(l))).map((s) => s.id);
+  return transitions.filter((t) => t.from !== t.to && both.includes(t.from) && both.includes(t.to) && !t.by.every((r) => r === 'tool'));
+}
+const cutText = (c) => {
+  const acts = [...new Set(cutMoves(c).map((t) => t.act))];
+  return `${acts.length ? `run it again (${acts.join(' or ')}), or ` : ''}take one of the labels off on GitHub`;
+};
+
+module.exports = { transitions, guards, moves, act, cutMoves, cutText, held, reworkPhase, claimedStates, claimedLabels };
 
 },
 "./main.js": function (module, exports, require) {
@@ -3469,9 +3559,9 @@ module.exports = { make, LOADER, FILE, SERVER, toolName };
 
 },
 "./merge.js": function (module, exports, require) {
-// The merge of a card's output with no integrator (SPEC R5.c, R5.k): what a merge needs before the tool makes it. The job
+// The merge of a card's output with no integrator (SPEC R5.c, R5.o): what a merge needs before the tool makes it. The job
 // itself is src/node/runner/merge.js.
-//   - somebody said yes to the output: the person, or nobody has to (needsPerson);
+//   - somebody said yes to the output: the person, or nobody has to (judge);
 //   - the branch is at the commit the yes was for (blessedHead);
 //   - the check is green on the merge with the newest base. A conflict or a red check sends the card back for rework, at
 //     most TRIES times; then it waits for the person, with one sentence (waitsFor).
@@ -3481,7 +3571,6 @@ const answers = require('./answers.js');
 const bless = require('./template/bless.js');
 const checks = require('./template/checks.js');
 const def = require('./definition.js');
-const B = require('./body.js');
 
 // How often the tool sends an output back by itself before the person is asked.
 const TRIES = 2;
@@ -3493,23 +3582,75 @@ const ofPerson = (r) => !r.bad && !r.integrator && !byTool(r);
 const saysYes = (r) => r.act === 'bless' || r.act === 'bless-with-changes';
 const isBot = (c) => def.github.bots.includes((c.user || {}).login);
 
-// Why the output of a card needs the person's yes, or ''. It needs none (SE's DEC-U32 and DEC-U76) where the person
-// blessed the design with implementation_trivial: true in it, and the output went to plan: no line in it is a question, a
-// choice, a deviation, an open point, or anything but green. `card` with its comments.
-function needsPerson(card) {
-  const fields = B.front(card.body).fields;
-  if (String(fields.implementation_trivial).trim().toLowerCase() !== 'true') return 'its design is not marked implementation_trivial';
-  if (['page', 'spike'].includes(String(fields.kind || '').toLowerCase())) return `it is a ${fields.kind}, which the person looks at`;
-  if (card.marks.withPerson) return 'it has the mark with-person';
-  const mine = answers.records(card.comments).filter(ofPerson);
-  if (mine.some((r) => r.tab === 'output' && r.act === 'send-back')) return 'the person sent it back before';
-  const design = mine.filter((r) => r.tab === 'input').pop();
-  if (!design || !saysYes(design)) return 'no bless of the person covers its design';
-  if (!bless.standsFor(card.body, design)) return 'its design has changed since the person blessed it';
-  if (!checks.isWorkItem(card.body)) return 'it is no work item, so nothing says whether it went to plan';
+// ---------- what a person sees ----------
+
+const CODE = /\.(go|js|cjs|mjs|ts|py|sh)$/;
+// A quoted text of two words or more. Names, paths and formats are no text.
+const TEXT = /(["'`])(?:(?!\1)[^\\]|\\.)*?\p{L}{2,}[,.;:]? +(?:%\w|\p{L}{2,})(?:(?!\1)[^\\]|\\.)*?\1/u;
+// A text that goes over several lines: whether a changed line stands in it, no line says.
+const LONG = (whole) => /"""|'''/.test(whole) || whole.split('\n').some((l) => (l.match(/`/g) || []).length % 2);
+const glob = (p) => new RegExp(`^${p.replace(/\/$/, '/**').split(/(\*\*\/|\*\*|\*)/).map((x) => ({ '**/': '(?:.*/)?', '**': '.*', '*': '[^/]*' }[x] || x.replace(/[.+?^${}()|[\]\\]/g, '\\$&'))).join('')}$`);
+
+// What the person may see of a change: a sentence for each file, [] where nothing. `files`: [{ file, text: its changed lines,
+// whole: the file before and after }]. `setting` (visible): the paths a person sees, separated by spaces; one with ! before
+// it names what nobody sees; the last that fits counts. Every other file is judged by its text; in doubt it is seen.
+function visible(files, setting) {
+  const rules = String(setting || '').split(/\s+/).filter(Boolean).map((p) => ({ seen: !p.startsWith('!'), re: glob(p.replace(/^!/, '')) }));
+  return files.flatMap(({ file, text, whole }) => {
+    const rule = rules.filter((r) => r.re.test(file)).pop();
+    if (rule) return rule.seen ? [file] : [];
+    if (!CODE.test(file)) return [`${file} (no code, and nothing says whether a person sees it)`];
+    if (LONG(whole)) return [`${file} (it holds a text over several lines)`];
+    return text.split('\n').some((l) => TEXT.test(l.slice(1))) ? [`${file} (a text in it changed)`] : [];
+  });
+}
+
+// ---------- one rule ----------
+
+const MARKED = def.marks['with-person'].label;
+// Who set the mark with-person of a card: 'tool' or 'person'. `events`: the label events of the issue. The runner sets it
+// with the token of a workflow. A tool that wrote with the token of a person says so in a comment of the same minute. In
+// doubt it is the person's.
+function markedBy(card, events) {
+  const last = (events || []).filter((e) => e.event === 'labeled' && (e.label || {}).name === MARKED).pop();
+  if (!last) return 'person';
+  if (def.github.bots.includes((last.actor || {}).login)) return 'tool';
+  const near = (c) => Math.abs(Date.parse(c.created_at) - Date.parse(last.created_at)) < 60000;
+  return (card.comments || []).some((c) => answers.trusted(c) && near(c) && /^(Stopped|Released) by the/.test(c.body || '') && c.body.includes('with-person')) ? 'tool' : 'person';
+}
+
+const asks = (l) => l.kind === 'point' && !['deviations', 'choices'].includes(l.shape) && checks.colourOf(l) === 'r' && (l.shape !== 'open points' || l.needs === 'decision' || String(l.disp || '').trim().toLowerCase() === 'person');
+const word = (l) => `${l.id}: ${String(l.text || l.answer || l.evidence || l.question || '').replace(/\s+/g, ' ').trim().slice(0, 200)}`;
+
+// What happens to an output that waits, by one rule: { to, why, notes }.
+//   accept  its design has the yes of the person, each check of it is green, and nothing a person sees has changed
+//   back    a check that is not green, or no branch: a worker gets it back, once
+//   ask     the same once more: the person gets it, with why
+//   wait    it waits for the review of the person: a change they see, a question to them, their own mark with-person
+// The worker does not say so: `files` is the difference of the build. `notes`: what the worker did on its own (choices,
+// deviations, open points), a line each, for the record. `branch`: whether the card's branch is there. `marked`: markedBy.
+function judge(card, { files = null, visible: setting = '', branch = true, marked = 'person' } = {}) {
+  const wait = (why) => ({ to: 'wait', why, notes: [] });
+  if (card.marks.withPerson && marked !== 'tool') return wait('it has the mark with-person');
+  if (waitsFor(card.comments)) return wait('the tool asked the person about it');
+  if (!checks.isWorkItem(card.body)) return wait('it is no work item, so nothing says whether its checks are green');
   const { lines, loose } = checks.bottomLine(checks.workItem(card.body), 'implementation');
-  const off = lines.map((l) => l.id).concat(loose.map((l) => `a text under ${l.list}`));
-  return off.length ? `its output did not go to plan (${off.slice(0, 5).join(', ')})` : '';
+  const red = lines.filter((l) => l.kind !== 'point' && l.kind !== 'field' && !l.fact && l.met !== 'yes');
+  const bad = red.map((l) => `${l.id} is not green (${l.met || 'no answer'}: ${String(l.evidence || '').slice(0, 200)})`).concat(branch ? [] : ['it has no branch, so there is nothing to merge']);
+  if (bad.length) return { to: tries(card.comments) ? 'ask' : 'back', why: bad.join('; '), notes: [] };
+  const mine = answers.records(card.comments).filter(ofPerson);
+  if (mine.some((r) => r.tab === 'output' && r.act === 'send-back')) return wait('the person sent it back before');
+  const design = mine.filter((r) => r.tab === 'input').pop();
+  if (!design || !saysYes(design)) return wait('no bless of the person covers its design');
+  if (!bless.standsFor(card.body, design)) return wait('its design has changed since the person blessed it');
+  const questions = lines.filter(asks).map((l) => l.id).concat(loose.map((l) => `a text under ${l.list}`));
+  if (questions.length) return wait(`${questions.join(', ')} asks the person`);
+  if (!String(setting).trim()) return wait('the project does not say what a person sees (the setting visible)');
+  if (!files) return wait('only the merge looks at what it changes');
+  if (!files.length) return wait('it changes nothing, so the person says whether that is right');
+  const seen = visible(files, setting);
+  if (seen.length) return wait(`a person may see what it changes: ${seen.slice(0, 5).join(', ')}${seen.length > 5 ? ` and ${seen.length - 5} more` : ''}`);
+  return { to: 'accept', why: '', notes: lines.map(word) };
 }
 
 // ---------- the commit ----------
@@ -3527,7 +3668,12 @@ const REPORTED = /Branch `[^`\n]+` at `([0-9a-f]{7,40})`/g;
 function blessedHead(comments) {
   const all = (comments || []).filter(answers.trusted);
   const yes = answers.records(all).filter((r) => r.tab === 'output' && saysYes(r)).pop();
-  const before = (yes ? all.slice(0, all.indexOf(yes.c) + 1) : []).map((c) => String(c.body || '')).reverse();
+  return yes ? handedHead(all.slice(0, all.indexOf(yes.c) + 1)) : '';
+}
+
+// The commit the newest hand-in names, the same way.
+function handedHead(comments) {
+  const before = (comments || []).filter(answers.trusted).map((c) => String(c.body || '')).reverse();
   const marked = before.map((t) => HEAD.exec(t)).find(Boolean);
   if (marked) return marked[1];
   // A hand-in of an earlier version has no mark.
@@ -3556,7 +3702,7 @@ function waitsFor(comments) {
   return all[i].body.slice(WAITS.length).split('\n')[0].trim();
 }
 
-module.exports = { TRIES, WAITS, needsPerson, headMark, HEAD_OPEN, HEAD_CLOSE, blessedHead, tries, waitsFor };
+module.exports = { TRIES, WAITS, visible, markedBy, judge, headMark, HEAD_OPEN, HEAD_CLOSE, blessedHead, handedHead, tries, waitsFor };
 
 },
 "./model.js": function (module, exports, require) {
@@ -3627,6 +3773,8 @@ module.exports = { TIERS, frontValue, tierOf, modelOf, modelFor, higher, modelLa
 //   gate(event, io)             -> the gate's problems for one issue event (workflows/gate.yml)
 'use strict';
 const fs = require('fs');
+const def = require('../definition.js');
+const { trusted } = require('../answers.js');
 const acts = require('../acts.js');
 const template = require('../template/index.js');
 const kept = require('../template/kept.js');
@@ -3657,7 +3805,6 @@ function parse(args, flags) {
 const notAPerson = (env) => (env.CLAUDECODE ? 'a Claude Code session' : env.GITHUB_ACTIONS === 'true' ? 'a GitHub Actions run' : null);
 
 function roleOf(a, env = process.env) {
-  const def = require('../definition.js');
   const who = notAPerson(env);
   const role = a.as || (who ? 'agent' : 'person');
   if (!def.roles[role]) throw new Error(`no role "${role}"; expected one of ${Object.keys(def.roles).join(', ')}; remedy: --as <role>`);
@@ -3756,17 +3903,20 @@ const problemsOf = (body, state) => template.gaps(body, state || 'backlog');
 // The gate on writes from outside (a person on the web, a tool se-flow does not guard). For one issue event:
 // a failing new card is closed as not planned; a failing edit of the body goes back to the body before it, where
 // that one passed; one comment of the gate names the problems, and says so once the body passes again.
+// Events wait in a queue: the gate judges the card as it is now, and leaves a text newer than its event to that text's
+// own event. New is an issue that opens, or one that gets the label of a card; any other label moves a card that was there.
 async function gate(event, how = {}) {
   const { request } = io(how);
-  const issue = event.issue || {};
-  if (issue.state !== 'open' || issue.pull_request) return [];
+  const seen = event.issue || {};
+  const ours = (i) => i.state === 'open' && !i.pull_request && (acts.cardOf(i).state != null || template.kindOf(i.body) != null);
+  if (!ours(seen)) return [];
+  const n = seen.number;
+  const issue = await request('GET', `issues/${n}`);
+  if (!ours(issue) || issue.body !== seen.body) return [];
   const card = acts.cardOf(issue);
-  const isCard = card.state != null || template.kindOf(issue.body) != null;
-  if (!isCard) return [];
-  const n = issue.number;
   const problems = problemsOf(issue.body, card.state);
   let did = '';
-  const labelled = event.action === 'labeled' && event.label && event.label.name === acts.labelOf(card.state);
+  const labelled = event.action === 'labeled' && [def.github.card, def.github.milestone].includes((event.label || {}).name);
   if (problems.length && (event.action === 'opened' || labelled)) {
     await request('PATCH', `issues/${n}`, { state: 'closed', state_reason: 'not_planned' });
     did = 'The new card is closed as not planned: fix it and write it again.';
@@ -3777,7 +3927,7 @@ async function gate(event, how = {}) {
       did = 'The edit is undone: the body is back to the one before it, which passed.';
     } else did = 'The body before the edit failed too, so it stays.';
   }
-  const mine = (await comments(request, n)).filter((c) => String(c.body || '').startsWith(HEAD + ':'));
+  const mine = (await comments(request, n)).filter((c) => trusted(c) && String(c.body || '').startsWith(HEAD + ':'));
   const text = gateText(problems, did);
   if (mine.length && mine[mine.length - 1].body !== text) await request('PATCH', `issues/comments/${mine[mine.length - 1].id}`, { body: text });
   else if (!mine.length && problems.length) await request('POST', `issues/${n}/comments`, { body: text });
@@ -3961,8 +4111,9 @@ const LOST = /ECONNRESET|ECONNREFUSED|ECONNABORTED|ETIMEDOUT|EPIPE|EAI_AGAIN|ENO
 const UNSENT = /ECONNREFUSED|EAI_AGAIN|ENOTFOUND|ENETUNREACH|EHOSTUNREACH/i;
 
 const nap = (s) => new Promise((r) => setTimeout(r, s * 1000));
-// The longest wait for a rate limit: a job on GitHub Actions waits out the hour, a person at a terminal does not.
-const patience = () => (process.env.GITHUB_ACTIONS === 'true' ? 3600 : 60);
+// The longest wait for a rate limit: a job on GitHub Actions waits out the hour, with a minute for clocks that differ; a
+// person at a terminal does not.
+const patience = () => (process.env.GITHUB_ACTIONS === 'true' ? 3660 : 60);
 
 // A spend cap of the Claude API answers 429 too, and no wait of a job opens it.
 const CAPPED = /enforced_spend_limit_reached/;
@@ -4905,8 +5056,7 @@ const TABLE = [
   { id: 'cache-mode', says: 'cache-mode: none keeps a job from the cache of the repository.', leans: ['src/node/runner/workflows.js'], source: `${GH}actions/reference/workflows-and-actions/dependency-caching`, probe: reads(/enforced with scoped cache tokens/), broken: 'An agent may leave a cache that a later workflow of the project takes: read the page.' },
   { id: 'dev-file', says: 'The dev file answers with a flow.html that has the command the workflows call.', leans: ['src/node/runner/workflows.js', 'src/node/runner/setup.js', 'SE: .claude/agents/integrator.md'], source: workflows.DEV_URL, probe: devFile, broken: 'Every workflow of every project fails: look at the last run of the workflow pages.' },
   { id: 'programs', says: 'The programs the runner calls are on the machine: git, npm and sh.', leans: ['src/node/runner/git.js', 'src/node/runner/event.js', 'src/node/runner/run.js'], source: `${GH}actions/reference/runners/github-hosted-runners`, probe: programs, broken: 'Install the named program in a step before the runner\'s.' },
-  { id: 'checked-commit', says: 'A commit whose required checks passed on another branch may be pushed to the base directly.', leans: ['src/node/runner/merge.js'], source: `${GH}repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches`, probe: reads(/any commits must either be pushed to another branch and then merged or pushed directly to the protected branch/), broken: 'Each blessed output waits for the person to merge it: let merge.js merge by the pull request.' },
-  { id: 'merged-by-push', says: 'GitHub marks a pull request as merged when its commits reach the base by a push.', leans: ['src/node/runner/merge.js'], source: `${GH}pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/about-pull-request-merges`, probe: reads(/Pull requests merged indirectly are marked as `merged`/), broken: 'The pull requests of merged cards stay open: close them in merge.js.' },
+  { id: 'check-as-status', says: 'A rule of a branch does not count the check of a run started by workflow_dispatch, and counts a commit status that a workflow\'s token reports.', leans: ['src/node/runner/merge.js'], source: `${GH}pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks`, probe: reads(/they do not satisfy a required status check in a branch ruleset[\s\S]*you can create them with the `GITHUB_TOKEN` when the workflow has the `statuses: write` permission/), broken: 'Where main asks for a check, each blessed output waits for the person to merge it: read the page, and correct merge.js.' },
   // GitHub's API
   { id: 'github-api-version', says: 'GitHub still answers the version of its API that the tool names.', leans: ['src/node/door.js'], source: `${GH}rest/about-the-rest-api/api-versions`, probe: githubVersion, broken: 'Read what the next version changes, then raise GITHUB_VERSION in door.js.' },
   { id: 'quota-of-a-person', says: 'All sessions, tools and tokens of one person share one hourly quota of GitHub calls.', leans: ['src/node/github.js', 'src/node/door.js'], source: `${GH}rest/using-the-rest-api/rate-limits-for-the-rest-api`, probe: reads(/All of these requests count towards your personal rate limit of [\d,]+ requests per hour/), broken: 'Read the page: more sessions at once may be possible.' },
@@ -5066,6 +5216,7 @@ const { stands } = require('../stands.js');
 const { settled } = require('./runner/propose.js');
 const { going } = require('./runner/next.js');
 const merge = require('./runner/merge.js');
+const { judge } = require('../merge.js');
 const { WORKFLOWS } = require('./runner/workflows.js');
 
 const MIN = 60000;
@@ -5169,7 +5320,10 @@ async function round({ repo, ref = 'main', deps, gh, store, me, settings, lift =
     return { card: x.number, title: `worker ${repo}#${x.number}`, model, source_url: `https://github.com/${repo}`, permission_mode: 'auto', prompt: roles.workerPrompt(repo, { card: x.number, phase: x.phase, me }), why: x.why };
   });
 
+  // The outputs that the rule of the merge gives back to a worker: each is a paid run, so the person hears the number first.
+  const again = settings.merge === 'on' ? cards.filter((c) => c.state === 'wait-output' && !c.marks.parked && judge(c, { marked: 'tool' }).to === 'back').length : 0;
   const words = [
+    again ? `Up to ${again} output(s) with a check that is not green go back to a worker, at most ${settings.max_workers} (max_workers) at once.` : '',
     proposal.api.open ? '' : `The API takes no work now: ${proposal.api.why}.`,
     proposal.review.why ? `${proposal.review.held} design(s) held back: ${proposal.review.why}.` : '',
     ...cards.filter((c) => ['wait-output', 'done'].includes(c.state)).map((c) => { const t = stands(c, settings, now()); return t && `#${c.number}: ${t}`; }),
@@ -5249,8 +5403,9 @@ function reader(log) {
   return { report, line };
 }
 
-// Runs the agent to its end. `run.spawnImpl` replaces child_process.spawn in a test.
-function work({ prompt, tree, model, effort, budget, settings, turns, log, command = 'claude', spawnImpl = spawn }) {
+// Runs the agent to its end. `run.spawnImpl` replaces child_process.spawn in a test. A program the agent left may hold the
+// output open after the agent has ended: `grace` ms after its end nobody waits for it.
+function work({ prompt, tree, model, effort, budget, settings, turns, log, command = 'claude', spawnImpl = spawn, grace = 5000 }) {
   const { report, line } = reader(log);
   return new Promise((resolve) => {
     let child;
@@ -5260,6 +5415,9 @@ function work({ prompt, tree, model, effort, budget, settings, turns, log, comma
       resolve({ ended: false, crash: `${e.name}: ${e.message}`.slice(0, 2000) });
       return;
     }
+    // Whole signs only: a part of the output may end inside one.
+    const streams = [child.stdout, child.stderr].filter((s) => s && s.setEncoding);
+    for (const s of streams) s.setEncoding('utf8');
     let rest = '';
     // What the program says on its error stream goes on to the log; its last words name why it ended without a result.
     let said = '';
@@ -5271,11 +5429,17 @@ function work({ prompt, tree, model, effort, budget, settings, turns, log, comma
       parts.forEach(line);
     });
     child.on('error', (e) => resolve({ ...report, ended: false, crash: `${e.name}: ${e.message}`.slice(0, 2000) }));
-    child.on('close', (code) => {
+    let waits = null;
+    const end = (code) => {
+      clearTimeout(waits);
+      for (const s of streams) s.destroy();
       if (rest) line(rest);
+      rest = '';
       if (!report.ended) Object.assign(report, { exit: code, ...(said.trim() ? { said: said.trim().split('\n').pop().slice(0, 300) } : {}), ...(child.outOfTime ? { out_of_time: true } : {}) });
       resolve(report);
-    });
+    };
+    child.on('close', end);
+    child.on('exit', (code) => { waits = setTimeout(end, grace, code); });
   });
 }
 
@@ -5839,11 +6003,13 @@ function make({ mods = modules(), request = null, env = process.env } = {}) {
     // The claim ends (flow.json's "lease ends"): the card goes back where it was claimed from, with the runner's own
     // reason; with the mark with-person where a session or the person takes it next, and any labels the runner adds
     // (a tier). The newest answer in its comments says where it came from.
-    // `owner`: the owner the caller looked at. Where the claim is somebody else's by now, nothing is written (to: null).
+    // `owner`: the owner the caller looked at. Where the claim is somebody else's by now, or the card is closed, nothing is
+    // written (to: null).
     async release(repo, n, { withPerson = false, addLabels = [], note, owner } = {}) {
       const acts = need(mods, 'acts', 'src/acts.js', 'A3');
       const { request: rq, repo: r } = door(repo);
       const card = acts.cardOf(await rq('GET', `issues/${n}`));
+      if (!card.open) return { from: card.state, to: null };
       const comments = await act().comments(rq, n);
       if (owner !== undefined && !(need(mods, 'engine', 'src/engine.js', 'A2').held(card) && claimOwner.ownerOf(comments) === owner)) return { from: card.state, to: null };
       const plan = acts.steps(card, 'lease ends', {
@@ -6024,13 +6190,16 @@ function installAgent(run = spawnSync, env = process.env) {
   return r.status === 0 ? '' : `npm could not install Claude Code ${CLAUDE_CODE.version} (${r.error ? r.error.message : `exit ${r.status}`})`;
 }
 
-// A spawn that kills the agent after `minutes` (the work_minutes setting; the workflow's step limit before).
-function withDeadline(minutes, base = spawn) {
+// A spawn that ends the agent after `minutes` (the work_minutes setting; the workflow's step limit before): it is asked to
+// end, and killed `grace` ms later.
+function withDeadline(minutes, base = spawn, grace = 60000) {
   return (cmd, args, opts) => {
     const child = base(cmd, args, opts);
-    const timer = setTimeout(() => { child.outOfTime = true; try { child.kill('SIGTERM'); } catch (e) { /* gone */ } }, minutes * 60000);
-    if (timer.unref) timer.unref();
-    child.on('close', () => clearTimeout(timer));
+    const kill = (signal) => { try { child.kill(signal); } catch (e) { /* gone */ } };
+    const timers = [];
+    const after = (ms, f) => timers.push(setTimeout(f, ms).unref());
+    after(minutes * 60000, () => { child.outOfTime = true; kill('SIGTERM'); after(grace, () => kill('SIGKILL')); });
+    for (const end of ['exit', 'close']) child.on(end, () => timers.forEach(clearTimeout));
     return child;
   };
 }
@@ -6211,12 +6380,13 @@ module.exports = { BOT, BOT_EMAIL, withToken, git, tip, prepare, pack, take, pus
 
 },
 "./node/runner/merge.js": function (module, exports, require) {
-// The merge of the blessed outputs, with no integrator (SPEC R5.c, R5.k): the job of the workflow flow-merge. One look
+// The merge of the blessed outputs, with no integrator (SPEC R5.c, R5.o): the job of the workflow flow-merge. One look
 // takes the cards whose output has its yes, one after the other, until none is left:
-//   1. the merge of the blessed commit with the newest base is made here, by git, and goes up as the branch flow-merge/<n>;
+//   0. an output with no yes gets the tool's, where the one rule accepts it (src/merge.js judge), or goes back to a worker: the rule reads the difference;
+//   1. the newest base is merged into the card's branch here, by git;
 //   2. the check (runner_check) runs on exactly that commit;
-//   3. green: the base moves to that commit. GitHub takes such a push only while the base is where the merge began, so
-//      nothing untested gets in between; where the base has moved, it starts again at 1. Then the card closes;
+//   3. green: its pull request is merged, for that commit alone. Where the base has moved, it starts again at 1. A rule of
+//      the base that asks for a pull request or for the check holds for the tool as for everybody. Then the card closes;
 //   4. a yes with changes goes back for the changes. A conflict or a red check: the card goes back for rework with the reason, at most TRIES times; then it waits for
 //      the person (src/merge.js).
 // The job runs no code of the project and no agent: it reads commits as data. What GitHub does not answer changes nothing,
@@ -6226,17 +6396,17 @@ const acts = require('../../acts.js');
 const merge = require('../../merge.js');
 const answers = require('../../answers.js');
 const bless = require('../../template/bless.js');
-const { fromIssue } = require('../../card.js');
+const { fromIssue, unmarked } = require('../../card.js');
 const { again } = require('../door.js');
 const { git, withToken, BOT, BOT_EMAIL } = require('./git.js');
 
 const state = (id) => def.states.find((s) => s.id === id);
 const DONE = state('done').labels;
 const WAITS = state('wait-output').labels;
-// The branch a merge is checked on. It goes with the look.
-const TRIAL = 'flow-merge/';
 // How often one card starts again because the base moved, before the next look takes it.
 const MOVES = 5;
+// More changed files than this are not judged one by one.
+const MOST_FILES = 300;
 const POLL_S = 20;
 const CHECK_MIN = 120;
 // A look takes no new card after this long: GitHub ends a job after six hours.
@@ -6244,14 +6414,16 @@ const LOOK_MIN = 200;
 
 const plain = (x) => String(x).replace(/[^\w./:'() -]+/g, '?').slice(0, 300);
 const short = (sha) => sha.slice(0, 7);
-const isTrivial = (i) => /^implementation_trivial:\s*["']?true\b/im.test(i.body || '');
+// The label of a card that waits for its rework.
+const REWORK = def.states.find((s) => s.id === 'sent-back').labels[0];
 const labels = (i) => (i.labels || []).map((l) => l.name || l);
+const isDone = (i) => labels(i).some((l) => DONE.includes(l));
 
-// The open cards that may have a merge coming, oldest change first: those with the yes, and trivial ones that wait.
+// The open cards that may have a merge coming: those with the yes, and those that wait and may need none.
 async function candidates(gh, repo) {
   const lists = await Promise.all([...DONE, ...WAITS].map((l) => gh.api('GET', `repos/${repo}/issues?state=open&labels=${encodeURIComponent(`${def.github.card},${l}`)}&per_page=100`)));
   const by = new Map(lists.flat().filter((i) => i && !i.pull_request).map((i) => [i.number, i]));
-  return [...by.values()].filter((i) => labels(i).some((l) => DONE.includes(l)) || isTrivial(i));
+  return [...by.values()].filter((i) => isDone(i) || (WAITS.some((l) => labels(i).includes(l)) && !labels(i).includes(def.marks.parked.label)));
 }
 
 // ---------- git ----------
@@ -6269,23 +6441,50 @@ function repository(ctx) {
     fetch: () => remote(['fetch', '-q', '--prune', '--no-tags', target, '+refs/heads/*:refs/remotes/origin/*']),
     tip: (branch) => at(`refs/remotes/origin/${branch}`),
     holds: (commit, inside) => { try { run(['merge-base', '--is-ancestor', inside, commit]); return true; } catch (e) { if (e.fault) throw e; return false; } },
-    // The merge of `head` into `base`: { commit } or { conflicts: [files] }.
-    merge: (base, head, message) => {
+    // `into` with `from` merged into it: { commit } or { conflicts: [files] }.
+    merge: (into, from, message) => {
       let tree;
-      try { tree = run(['merge-tree', '--write-tree', '--name-only', '--no-messages', base, head]); } catch (e) {
+      try { tree = run(['merge-tree', '--write-tree', '--name-only', '--no-messages', into, from]); } catch (e) {
         if (e.status !== 1) throw e;
         return { conflicts: [...new Set(e.out.split('\n').slice(1).filter(Boolean))] };
       }
-      return { commit: run(['-c', `user.name=${BOT}`, '-c', `user.email=${BOT_EMAIL}`, 'commit-tree', tree, '-p', base, '-p', head, '-m', message]) };
+      return { commit: run(['-c', `user.name=${BOT}`, '-c', `user.email=${BOT_EMAIL}`, 'commit-tree', tree, '-p', into, '-p', from, '-m', message]) };
     },
-    push: (commit, branch, { force = false } = {}) => remote(['-c', 'core.hooksPath=/dev/null', 'push', '-q', ...(force ? ['--force'] : []), target, `${commit}:refs/heads/${branch}`]),
-    drop: (branch) => remote(['push', '-q', target, `:refs/heads/${branch}`]).catch(() => {}),
+    push: (commit, branch) => remote(['-c', 'core.hooksPath=/dev/null', 'push', '-q', target, `${commit}:refs/heads/${branch}`]),
+    first: (commit) => at(`${commit}^1`),
+    // Whether `tip` is `head` with nothing but the base merged in since, each time as git merges it.
+    onlyBase: (tip, head, base) => {
+      let c = tip;
+      for (let i = 0; i < 50 && !c.startsWith(head); i += 1) {
+        const [, into, from, more] = run(['rev-list', '--parents', '-n1', c]).split(' ');
+        if (!from || more) return false;
+        try { run(['merge-base', '--is-ancestor', from, base]); } catch (e) { if (e.fault) throw e; return false; }
+        let tree;
+        try { tree = run(['merge-tree', '--write-tree', '--no-messages', into, from]); } catch (e) { if (e.fault) throw e; return false; }
+        if (tree !== run(['rev-parse', `${c}^{tree}`])) return false;
+        c = into;
+      }
+      return c.startsWith(head);
+    },
+    // What `head` changes since it left the base: the files as src/merge.js `visible` reads them.
+    difference: (base, head) => {
+      const began = run(['merge-base', base, head]);
+      const names = run(['diff', '--name-only', '--no-renames', '-z', began, head]).split('\0').filter(Boolean);
+      if (names.length > MOST_FILES) return [{ file: `${names.length} files`, text: '', whole: '' }];
+      const show = (c, f) => { try { return run(['show', `${c}:${f}`]); } catch (e) { if (e.fault) throw e; return ''; } };
+      return names.map((file) => ({
+        file,
+        text: run(['diff', '--no-renames', '--no-ext-diff', '--no-textconv', '--no-color', '--text', '-U0', began, head, '--', file]).split('\n').slice(1).filter((l) => /^[+-]/.test(l) && !/^(\+\+\+|---) /.test(l)).join('\n'),
+        whole: `${show(began, file)}\n${show(head, file)}`,
+      }));
+    },
   };
 }
 
 // ---------- the check ----------
 
-// Runs the check on a branch, and waits for it: { green, url, failed }. `green` null: GitHub gave no verdict.
+// Runs the check on a branch, and waits for it: { green, url, passed, failed }: the jobs that were green, and those that were
+// not. `green` null: GitHub gave no verdict on this commit.
 async function check(ctx, branch, commit) {
   const { gh, settings } = ctx;
   const answer = await gh.dispatch(settings.runner_check, branch, {});
@@ -6298,9 +6497,11 @@ async function check(ctx, branch, commit) {
     } catch (e) { if (!e.passing) throw e; }
     if (r) id = r.id;
     if (r && r.status === 'completed') {
-      const green = r.conclusion === 'success' ? true : r.conclusion === 'failure' ? false : null;
-      const failed = green === false ? (await gh.jobs(r.id)).filter((j) => j.conclusion === 'failure').map((j) => `${j.name}: ${(j.steps || []).filter((s) => s.conclusion === 'failure').map((s) => s.name).join(', ') || 'failed'}`) : [];
-      return { green, url: r.html_url || '', failed: failed.map(plain), said: r.conclusion };
+      const other = r.head_sha && r.head_sha !== commit;
+      const green = other ? null : r.conclusion === 'success' ? true : r.conclusion === 'failure' ? false : null;
+      const jobs = await gh.jobs(r.id);
+      const failed = green === false ? jobs.filter((j) => j.conclusion === 'failure').map((j) => `${j.name}: ${(j.steps || []).filter((s) => s.conclusion === 'failure').map((s) => s.name).join(', ') || 'failed'}`) : [];
+      return { green, url: r.html_url || '', failed: failed.map(plain), passed: jobs.filter((j) => j.conclusion === 'success').map((j) => j.name), said: other ? 'it ran on another commit' : r.conclusion };
     }
     if (ctx.now() >= until) return { green: null, url: (r || {}).html_url || '', failed: [], said: `no end after ${CHECK_MIN} min` };
     await ctx.sleep(POLL_S * 1000);
@@ -6312,24 +6513,57 @@ async function check(ctx, branch, commit) {
 const read = async (ctx, n) => fromIssue(await ctx.gh.issue(n), { comments: await ctx.gh.comments(n) });
 const act = (ctx, card, name, o) => acts.perform(acts.steps(card, name, o).steps, ctx.request);
 
+// The label events of a card, oldest first.
+async function events(ctx, n) {
+  const out = [];
+  for (let page = 1; ; page += 1) {
+    const got = (await ctx.gh.api('GET', `repos/${ctx.repo}/issues/${n}/events?per_page=100&page=${page}`)) || [];
+    out.push(...got);
+    if (got.length < 100) return out;
+  }
+}
+
 // One card: true where something has changed on it.
 async function one(ctx, n) {
   const { gh, settings, say } = ctx;
   const base = settings.runner_base;
   const repo = ctx.git;
   let card = await read(ctx, n);
+  const branch = acts.branchOf(card);
+  await repo.fetch();
   if (card.state === 'wait-output') {
-    const why = settings.merge_trivial === 'on' ? merge.needsPerson(card) || (card.marks.parked ? 'it is parked' : '') : 'merge_trivial is off';
-    if (why) { ctx.quiet(`#${n}: waits for the person, ${why}`); return false; }
-    const text = 'It needs no yes of the person: the person blessed its design as trivial, and it went to plan. Send it back or write on it to stop it.';
-    if (ctx.dryRun) { say(`#${n}: a real look would pass it, for it is trivial and went to plan.`); return false; }
-    await act(ctx, card, 'pass', { text });
-    say(`#${n}: passed, for it is trivial and went to plan.`);
+    if (card.marks.parked) return false;
+    const head = merge.handedHead(card.comments);
+    const tip = repo.tip(branch);
+    const marked = card.marks.withPerson ? merge.markedBy(card, await events(ctx, n)) : '';
+    const files = head && tip.startsWith(head) ? repo.difference(repo.tip(base), tip) : null;
+    const got = merge.judge(card, { files, visible: settings.visible, branch: !!tip, marked });
+    const o = { unmark: marked === 'tool' };
+    if (got.to === 'wait') { ctx.quiet(`#${n}: waits for the person: ${files ? got.why : got.why.replace('only the merge looks at what it changes', 'its hand-in does not name the commit its branch is at')}.`); return false; }
+    if (got.to === 'back') {
+      // Each rework is a paid run: a project's old cards go back a few at a time, and the hand-in of one asks for the next look.
+      const out = (await gh.api('GET', `repos/${ctx.repo}/issues?state=open&labels=${encodeURIComponent(`${def.github.card},${REWORK}`)}&per_page=100`)).filter((i) => i && i.number !== n).length;
+      if (out >= settings.max_workers) { say(`#${n}: goes back to a worker later, ${out} cards wait for their rework already (max_workers is ${settings.max_workers}): ${got.why}`); return false; }
+      say(`#${n}: ${ctx.dryRun ? 'would go' : 'goes'} back to a worker: ${got.why}`);
+      if (!ctx.dryRun) await act(ctx, card, 'merge fails', { ...o, text: `Not ready for the person: ${got.why}. Make it so, and hand it in again. Where it cannot be done now, say in that row what stands in the way: the person reads it then.` });
+      return !ctx.dryRun;
+    }
+    if (got.to === 'ask') {
+      say(`#${n}: ${ctx.dryRun ? 'would wait' : 'waits'} for the person, after a worker had it once more: ${got.why}`);
+      if (!ctx.dryRun) await act(ctx, card, 'merge waits', { ...o, text: 'A worker had it once more, and a check of it is still not green. Bless it as it is, or send it back with a word on how to go on.', detail: got.why, head: tip || head });
+      return !ctx.dryRun;
+    }
+    const names = files.map((f) => `- \`${plain(f.file)}\``);
+    const some = (all) => all.slice(0, 50).join('\n') + (all.length > 50 ? `\n- and ${all.length - 50} more` : '');
+    const own = got.notes.length ? `\n\nWhat the worker did on its own, to read later:\n\n${some(got.notes.map((l) => `- ${unmarked(l)}`))}` : '';
+    const text = `Accepted by the rule: nothing visible changed. The person blessed its design, its checks are green, and it changes only these files:\n\n${some(names)}${own}\n\nIt goes into \`${base}\` once the check is green on the merge. To stop it, send it back.`;
+    if (ctx.dryRun) { say(`#${n}: would be accepted by the rule: nothing visible changed (${files.map((f) => plain(f.file)).join(', ')}).`); return false; }
+    await act(ctx, card, 'pass', { ...o, text });
+    say(`#${n}: accepted by the rule: nothing visible changed.`);
     card = await read(ctx, n);
   }
   if (!card.open || card.state !== 'done') return false;
 
-  const branch = acts.branchOf(card);
   const waits = async (text, o = {}) => {
     say(`#${n}: waits for the person. ${text}`);
     if (!ctx.dryRun) await act(ctx, card, 'merge waits', { text, ...o });
@@ -6339,26 +6573,29 @@ async function one(ctx, n) {
   if (!yes || yes.integrator) return waits('Bless its output if it is good: nobody but an integrator has said yes to it, and the tool merges by your yes.');
   if (yes.tab !== 'output' || !bless.standsFor(card.body, yes)) return waits('Read its output again and bless it: its text has changed since your yes.');
 
-  await repo.fetch();
-  const tip = repo.tip(branch);
+  const start = repo.tip(branch);
   const head = merge.blessedHead(card.comments);
   const close = async (text) => {
     say(`#${n}: ${text}`);
     if (!ctx.dryRun) await act(ctx, card, 'merge', { text });
     return true;
   };
-  const known = tip || (head.length === 40 && repo.holds(repo.tip(base), head) ? head : '');
-  if (known && known.startsWith(head) && repo.holds(repo.tip(base), known)) return close(`Its work is in \`${base}\` already (\`${short(known)}\`).`);
-  if (!tip) return waits(`There is no branch ${branch} to merge: close the card if its work is in ${base}, or send it back.`);
-  if (!head) return waits('Bless it once more: its hand-in did not say which commits it is, so the tool does not know what you said yes to.', { detail: `The branch \`${branch}\` is at \`${short(tip)}\`.`, head: tip });
-  if (!tip.startsWith(head)) return waits('Look at its branch and bless it once more: commits came to it after the hand-in you blessed.', { detail: `You blessed \`${short(head)}\`, and the branch \`${branch}\` is at \`${short(tip)}\`: https://github.com/${ctx.repo}/compare/${head}...${tip}`, head: tip });
+  const same = start && head && repo.onlyBase(start, head, repo.tip(base));
+  const known = start ? (same ? start : '') : head.length === 40 ? head : '';
+  if (known && repo.holds(repo.tip(base), known)) return close(`Its work is in \`${base}\` already (\`${short(known)}\`).`);
+  if (!start) return waits(`There is no branch ${branch} to merge: close the card if its work is in ${base}, or send it back.`);
+  if (!head) return waits('Bless it once more: its hand-in did not say which commits it is, so the tool does not know what you said yes to.', { detail: `The branch \`${branch}\` is at \`${short(start)}\`.`, head: start });
+  if (!same) return waits('Look at its branch and bless it once more: commits came to it after the hand-in you blessed.', { detail: `You blessed \`${short(head)}\`, and the branch \`${branch}\` is at \`${short(start)}\`: https://github.com/${ctx.repo}/compare/${head}...${start}`, head: start });
   if (yes.act === 'bless-with-changes') {
     say(`#${n}: blessed with changes; back for them.`);
     if (!ctx.dryRun) await act(ctx, card, 'merge fails', { text: `The person blessed this output with changes. Make them, and hand it in again:\n\n${yes.text.split('\n').map((l) => `> ${l}`).join('\n')}` });
     return true;
   }
-  if (!settings.runner_check) return waits('Merge its pull request yourself: the project names no check (the setting runner_check), and the tool merges nothing unchecked.', { head: tip });
+  if (!settings.runner_check) return waits('Merge its pull request yourself: the project names no check (the setting runner_check), and the tool merges nothing unchecked.', { head: start });
+  const pull = ((await gh.api('GET', `repos/${ctx.repo}/pulls?state=open&base=${encodeURIComponent(base)}&head=${encodeURIComponent(`${ctx.repo.split('/')[0]}:${branch}`)}`)) || [])[0];
+  if (!pull) return waits(`Open a pull request from ${branch} into ${base}, then bless it once more: it has none, and the tool merges by it.`, { head: start });
 
+  let tip = start;
   // A merge that did not go: rework while one is left, else the person.
   const failed = async (what, detail) => {
     if (merge.tries(card.comments) >= merge.TRIES) return waits(`The tool had it reworked ${merge.TRIES} times, and it still ${what}. Send it back with a word on how to go on, or bless it to let the tool try once more.`, { detail, head: tip });
@@ -6366,48 +6603,61 @@ async function one(ctx, n) {
     if (!ctx.dryRun) await act(ctx, card, 'merge fails', { text: `The merge into \`${base}\` did not go: it ${what}. Bring the branch up to date with \`${base}\`, keep what the card asks for, and hand it in again.\n\n${detail}` });
     return true;
   };
+  const byHand = (e, detail = '') => waits(`Merge its pull request yourself (${pull.html_url || `#${pull.number}`}): GitHub does not let the tool do it.`, { detail: `GitHub says: ${plain(e.message)}\n\n${detail}\`node flow.html setup\` says what the merge needs.`, head: tip });
 
-  const trial = TRIAL + n;
-  try {
-    for (let i = 0; i < MOVES; i += 1) {
-      const from = repo.tip(base);
-      if (!from) throw new Error(`the repository has no branch ${base}; expected the integration branch runner_base; remedy: fix runner_base in the project's section`);
-      // A title may hold words that would close another issue.
-      const m = repo.merge(from, tip, `Merge ${branch}: ${card.title.replace(/#|GH-|\/issues\//gi, ' ')}\n\nThe output of the card ${n}, blessed ${yes.by === 'tool' ? 'by nobody: it is trivial and went to plan' : 'by the person'}. The check ran on this commit.`);
-      if (m.conflicts) return await failed(`conflicts with ${base}`, `In conflict: ${m.conflicts.slice(0, 20).map((f) => `\`${plain(f)}\``).join(', ')}. \`${base}\` was at \`${short(from)}\`.`);
-      if (ctx.dryRun) { say(`#${n}: a real look would check the merge with ${base} and merge it.`); return false; }
-      let c;
-      try {
-        await repo.push(m.commit, trial, { force: true });
-        c = await check(ctx, trial, m.commit);
-      } catch (e) {
-        if (e.fault && ![403, 404].includes(e.status)) throw e;
-        return await waits('Merge its pull request yourself: GitHub does not let the tool check the merge.', { detail: `GitHub says: ${plain(e.message)}. The check is \`${settings.runner_check}\`; \`node flow.html setup\` says what it needs.`, head: tip });
+  for (let i = 0; i < MOVES; i += 1) {
+    const from = repo.tip(base);
+    if (!from) throw new Error(`the repository has no branch ${base}; expected the integration branch runner_base; remedy: fix runner_base in the project's section`);
+    if (!repo.holds(tip, from)) {
+      const m = repo.merge(tip, from, `Merge ${base} into ${branch}`);
+      if (m.conflicts) return failed(`conflicts with ${base}`, `In conflict: ${m.conflicts.slice(0, 20).map((f) => `\`${plain(f)}\``).join(', ')}. \`${base}\` was at \`${short(from)}\`.`);
+      if (!ctx.dryRun) {
+        try { await repo.push(m.commit, branch); } catch (e) { if (e.fault) throw e; return byHand(e); }
+        tip = m.commit;
       }
-      if (c.green === null) { say(`#${n}: the check gave no verdict (${c.said}) ${c.url}; a later look tries again.`); return false; }
-      if (!c.green) return await failed('fails its check', `The check on the merge with \`${base}\` at \`${short(from)}\` is red: ${c.url}\n\n${c.failed.map((f) => `- ${f}`).join('\n')}`);
-      await repo.fetch();
-      if (repo.tip(base) !== from) { say(`#${n}: ${base} moved while the check ran; again with the newest.`); continue; }
-      // The person may have written, or the branch moved, while the check ran.
-      const now = await read(ctx, n);
-      if (!now.open || now.state !== 'done' || (answers.newest(now.comments) || {}).c.id !== yes.c.id || repo.tip(branch) !== tip) { say(`#${n}: it has changed while the check ran; left as it is.`); return false; }
-      try { await repo.push(m.commit, base); } catch (e) {
-        if (e.fault) throw e;
-        await repo.fetch();
-        if (repo.tip(base) !== from) { say(`#${n}: ${base} moved at the last moment; again with the newest.`); continue; }
-        return await waits(`Merge its pull request yourself: GitHub does not let the tool write on ${base}.`, { detail: `The check is green on the merge: ${c.url}\n\nGitHub says: ${plain(e.message)}`, head: tip });
-      }
-      await close(`Merged into \`${base}\` as \`${short(m.commit)}\`. The check was green on this commit: ${c.url}`);
-      for (const wf of String(settings.after_merge || '').split(/[\s,]+/).filter(Boolean)) {
-        await gh.dispatch(wf, base).catch((e) => say(`${wf} did not start after the merge (${e.message.split(';')[0]}).`));
-      }
-      return true;
     }
-    say(`#${n}: ${base} moved ${MOVES} times while the check ran; the next look tries again.`);
-    return false;
-  } finally {
-    if (!ctx.dryRun) await repo.drop(trial);
+    if (ctx.dryRun) { say(`#${n}: a real look would check it with ${base} merged in, and merge it.`); return false; }
+    let c;
+    try { c = await check(ctx, branch, tip); } catch (e) {
+      if (![403, 404, 422].includes(e.status)) throw e;
+      return byHand(e, `The check is \`${settings.runner_check}\`. `);
+    }
+    if (c.green === null) { say(`#${n}: the check gave no verdict (${c.said}) ${c.url}; a later look tries again.`); return false; }
+    if (!c.green) return failed('fails its check', `The check with \`${base}\` at \`${short(from)}\` merged in is red: ${c.url}\n\n${c.failed.map((f) => `- ${f}`).join('\n')}`);
+    await repo.fetch();
+    if (repo.tip(base) !== from) { say(`#${n}: ${base} moved while the check ran; again with the newest.`); continue; }
+    // The person may have written, or the branch moved, while the check ran.
+    const now = await read(ctx, n);
+    if (!now.open || now.state !== 'done' || ((answers.newest(now.comments) || {}).c || {}).id !== yes.c.id || repo.tip(branch) !== tip) { say(`#${n}: it has changed while the check ran; left as it is.`); return false; }
+    let done;
+    try {
+      // GitHub does not count the check of a run that was started by hand toward a rule of the branch: its page asks to
+      // report the result as a status (platform.js, check-as-status). Only jobs that were green on this commit are named.
+      for (const context of c.passed) await gh.api('POST', `repos/${ctx.repo}/statuses/${tip}`, { state: 'success', context, target_url: c.url, description: 'green on this commit, run by flow-merge' });
+      // A title may hold words that would close another issue.
+      done = await gh.api('PUT', `repos/${ctx.repo}/pulls/${pull.number}/merge`, { sha: tip, merge_method: 'merge', commit_title: `Merge ${branch}: ${card.title.replace(/#|GH-|\/issues\//gi, ' ')}`, commit_message: `The output of the card ${n}, ${yes.by === 'tool' ? 'accepted by the rule: nothing visible changed' : 'blessed by the person'}.` });
+    } catch (e) {
+      if (!e.status || e.status >= 500 || e.opens != null) throw e;
+      await repo.fetch();
+      if (repo.holds(repo.tip(base), tip)) return close(`Its work is in \`${base}\` already (\`${short(tip)}\`).`);
+      if (repo.tip(base) !== from) { say(`#${n}: ${base} moved at the last moment; again with the newest.`); continue; }
+      return byHand(e, `The check is green: ${c.url}. `);
+    }
+    await repo.fetch();
+    let late = '';
+    if (repo.first(done.sha) !== from) {
+      // Without the rule "up to date before merging", GitHub takes a merge into a base that has just moved.
+      late = ` \`${base}\` moved in the same moment, so the check runs once more on \`${base}\`.`;
+      await gh.dispatch(settings.runner_check, base, {}).catch((e) => say(`the check of ${base} did not start (${e.message.split(';')[0]}).`));
+    }
+    await close(`Merged into \`${base}\` as \`${short(done.sha)}\`. The check was green with the newest \`${base}\` merged in: ${c.url}${late}`);
+    for (const wf of String(settings.after_merge || '').split(/[\s,]+/).filter(Boolean)) {
+      await gh.dispatch(wf, base).catch((e) => say(`${wf} did not start after the merge (${e.message.split(';')[0]}).`));
+    }
+    return true;
   }
+  say(`#${n}: ${base} moved ${MOVES} times while the check ran; the next look tries again.`);
+  return false;
 }
 
 // ---------- the look ----------
@@ -6430,7 +6680,9 @@ async function look(o) {
     }
     if (ctx.now() - began > LOOK_MIN * 60000) { ctx.say(`${free.length} more wait for the next look.`); return out; }
     const urgent = (i) => labels(i).includes(def.marks.urgent.label);
-    const next = free.sort((a, b) => urgent(b) - urgent(a) || String(a.updated_at).localeCompare(String(b.updated_at)) || a.number - b.number)[0].number;
+    // The card that most others wait for comes first.
+    const opens = (i) => (i.issue_dependencies_summary || {}).blocking || 0;
+    const next = free.sort((a, b) => urgent(b) - urgent(a) || opens(b) - opens(a) || String(a.updated_at).localeCompare(String(b.updated_at)) || a.number - b.number)[0].number;
     seen.add(next);
     try { if (await one(ctx, next)) out.changed += 1; } catch (e) {
       out.failed += 1;
@@ -6439,7 +6691,7 @@ async function look(o) {
   }
 }
 
-module.exports = { look, candidates, TRIAL };
+module.exports = { look, candidates, isDone };
 
 },
 "./node/runner/money.js": function (module, exports, require) {
@@ -6510,8 +6762,8 @@ const pull = require('../../pull.js');
 const engine = require('../../engine.js');
 const def = require('../../definition.js');
 const { WORDS, closes } = require('../../api.js');
-const { trusted } = require('../../card.js');
-const { ownerOf, runOf } = require('../../owner.js');
+const { trusted, labelsOf } = require('../../card.js');
+const { isClaim, ownerOf, runOf } = require('../../owner.js');
 const github = require('../github.js');
 const { settled } = require('./propose.js');
 const { lookAtClaims } = require('./run.js');
@@ -6559,7 +6811,7 @@ function heldBack(card, runs, now) {
   let claim = null;
   for (const c of after) {
     const body = c.body || '';
-    if (/^Claimed by /.test(body)) { claim = c; continue; }
+    if (isClaim(c)) { claim = c; continue; }
     const ends = closes(body) || body.startsWith(WORDS.escalated);
     if (!ends && !body.startsWith(WORDS.released)) continue;
     // The claim names the run in the tool's own words.
@@ -6642,15 +6894,18 @@ async function next(ctx) {
       return made;
     }
     let slots = free.slots;
+    const refused = [];
     for (const s of starts) {
       if (free.hour <= 0) break;
       if (s.runner && slots <= 0) continue;
-      if (!ctx.dryRun) await gh.dispatch(s.workflow, ctx.ref, s.inputs);
+      // One start that GitHub refuses (a workflow that is off or missing) holds back no other one.
+      try { if (!ctx.dryRun) await gh.dispatch(s.workflow, ctx.ref, s.inputs); } catch (e) { if (e.passing) throw e; refused.push(`${s.what} did not start: ${e.message}`); continue; }
       free.hour -= 1;
       if (s.runner) slots -= 1;
       made.push(s);
       say(`${ctx.dryRun ? 'A real look would start' : 'Started'} ${s.what}.`);
     }
+    if (refused.length) throw new Error(`${refused.join('; ')}; remedy: node flow.html setup says what the project lacks; the next look tries it again`);
     if (made.length || waited || ctx.dryRun || !free.opens) {
       if (starts.length > made.length) say(`${starts.length - made.length} more wait: the end of a run looks again.`);
       return made;
@@ -6672,7 +6927,7 @@ async function startMerge({ gh, repo, ref, settings, say, dryRun }, now) {
     // GitHub ends a job after six hours: one that has waited longer is lost, and holds up nothing.
     if (runs.some((r) => r.status !== 'completed' && at(r) > now - 7 * HOUR)) { say(`${WORKFLOWS.merge.name} is on its way for ${all}.`); return; }
     const last = Math.max(0, ...runs.map(at));
-    if (last > now - HOUR && !cards.some((i) => Date.parse(i.updated_at) > last)) { say(`${WORKFLOWS.merge.name} looked at ${all} within the hour, and nothing has changed since.`); return; }
+    if (!cards.some((i) => Date.parse(i.updated_at) > last) && (last > now - HOUR || !cards.some(merge.isDone))) { say(`${WORKFLOWS.merge.name} has looked at ${all}, and nothing has changed since.`); return; }
     if (!dryRun) await gh.dispatch(WORKFLOWS.merge.file, ref);
     say(`${dryRun ? 'A real look would start' : 'Started'} ${WORKFLOWS.merge.name} for ${all}.`);
   } catch (e) {
@@ -6682,19 +6937,28 @@ async function startMerge({ gh, repo, ref, settings, say, dryRun }, now) {
 }
 
 // Whether an event of an issue makes work for the runner: a sentence that says how, or ''. A card becomes ready by a
-// label (a bless, a send back, a card set free) or because its last open blocker closes. It reads that card and what it
-// waits on, not the plan: most events make no work, and the runs of a repository share a small quota.
+// label (a bless, a send back, a card set free, a claim of a session that ends) or because its last open blocker closes.
+// Two events make work beside their card: a card that leaves the person's queue frees a place for a new design
+// (review_ceiling), and urgent lets a design and what it waits on pass that mark. It reads that card and what it waits on, not the plan: most events make no work, and the runs of a repository share a small quota.
 const LABELS = {
   labeled: () => [def.github.card, ...engine.transitions.filter((t) => t.act === 'pull').flatMap((t) => state(t.from).labels)],
-  unlabeled: () => [def.marks.parked.label, def.marks['with-person'].label, ...state('backlog').labels],
+  unlabeled: () => [def.marks.parked.label, def.marks['with-person'].label, ...state('backlog').labels, ...engine.claimedLabels],
 };
+const WAITS = def.states.filter((s) => s.person).flatMap((s) => s.labels);
+// The labels of an answer after which the card itself is no work.
+const PUT_AWAY = ['done', 'backlog'].flatMap((id) => state(id).labels);
 async function makesWork(event, { repo, api, settings }) {
   const n = event.issue.number;
+  const has = (list) => labelsOf(event.issue).some((l) => list.includes(l));
+  const label = (event.label || {}).name;
+  const left = `#${n} left the person's queue`;
   if (event.action === 'closed') {
     const waits = ((await api('GET', `repos/${repo}/issues/${n}/dependencies/blocking?per_page=100`)) || []).filter((i) => i.state === 'open');
-    return waits.length ? `#${n} is closed, and ${waits.map((i) => `#${i.number}`).join(', ')} waited on it` : '';
+    return waits.length ? `#${n} is closed, and ${waits.map((i) => `#${i.number}`).join(', ')} waited on it` : has(WAITS) ? left : '';
   }
-  if (event.action !== 'reopened' && !(LABELS[event.action] && LABELS[event.action]().includes((event.label || {}).name))) return '';
+  if (event.action === 'unlabeled' && WAITS.includes(label) && has(PUT_AWAY)) return left;
+  if (event.action === 'labeled' && label === def.marks.urgent.label) return `#${n} is urgent now`;
+  if (event.action !== 'reopened' && !(LABELS[event.action] && LABELS[event.action]().includes(label))) return '';
   let src;
   try { src = await github.readCard(repo, api, n, { role: 'runner' }); } catch (e) {
     if (/is no card or milestone/.test(e.message)) return '';
@@ -7117,7 +7381,8 @@ async function claim(ctx, entry) {
   ctx.claim = c;
   const line = `#${c.number} ${c.title} (${phase}) on the API, model ${c.model}`;
   if (ctx.dryRun) { ctx.say(`Dry run: a real run would claim ${line}. Nothing is written.`); return; }
-  const done = await ctx.deps.claim(ctx.repo, c.number, { phase, base: c.base, by: `the runner (${ctx.runUrl || 'by hand'}); a job works it on API credits, so start no worker for it` });
+  const done = await ctx.deps.claim(ctx.repo, c.number, { phase, base: c.base, by: `the runner (${ctx.runUrl || 'by hand'}); a job works it on API credits, so start no worker for it` })
+    .catch((e) => { sign(ctx, 'claim-lost', e.message); throw e; });
   if (done && done.branch) c.branch = done.branch;
   try {
     const inputs = inOf(ctx);
@@ -7504,7 +7769,7 @@ async function walk({ root, repo, gh, write = false, tool = null }) {
   const step = (id, title) => { const s = { id, title, status: 'ok', says: [] }; steps.push(s); return s; };
 
   const file = step('file', 'The file');
-  file.says.push(`Each job of the workflows takes flow.html from se-flow's dev file (${workflows.DEV_URL}) when it starts, so they need no update.`);
+  file.says.push(`Each job of the workflows takes flow.html from se-flow's dev file (${workflows.DEV_URL}) when it starts, so they need no update. The repository variable FLOW_HTML_URL names another address, to try a version here: that file runs with the rights of the workflows, so take it out after the trial.`);
   const values = valuesOf(root);
   for (const id of ['trace', 'agent_setup']) {
     if (values[id] && !fs.existsSync(path.join(root, values[id]))) { file.status = 'todo'; file.says.push(`The setting ${id} names ${values[id]}, which is not in the project; remedy: add the file, or fix the setting.`); }
@@ -7593,7 +7858,8 @@ async function walk({ root, repo, gh, write = false, tool = null }) {
   if (values.merge !== 'on') merges.says.push('The setting merge is off: somebody merges each blessed output by hand.');
   else {
     merges.status = 'unknown';
-    merges.says.push(`${workflows.WORKFLOWS.merge.name} pushes the merge to ${values.runner_base} once ${values.runner_check || 'runner_check'} is green on it. A rule of the branch may ask for that check. A rule that asks for a pull request, or that names who may push, refuses the tool: then each blessed card waits for you, and says so. Look under Settings, Rules, and let GitHub Actions pass such a rule, or take it off.`);
+    merges.says.push(`${workflows.WORKFLOWS.merge.name} merges the pull request of a blessed card once ${values.runner_check || 'runner_check'} is green with the newest ${values.runner_base} in it. A rule of ${values.runner_base} (Settings, Rules) may ask for a pull request, for the jobs of that workflow as required checks, and for branches that are up to date: the tool meets these three, and needs no place in the list of who may pass the rule by. It cannot meet a required approval, or a check of another workflow: then each blessed card waits for you, and says so.`);
+    if (!values.visible) merges.says.push('The setting visible is empty, so every output waits for your yes. Name in it the paths a person sees, and the tool accepts an output with green checks that changes none of them.');
     if (!values.after_merge) merges.says.push('A push by the tool starts no workflow. Where one runs on each push to the base (Pages, a deploy), give it workflow_dispatch and name it in the setting after_merge.');
   }
 
@@ -7657,8 +7923,10 @@ ${worker}
 ${template.skeleton('work-item')}`;
 
 function parse(text) {
-  const card = /<card>\n?([\s\S]*?)\n?<\/card>/.exec(text || '');
-  const report = /<report>([\s\S]*?)<\/report>/.exec(text || '');
+  // The card may name the tags itself: its end is the one before the report, or the last one.
+  const all = String(text || '');
+  const card = /<card>\n?([\s\S]*?)\n?<\/card>\s*(?=<report>|$)/.exec(all) || /<card>\n?([\s\S]*)\n?<\/card>/.exec(all);
+  const report = /<report>([\s\S]*)<\/report>/.exec(card ? all.slice(card.index + card[0].length) : all);
   return { body: card ? card[1].replace(/\n*$/, '\n') : null, report: report ? unmarked(report[1].trim()) : '' };
 }
 
@@ -7723,6 +7991,7 @@ async function sweep(o) {
     const now = card && held(card) ? ownerOf(await readComments(n)) : null;
     // A state of the version before names no owner: its claims are of a run.
     const same = now !== null && (kept.owner === undefined ? !!runOf(now) : now === kept.owner);
+    if (same) kept.owner = now;
     if (same || entries.some((e) => e.card.number === n && e.phase === kept.phase)) plan.push({ card, ...kept, claimed: same });
     else {
       row({ card: { number: n }, phase: kept.phase }, 'left', 'the claim ended, and the card moved on without this answer');
@@ -8110,13 +8379,16 @@ const LIFT = `      lift:
         type: boolean
 `;
 
+// The repository variable FLOW_HTML_URL names another file, to try a version in one project: who may set it decides what runs.
 const FETCH = `      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: Take flow.html from se-flow's dev file
+        env:
+          FROM: \${{ vars.FLOW_HTML_URL || '${DEV_URL}' }}
         run: |
           mkdir -p "$(dirname "$FLOW")"
-          curl -fsSL --retry 3 -o "$FLOW" "${DEV_URL}"
+          curl -fsSL --proto '=https' --retry 3 -o "$FLOW" "$FROM"
           node "$FLOW" help > /dev/null
 `;
 
@@ -8461,9 +8733,9 @@ ${TOKEN}${VARS}${signIn(" && 'set'")}        run: node "$FLOW" run --job next
 }
 
 // The one job that writes on the base branch. It has the rights for that and no more, it runs no agent and no code of the
-// project, and no job of an agent has a right it has (SPEC R5.k, R7.h).
+// project, and no job of an agent has a right it has (SPEC R5.o, R7.h).
 function merge() {
-  return `${HEAD('The merge of se-flow (SPEC R5.k): each blessed output goes into the base, once the check is green on the merge.')}
+  return `${HEAD('The merge of se-flow (SPEC R5.o): each blessed output goes into the base, once the check is green on the merge.')}
 # A bless and the look for work (flow-next) start it.
 name: ${WORKFLOWS.merge.name}
 
@@ -8483,11 +8755,14 @@ env:
 
 jobs:
   merge:
-    # actions: start the check, and read how it ended. contents: the base branch. issues: the card.
+    # actions: start the check, and read how it ended. contents: the branch of the card, and the merge. issues: the card.
+    # pull-requests: find the one of the card. statuses: say on the commit that its check was green.
     permissions:
       actions: write
       contents: write
       issues: write
+      pull-requests: read
+      statuses: write
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
@@ -8846,10 +9121,11 @@ const { trusted } = require('./card.js');
 const MARK = 'flow:claim';
 const mark = (owner) => (owner ? `\n\n<!-- ${MARK} ${JSON.stringify({ owner })} --` + '>' : '');
 
+const isClaim = (c) => /^Claimed by /.test(c.body || '');
 // The owner of a card's newest claim, from its comments. A claim comment with no mark that names its run by the run's
 // address counts too.
 function ownerOf(comments) {
-  const c = (comments || []).filter((x) => trusted(x) && /^Claimed by /.test(x.body || '')).pop();
+  const c = (comments || []).filter((x) => trusted(x) && isClaim(x)).pop();
   if (!c) return '';
   const m = new RegExp(`<!-- ${MARK} (\\{.*?\\}) --` + '>').exec(c.body);
   if (m) try { return String(JSON.parse(m[1]).owner || ''); } catch (e) { return ''; }
@@ -8863,14 +9139,23 @@ function runOf(owner) {
   return m && { id: m[1], attempt: m[2] ? Number(m[2]) : null };
 }
 
-module.exports = { mark, ownerOf, runOf };
+module.exports = { mark, isClaim, ownerOf, runOf };
 
 },
 "./page/boot.js": function (module, exports, require) {
 // The page (SPEC R5.d): the cockpit and its dictation, or the docs view (#docs). main.js calls boot() in the browser.
 'use strict';
 
+// With site/sw.js beside the page, the browser keeps the page for a time with no network (SPEC R5.n). Without that file,
+// or from the disk, nothing changes. What the person typed is kept over the reload (cockpit.js keepTyped).
+function keepPage() {
+  if (!/^https?:$/.test(location.protocol) || !navigator.serviceWorker) return;
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+  navigator.serviceWorker.addEventListener('message', (e) => { if (e.data === 'newer page') location.reload(); });
+}
+
 function boot() {
+  keepPage();
   const docs = require('./docs.js');
   // Between the queues and the docs, the page starts afresh: the cockpit's timers and state stay out of the docs.
   window.addEventListener('hashchange', (e) => {
@@ -8894,8 +9179,12 @@ module.exports = { boot };
 const SEChecks = require('./page-checks.js');
 const ORDER = require('./order.js');
 const WRITE = require('./write.js');
+const VERSIONS = require('../template/versions.js');
 const STORE = require('./store.js');
 const ANSWERS = require('../answers.js');
+const REPLIES = require('./replies.js');
+const OUTBOX = require('./outbox.js');
+const sha256 = require('../sha256.js');
 const SETTINGS = require('../settings.js');
 const { groupView } = require('./group-view.js');
 const { stands } = require('../stands.js');
@@ -8905,7 +9194,7 @@ const { LABEL, PACKAGE, PARKED, ITER, WITH_PERSON } = require('./labels.js');
 
 function startCockpit() {
   // ---------- Settings and storage ----------
-  const KEY = { tokens: 'se-flow.tokens', tokenFor: 'se-flow.token-for', token: 'se-flow.token', repos: 'se-flow.repos', oldRepo: 'se-flow.repo', iter: 'se-flow.iter', interval: 'se-flow.interval', workers: 'se-flow.workers', mvps: 'se-flow.mvps', pace: 'se-flow.pace' };
+  const KEY = { tokens: 'se-flow.tokens', tokenFor: 'se-flow.token-for', token: 'se-flow.token', repos: 'se-flow.repos', oldRepo: 'se-flow.repo', iter: 'se-flow.iter', interval: 'se-flow.interval', workers: 'se-flow.workers', mvps: 'se-flow.mvps', pace: 'se-flow.pace', writes: 'se-flow.writes', outbox: 'se-flow.outbox', typed: 'se-flow.typed' };
   // The page keeps its own store. Only the token of SE's cockpit is taken over, once, so it is asked only once.
   const OLD_TOKEN = 'se-cockpit.token';
   // The tokens (PLAN.md "Hosting"): a list the person pastes into, in order, never saying which repository a token is
@@ -9010,9 +9299,10 @@ function startCockpit() {
   // The head of a queue: its name, its count and one time pill (DEC-U69).
   const QUEUES = [
     { id: 'waiting', name: 'Waiting for you',
-      parts: [{ id: 'mvps', head: 'MVPs' },
+      parts: [{ id: 'mvps', head: 'Most important' },
               { id: 'input', head: 'Design inputs: bless the plan' },
               { id: 'output', head: 'Design outputs: bless the result' },
+              { id: 'later', head: 'Later: they wait for another card' },
               { id: 'parked', head: 'Parked' }] },
     { id: 'working', name: 'Being worked on', parts: [{ id: 'all', head: null }] },
     { id: 'buffer', name: 'Buffer',
@@ -9051,7 +9341,7 @@ function startCockpit() {
   let pausedUntil = 0;
   let running = false;
   let loading = false;             // a full read runs: the queues fill item by item
-  let partial = false;             // the last full read stopped on an error: what loaded is shown, with the error
+  let partial = false;             // the last read stopped on an error: what it had read is still to be drawn in full
 
   class HttpError extends Error { constructor(status, msg, headers) { super(msg); this.status = status; this.headers = headers; } }
 
@@ -9064,6 +9354,7 @@ function startCockpit() {
   // noToken set. A call outside a repository (/user) takes the first token GitHub lets in. A file of a repository
   // (/contents/) needs a permission the cockpit's token need not have: it is read with the repository's token (or
   // the first one) alone, and its refusal never changes which token serves the repository.
+  const refused = new Set();       // the tokens GitHub knows no more (401)
   async function gh(path, o = {}) {
     if (apiRefused) throw new HttpError(0, 'API address refused');
     if (o.anon) return ghWith(path, o, null);
@@ -9076,6 +9367,7 @@ function startCockpit() {
     if (known) {
       try { return await ghWith(path, o, known); } catch (e) {
         if (!(e.status === 401 || e.status === 403) || rateLimited(e)) throw e;
+        if (e.status === 401) refused.add(known);
         const now = tokenMap();
         if (now[repo] === known) { delete now[repo]; setTokenMap(now); }
       }
@@ -9087,11 +9379,12 @@ function startCockpit() {
         if (repo) { const now = tokenMap(); if (now[repo] !== t) { now[repo] = t; setTokenMap(now); } }
         return r;
       } catch (e) {
+        if (e.status === 401) refused.add(t);
         if (rateLimited(e) || !(e.status === 401 || e.status === 403 || (repo && e.status === 404))) throw e;
         last = e;
       }
     }
-    if (repo && known && last.status === 401) last = new HttpError(403, 'the token that served it was refused, and no other fits', last.headers);
+    if (repo && known && last.status === 401 && !list.every((t) => refused.has(t))) last = new HttpError(403, 'the token that served it was refused, and no other fits', last.headers);
     last.noToken = !!repo;
     throw last;
   }
@@ -9165,7 +9458,7 @@ function startCockpit() {
     if (!why) return { q: 'pending' };
     if (why.length) return { q: 'problem', why: why.join('; ') };
     if (st === LABEL['wait-input'] || st === LABEL['wait-output']) {
-      return { q: 'waiting', st, part: labelsOf(i).includes(PARKED) ? 'parked' : st === LABEL['wait-input'] ? 'input' : 'output' };
+      return { q: 'waiting', st, part: labelsOf(i).includes(PARKED) ? 'parked' : ORDER.behind(i) ? 'later' : st === LABEL['wait-input'] ? 'input' : 'output' };
     }
     if (st === LABEL['design'] || st === LABEL['build']) return { q: 'working', st, part: 'all' };
     // The buffer is work a free worker can start now (DEC-U70): an open blocker puts any item under Blocked.
@@ -9193,12 +9486,12 @@ function startCockpit() {
     if (i.comments === 0) { ccache.set(i._key, { etag: null, updated: i.updated_at, comments: [] }); return []; }
     const base = repoPath(i._repo) + '/issues/' + i.number + '/comments?per_page=100';
     const media = 'application/vnd.github.full+json';
-    const r = await gh(base, { etag: old && old.etag, media });
+    // The ETag is of the first page alone: once that is full, it says nothing of a new comment.
+    const r = await gh(base, { etag: old && old.comments.length < 100 && old.etag, media });
     let comments;
     if (r.status === 304) { comments = old.comments; } else {
       comments = r.data;
-      const m = /<([^>]+)>;\s*rel="last"/.exec(r.link || '');
-      if (m) { const u = new URL(m[1]); const r2 = await gh(u.pathname + u.search, { media }); comments = comments.concat(r2.data); }
+      for (let p = nextLink(r.link); p;) { const more = await gh(p, { media }); comments = comments.concat(more.data); p = nextLink(more.link); }
     }
     ccache.set(i._key, { etag: r.etag, updated: i.updated_at, comments });
     return comments;
@@ -9207,7 +9500,7 @@ function startCockpit() {
   const personAnswers = (comments) => ANSWERS.records(comments).filter((r) => !r.integrator && r.by !== 'tool');
   function repliesIn(comments) {
     const mine = personAnswers(comments).map((r) => r.c);
-    return mine.length ? comments.slice(comments.lastIndexOf(mine[mine.length - 1]) + 1).reverse() : [];
+    return mine.length ? comments.slice(comments.lastIndexOf(mine[mine.length - 1]) + 1).filter(REPLIES.speaks).reverse() : [];
   }
   // Comments of one item: who answered (answered items), or the agent's reply after the person's answer (waiting).
   function needsComments(i) {
@@ -9313,7 +9606,7 @@ function startCockpit() {
           const k = keyOf(repo, i.number);
           const old = issues.get(k);
           const card = i.state === 'open' && baseLabels(i).includes(PACKAGE);
-          if (!card) { if (issues.delete(k)) changed = true; overrides.delete(k); continue; }
+          if (!card) { if (old && (old.issue_dependencies_summary || {}).blocking > 0) st.left = true; if (issues.delete(k)) changed = true; overrides.delete(k); continue; }
           if (!old || overrides.has(k) || old.updated_at !== i.updated_at || old.body !== i.body || old.comments !== i.comments || baseLabels(old).join() !== baseLabels(i).join()) { merge(repo, [i]); changed = true; }
         }
         p = nextLink(r.link);
@@ -9325,10 +9618,11 @@ function startCockpit() {
   }
   // The open list with its own ETag, page by page (DEC-U70). A new dependency link does not change an issue's update
   // time, but it changes the list: so the list is asked too, every LIST_MS, and only while a view shows what is
-  // blocked. A 304 is free. On a change, the list replaces the repository's items: an item that left it goes. Returns
+  // blocked. A 304 is free. On a change, the list replaces the repository's items: an item that left it for good goes. Returns
   // true on a change.
   const LIST_MS = pollFloorMs < 2000 && hash.has('list') ? Number(hash.get('list')) : 5 * 60 * 1000;
-  const listDue = (st) => !lightView() && Date.now() - (st.listAt || 0) >= LIST_MS;
+  // MVP and Groups show the front, which moves when a blocker closes: then the list is asked soon, else seldom.
+  const listDue = (st) => Date.now() - (st.listAt || 0) >= (st.left ? LIST_MS / 5 : lightView() ? LIST_MS * 6 : LIST_MS);
   async function openList(repo, full) {
     const st = rs(repo);
     const old = st.pages || [];
@@ -9351,10 +9645,18 @@ function startCockpit() {
     if (pages.length !== old.length) changed = true;
     st.pages = pages;
     st.listAt = Date.now();
+    st.left = false;
     if (!st.since) for (const i of issues.values()) if (i._repo === repo && !(st.since > i.updated_at)) st.since = i.updated_at;
     if (changed) {
       const open = new Set(pages.flatMap((x) => x.keys));
-      for (const [k, i] of [...issues]) if (i._repo === repo && !open.has(k)) issues.delete(k);
+      // A card that closes while the pages come moves another one to a page already read: one that the list misses goes
+      // only when GitHub says so of the card itself.
+      for (const [k, i] of [...issues]) {
+        if (i._repo !== repo || open.has(k)) continue;
+        const now = await gh(repoPath(repo) + '/issues/' + i.number).then((r) => r.data, (e) => { if (e.status === 404 || e.status === 410) return null; throw e; });
+        if (now && now.state === 'open' && baseLabels(now).includes(PACKAGE)) merge(repo, [now]);
+        else issues.delete(k);
+      }
     }
     return changed;
   }
@@ -9421,7 +9723,8 @@ function startCockpit() {
       statusEl.dataset.lastStatus = String(last);
       if (changed || partial) { await fillDetails(false); partial = false; render(); saveSoon(); }
       if (late) handleError(late); else setLive();
-    } catch (e) { handleError(e); }
+      outbox.pump();
+    } catch (e) { partial = true; handleError(e); }
     finally { running = false; }
     schedule();
   }
@@ -9439,7 +9742,7 @@ function startCockpit() {
     if (text && chapter) banner.append(' ', el('button', { type: 'button', 'data-help': chapter, text: 'Help: ' + CHAPTERS[chapter] }));
   }
   function handleError(e) {
-    if (e.status === 401) { setConn('error'); stop(); showHelp('GitHub refused the token (401). Make a new one, or check the repository.', 'token'); return; }
+    if (e.status === 401) { setConn('error'); stop(); if (!$('#renew').open) $('#renew').showModal(); return; }
     if (e.status === 403 || e.status === 429) {
       const h = e.headers;
       let wait = 60;
@@ -9459,7 +9762,8 @@ function startCockpit() {
     if (e.status === 404) { setConn('error'); setBanner('Not found on GitHub: ' + e.message + '.', 'error', 'problems'); return; }
     if (e.status === -1) {
       setConn('offline');
-      setBanner('No connection to GitHub (' + e.message.replace(/^network: /, '') + '). The page tries again.', 'offline', 'browser');
+      offlineWhy = e.message.replace(/^network: /, '');
+      setBanner(offlineText(), 'offline', 'browser');
       return;
     }
     setConn('error');
@@ -9524,11 +9828,14 @@ function startCockpit() {
     drawWhere();
     const buckets = { waiting: [], working: [], buffer: [] };
     let pending = 0;
-    const problems = [], blockedList = [], still = [];
+    const problems = [], blockedList = [], outside = [], still = [];
+    const waits = (i) => stateOf(i).some((l) => l === LABEL['wait-input'] || l === LABEL['wait-output']);
+    const iters = new Map(list.map((repo) => [repo, currentIter(repo)]));
     // One queue over all repositories, in plan order: the order of the setting, then group and package id.
     const order = [...issues.values()].sort(planCmp(list));
     for (const i of order) {
-      if (!list.includes(i._repo) || !inIter(i, currentIter(i._repo))) continue;
+      if (!list.includes(i._repo)) continue;
+      if (!inIter(i, iters.get(i._repo))) { if (i.state === 'open' && waits(i)) outside.push(i); continue; }
       const c = classify(i);
       if (!['blocked', 'pending', 'problem'].includes(c.q)) {
         const text = stands(CARD.fromIssue(i, { comments: (ccache.get(i._key) || {}).comments }), (traces.get(i._repo) || {}).values || SETTINGS.defaults());
@@ -9541,7 +9848,7 @@ function startCockpit() {
       else buckets[c.q].push([i, c]);
     }
     // MVPs first (CP1.12): the waiting items of most value, not parked, leave their own part.
-    const mvps = reviewOrder(buckets.waiting.filter(([, c]) => c.part !== 'parked').map(([i]) => i)).slice(0, mvpCount());
+    const mvps = reviewOrder(buckets.waiting.filter(([, c]) => c.part !== 'parked' && c.part !== 'later').map(([i]) => i)).slice(0, mvpCount());
     const mvpSet = new Set(mvps.map((i) => i._key));
     // The swipe deck (CP1.13): every waiting item, the unparked ones by value, then the parked ones.
     swDeck = reviewOrder(buckets.waiting.map(([i]) => i));
@@ -9619,7 +9926,7 @@ function startCockpit() {
       const n = (iss.issue_dependencies_summary || {}).blocked_by || 0;
       bl.append(el('li', { 'data-blocked-item': String(iss.number), 'data-key': iss._key }, link(iss), ' ' + iss.title + ' (' + n + ' open ' + (n === 1 ? 'blocker' : 'blockers') + ')'));
     }
-    // What stands still until the person does something (SPEC R5.l): first on the screen, and gone when there is none.
+    // What stands still until the person does something (SPEC R5.p): first on the screen, and gone when there is none.
     $('#needs-list').hidden = !still.length;
     $('#needs-list .count').textContent = String(still.length);
     $('#needs').replaceChildren(...still.map(([iss, text]) => el('li', { 'data-needs-item': String(iss.number), 'data-key': iss._key }, link(iss), ' ' + iss.title + ': ' + text)));
@@ -9627,6 +9934,7 @@ function startCockpit() {
     const pl = $('#problems');
     pl.textContent = '';
     for (const [iss, why] of problems) pl.append(el('li', { 'data-problem-item': String(iss.number), 'data-key': iss._key }, link(iss), ' ' + iss.title + ': ' + why + '.'));
+    drawNotShown(problems.map(([i]) => i).filter(waits), outside);
     renderPlan();
     // One line per repository that failed. A repository without SE packages only turns its light yellow.
     const errs = $('#repo-errors');
@@ -9647,6 +9955,26 @@ function startCockpit() {
     waiters = null;
     groupsView.render();
     info();
+  }
+  // A card that waits for the person and is in no queue: every view names it, so an empty queue never hides one.
+  let notShown = 0;
+  const nothing = () => (notShown ? 'Nothing else waits for you.' : 'Nothing waits for you.');
+  function drawNotShown(broken, outside) {
+    notShown = broken.length + outside.length;
+    const p = $('#not-shown');
+    p.hidden = !notShown;
+    const cards = (l) => (l.length === 1 ? '1 card that waits for you is ' : l.length + ' cards that wait for you are ');
+    const names = (l) => l.slice(0, 10).map((i) => (repos().length > 1 ? i._repo : '') + '#' + i.number).join(', ') + (l.length > 10 ? ' and more' : '') + '. ';
+    const text = (broken.length ? cards(broken) + 'not in the queue, for ' + (broken.length === 1 ? 'it has' : 'they have') + ' a problem: ' + names(broken) : '')
+      + (outside.length ? cards(outside) + 'outside the iteration shown: ' + names(outside) + 'Settings, Iteration shows all. ' : '');
+    if (p.dataset.text === text) return;
+    p.dataset.text = text;
+    p.textContent = text;
+    if (broken.length) {
+      const b = el('button', { type: 'button', text: 'Show the problems' });
+      b.addEventListener('click', () => { showView('queues'); $('#problems-list').open = true; $('#problems-list').scrollIntoView(); });
+      p.append(b);
+    }
   }
   // Draws coalesce: many answers in one moment give one draw.
   let renderTimer = null;
@@ -9702,7 +10030,7 @@ function startCockpit() {
   // The review order of the waiting cards (SE CP1.12, CP1.13): the unparked ones by value, then the parked ones.
   // Card A2's src/pull.js replaces it.
   function reviewOrder(cards) {
-    return ORDER.reviewOrder(cards, { all: [...issues.values()], repos: repos(), parked: (i) => labelsOf(i).includes(PARKED), done: (i) => stateOf(i).includes(LABEL['done']) });
+    return ORDER.reviewOrder(cards, { repos: repos(), parked: (i) => labelsOf(i).includes(PARKED) });
   }
   function planState(i) {
     if (i.state === 'closed') return ['done', 'done'];
@@ -9723,6 +10051,7 @@ function startCockpit() {
   // The Plan's repository groups fold (CP1.6). The page keeps the fold only while it is open; it stores nothing.
   const planFolded = new Set();
   function renderPlan() {
+    if ($('#plan').hidden) return;
     const show = new Set([...document.querySelectorAll('#plan-filters input')].filter((x) => x.checked).map((x) => x.value));
     const list = $('#plan-list');
     list.textContent = '';
@@ -10171,9 +10500,16 @@ function startCockpit() {
   const savedCards = new Map();    // key -> the parts of its record as saved, compared by identity
   // A card the page has not read in full (a cut body of an older shape) is not judged: not read yet, never a problem.
   const readInFull = (i) => !i._cut && typeof i.body === 'string';
+  const judged = new Map();        // key -> what its checks read, and what they said
   function problemsOf(i) {
     if (!readInFull(i)) return null;
-    return SEChecks.problems({ state: i.state, labels: labelsOf(i), body: i.body }, null, traceOf(i._repo));
+    // Each draw asks for every card; the checks run again only where something they read has changed.
+    const labels = labelsOf(i), reads = [i.state, i.body, labels.join('\n'), traceOf(i._repo)];
+    const was = judged.get(i._key);
+    if (was && was.reads.every((x, n) => x === reads[n])) return was.why;
+    const why = SEChecks.problems({ state: i.state, labels, body: i.body }, null, traceOf(i._repo));
+    judged.set(i._key, { reads, why });
+    return why;
   }
   // A card as GitHub sent it, with the page's two keys; what the page computed (its shares) is not kept.
   function wholeIssue(i) {
@@ -10189,7 +10525,7 @@ function startCockpit() {
       const tag = (await sha256Hex(tokens().join('\n'))).slice(0, 12);
       const snap = {
         shape: SHAPE, repos: repos().join('\n'), tokenTag: tag, me,
-        repoState: [...repoState].filter(([, st]) => st.read).map(([k, st]) => [k, { headEtag: st.headEtag, since: st.since, sinceEtag: st.sinceEtag, listAt: st.listAt, pages: st.pages, read: true }]),
+        repoState: [...repoState].filter(([, st]) => st.read).map(([k, st]) => [k, { headEtag: st.headEtag, since: st.since, sinceEtag: st.sinceEtag, listAt: st.listAt, left: st.left, pages: st.pages, read: true }]),
         calFiles: [...calFiles],
         traces: [...traces],
         // MVP's two cards as read, so a restart asks for them with their ETag (CP1.13).
@@ -10315,7 +10651,7 @@ function startCockpit() {
   async function depTask(i) {
     const old = deps.get(i._key);
     const r = await gh(repoPath(i._repo) + '/issues/' + i.number + '/dependencies/blocked_by?per_page=100', { etag: old && old.etag });
-    const blockers = r.status === 304 ? old.blockers : (r.data || []).map((b) => ({ key: keyOf(repoOfUrl(b.repository_url), b.number), state: b.state }));
+    const blockers = r.status === 304 ? old.blockers : (r.data || []).map((b) => ({ key: keyOf(repoOfUrl(b.repository_url), b.number), state: b.state, title: b.title }));
     deps.set(i._key, { updated: depMark(i), etag: r.etag, blockers });
     computeFlow();
   }
@@ -10366,17 +10702,36 @@ function startCockpit() {
   }
 
   // ---------- Replies to the person's note ----------
+  // Leaves the footer of a session out of a rendered comment, and of a line of the tool all but the named paragraphs.
+  function forPerson(body, part) {
+    const last = body.lastElementChild;
+    if (last && /^Generated by Claude Code$/.test(last.textContent.trim())) { const rule = last.previousElementSibling; last.remove(); if (rule && rule.tagName === 'HR') rule.remove(); }
+    if (!part) return;
+    const text = (t) => t.replace(/[^\p{L}\p{N}]+/gu, '');
+    const want = part.map(text).join(' ');
+    for (const e of [...body.children]) if (!want.includes(text(e.textContent))) e.remove();
+  }
+  // What the person said last on a card, and the newest row of its versions: what a card that comes back needs first.
+  function lastSaid(k) {
+    const i = issues.get(k), cc = ccache.get(k);
+    const a = i && cc && personAnswers(cc.comments).pop();
+    if (!a) return null;
+    const t = VERSIONS.parse(i.body), row = VERSIONS.newest(t);
+    const at = t ? t.head.findIndex((h) => /^what changed$/i.test(h)) : -1;
+    return { act: a.act, text: a.text, since: row && at >= 0 ? row.cells[at] || '' : '' };
+  }
   function repliesEl(k) {
     const list = notes.get(k);
     if (!list || !list.length) return null;
     const box = el('section', { class: 'replies' });
-    box.append(el('p', { class: 'replies-head', text: 'Reply to your note (' + list.length + ', newest first)' }));
+    box.append(el('p', { class: 'replies-head', text: 'Reply to your note' + (list.length > 1 ? ' (' + list.length + ', newest first)' : '') }));
     for (const c of list) {
       const app = c.performed_via_github_app;
       const who = ((c.user && c.user.login) || 'unknown') + (app ? ' via ' + (app.slug || app.name || 'an app') : '');
       const doc = new DOMParser().parseFromString('<div id="r">' + (c.body_html || '') + '</div>', 'text/html');
       const body = el('div', { class: 'reply-body' });
       body.append(clean(doc.getElementById('r')));
+      forPerson(body, REPLIES.partOf(c.body));
       box.append(el('div', { class: 'reply' }, el('p', { class: 'reply-meta', text: who + ' · ' + new Date(c.created_at).toLocaleString() }), body));
     }
     return box;
@@ -10507,7 +10862,7 @@ function startCockpit() {
       // Groups reads the comments of the group on screen only.
       const sw = lightView();
       if (needsComments(i) && (!sw || onScreen().includes(i._key))) tasks.push({ r, key: i._key, what: 'comments', run: () => commentTask(i, force) });
-      if (!sw && needsDeps(i)) tasks.push({ r, key: i._key, what: 'links', run: () => depTask(i) });
+      if ((!sw || onScreen().includes(i._key)) && needsDeps(i)) tasks.push({ r, key: i._key, what: 'links', run: () => depTask(i) });
     }
     // A stable sort: in plan order inside each rank, so the rows fill from the top.
     return tasks.map((t, n) => [t, n]).sort((a, b) => a[0].r - b[0].r || a[1] - b[1]).map(([t]) => t);
@@ -10543,7 +10898,7 @@ function startCockpit() {
     if (!d || !i) return;
     if (d.closest('[data-queue]') !== qEls.waiting) { fillInfo(i, d); return; }
     const p = $('.panel', d);
-    if (p.dataset.loaded === '1' && opened.has(k)) return;
+    if (p.dataset.loaded === '1' && opened.has(k)) { if (p.dataset.replies !== repliesMark(k)) drawPanel(k); return; }
     p.textContent = 'Loading…';
     try {
       const r = await gh(repoPath(i._repo) + '/issues/' + i.number, { media: 'application/vnd.github.full+json' });
@@ -10551,6 +10906,7 @@ function startCockpit() {
       drawPanel(k);
     } catch (e) { p.textContent = 'Could not read the issue: ' + e.message; handleError(e); }
   }
+  const repliesMark = (k) => String((notes.get(k) || []).length);
   function drawPanel(k, note, text) {
     const d = itemEls.get(k);
     const o = opened.get(k);
@@ -10577,6 +10933,7 @@ function startCockpit() {
     if (block) msg.textContent = block;
     if (note) msg.textContent = note;
     p.dataset.loaded = '1';
+    p.dataset.replies = repliesMark(k);
   }
   // ---------- The answer buttons and the comment bubble (CP1.5) ----------
   // Four buttons at the end of each row under "Waiting for you": Bless, Send back, Park (Unpark), Comment.
@@ -10706,7 +11063,6 @@ function startCockpit() {
     try { o = await ensureRead(k, msg); } catch (e) { msg.textContent = 'Could not read the issue: ' + e.message; handleError(e); return; }
     if (!o) return;
     const n = o.issue.number;
-    const rp = repoPath(o.repo);
     const tab = tabOf(o.issue);
     const wi = SEChecks.isWorkItem(o.issue.body);
     const la = lineOpts(k, o.issue, act);
@@ -10721,14 +11077,8 @@ function startCockpit() {
       msg.textContent = 'No summary: this ' + (tab === 'output' ? 'design output' : 'design input') + ' has no "For the person" section. Send it back.';
       return;
     }
-    const waitLabel = tab === 'output' ? LABEL['wait-output'] : LABEL['wait-input'];
     for (const b of buttons.children) b.disabled = true;
-    msg.textContent = 'Checking that the issue did not change…';
-    // Move the item at once to the queue of its new state; put it back if the write fails.
     const typed = ta.value;
-    let written = false;
-    // An answer ends a park: the label goes with the wait label.
-    const ov = { remove: [waitLabel, PARKED], add: [AFTER[tab][act]], done: false };
     // Collapse the item to its one row, then take the row out. The row after it takes its place on the screen,
     // so the person does not scroll back up after each answer.
     const rowsBefore = [...qEls.waiting.querySelectorAll('details.item')];
@@ -10738,51 +11088,26 @@ function startCockpit() {
     while (next && (next.hidden || next.classList.contains('q-empty'))) next = next.nextElementSibling;
     if (d0 && !next) next = qEls.working;
     if (d0) { d0.open = false; closeBubble(d0, false); }
-    overrides.set(k, ov);
-    proof.set(k, { ok: true, by: me, via: null, updated: null, comments: [] });
+    // The item moves at once to the queue of its new state; the outbox writes the answer, or puts it back.
+    const going = enqueue({ k, repo: o.repo, number: n, act: act === 'send-back' ? act : 'bless', text, lines: la.lines, notes: la.notes, tab, sha: sha256(o.issue.body) }, o.issue.title);
+    msg.textContent = '';
+    ta.value = '';
+    if (ui) ui.gone(k, typed, act === 'send-back' ? act : 'bless');
     render();
     if (!ui && next && next.isConnected) window.scrollBy(0, next.getBoundingClientRect().top - y0);
     if (!ui) focusAfter(rowsBefore, d0, hadFocus);
-    const putBack = (note) => {
-      overrides.delete(k);
-      proof.delete(k);
-      render();
-      if (ui) { opened.set(k, o); ui.back(k, note, typed); return; }
-      // The move back folds the row and clears its panel; draw the ticket again, with the person's text.
-      opened.set(k, o);
-      drawPanel(k, note, typed);
-      for (const b of buttons.children) b.disabled = !!writeBlock() && b.dataset.act !== 'comment';
-      const d = itemEls.get(k);
-      if (d) d.open = true;
-    };
-    try {
-      // D8: read again with the ETag; write only on 304.
-      const r = await gh(rp + '/issues/' + n, { etag: o.etag, media: 'application/vnd.github.full+json' });
-      if (r.status !== 304) {
-        o.etag = r.etag; o.issue = r.data;
-        putBack('The issue changed after you opened it. Nothing was written. Read the new version below, then answer again.');
-        return;
-      }
-      // What to write comes from src/acts.js (card A3): the record comment, then the labels. write() carries it out.
-      try {
-        await write({ rp, issue: o.issue, act: act === 'send-back' ? 'send back' : 'bless', opts: { text, lines: la.lines, notes: la.notes } });
-      } catch (e) { if (e.recordWritten) written = true; throw e; }
-      written = true;
-      lineState.delete(k);
-      // The answer is written: the comment text is used up.
-      if (ta.value === typed) ta.value = '';
-      if (msg.textContent.startsWith('Checking')) msg.textContent = '';
-      // The next poll confirms the new state and ends the local move.
-      ov.done = true;
-    } catch (e) {
-      putBack(written
-        ? 'Your answer comment was written, but the label change failed: ' + e.message + '. The page tries again at the next poll.'
-        : 'Not written: ' + e.message + '. The item is back in your queue.');
-      handleError(e);
-    }
+    const r = await going;
+    if (r.ok || r.undone || r.gone) return;
+    opened.set(k, r.fresh || o);
+    if (ui) { ui.back(k, r.note, typed); return; }
+    // The move back folds the row and clears its panel; draw the ticket again, with the person's text.
+    drawPanel(k, r.note, typed);
+    for (const b of buttons.children) b.disabled = !!writeBlock() && b.dataset.act !== 'comment';
+    const d = itemEls.get(k);
+    if (d) d.open = true;
   }
   // D9: the comment is the record; labels follow and are retried. All writes go through write(plan): src/page/write.js.
-  const writer = WRITE.makeWriter(gh);
+  const writer = WRITE.makeWriter(gh, { load: () => loadJson(KEY.writes, []), save: (list) => store(KEY.writes, list.length ? JSON.stringify(list) : null) });
   const write = writer.write;
   const retryLabels = writer.retry;
   // Park and Unpark (CP1.3): one label, se:parked, so phone and desktop agree. No comment: the agents see no change.
@@ -10796,28 +11121,13 @@ function startCockpit() {
     const rowsBefore = [...qEls.waiting.querySelectorAll('details.item')];
     const hadFocus = d0 && d0.contains(document.activeElement);
     if (d0) { d0.open = false; closeBubble(d0, false); }
-    const ov = on ? { remove: [], add: [PARKED], done: false } : { remove: [PARKED], add: [], done: false };
-    overrides.set(k, ov);
+    const going = enqueue({ k, repo: i._repo, number: i.number, act: on ? 'later' : 'unpark', tab: tabOf(i), sha: sha256(i.body) }, i.title);
     render();
     focusAfter(rowsBefore, d0, hadFocus && on);
-    const n = i.number;
-    const rp = repoPath(i._repo);
-    try {
-      await write({ rp, issue: i, act: 'park', opts: { off: !on }, retry: false });
-      ov.done = true;
-      // The label changed the issue. The copy the person reads stays the base of an answer while its body is the same.
-      const o = opened.get(k);
-      if (o) {
-        const r = await gh(rp + '/issues/' + n, { media: 'application/vnd.github.full+json' });
-        if (r.data && r.data.body === o.issue.body) { o.etag = r.etag; o.issue = r.data; }
-      }
-    } catch (e) {
-      overrides.delete(k);
-      render();
-      for (const b of buttons.children) b.disabled = false;
-      msg.textContent = 'Not written: ' + e.message + '.';
-      handleError(e);
-    }
+    const r = await going;
+    if (r.ok || r.undone) return;
+    for (const b of buttons.children) b.disabled = false;
+    msg.textContent = r.note;
   }
 
   // ---------- Swipe (CP1.13): a mode of Queues, one waiting card at a time, made for the phone ----------
@@ -10844,6 +11154,7 @@ function startCockpit() {
   }
   function drawSwipe() {
     if (!swipeOn()) return;
+    swShowLast();
     const order = swOrder();
     // While the first read fills the queue, the top follows the order; then it stays while the person reads.
     if (!order.includes(swTop) || (!document.body.dataset.ready && swTop !== order[0])) { swTop = order[0] || null; swEl.text.value = swTexts.get(swTop) || ''; swTexts.delete(swTop); swComment(!!swEl.text.value); swEl.msg.textContent = ''; }
@@ -10854,11 +11165,18 @@ function startCockpit() {
     $('#swipe').dataset.deck = order.map((k) => k.split('#')[1]).join(',');
     const i = swTop && issues.get(swTop);
     const parked = !!i && labelsOf(i).includes(PARKED);
-    const unparked = order.filter((k) => !labelsOf(issues.get(k)).includes(PARKED)).length;
-    $('#sw-part').textContent = !i ? '' : parked ? 'Parked' : 'MVPs';
-    $('#sw-prog').textContent = !i ? '' : (at + 1) + ' of ' + order.length + (parked && unparked === 0 ? ' · the unparked cards are done; now the parked ones' : '');
+    const up = order.filter((k) => !labelsOf(issues.get(k)).includes(PARKED)), unparked = up.length;
+    const later = !!i && !parked && ORDER.behind(i);
+    const front = up.filter((k) => !ORDER.behind(issues.get(k)));
+    $('#sw-front').textContent = frontLine();
+    const lt = i && !parked ? laterText(i) : '';
+    $('#sw-later').textContent = lt;
+    $('#sw-later').hidden = !lt;
+    $('#sw-part').textContent = !i ? '' : parked ? 'Parked' : later ? 'Behind the front:' : 'Matters most now:';
+    $('#sw-prog').textContent = !i ? '' : (parked ? at + 1 - unparked + ' of ' + (order.length - unparked) : later ? at + 1 - front.length + ' of ' + (unparked - front.length) : at + 1 + ' of ' + front.length) + (parked && unparked === 0 ? ' · the unparked cards are done; now the parked ones' : '');
     swEl.card.hidden = !i;
     $('#sw-empty').hidden = !!i;
+    $('#sw-empty').textContent = nothing();
     $('#sw-bar').hidden = !i;
     if (!i) { swEl.card.dataset.card = ''; swDrawn = ''; return; }
     swEl.card.dataset.card = String(i.number);
@@ -10878,6 +11196,7 @@ function startCockpit() {
       if (swShown !== swTop) { swShown = swTop; window.scrollTo(0, 0); }
       if (!o || !d) swEl.body.append(el('p', { class: 'meta', text: 'Loading…' }));
       else {
+        swEl.body.append(...groupsView.intro(swTop, o.issue, tab));
         swEl.body.append(wi ? buildWorkItem(swTop, d, o.issue, cc && cc.comments) : buildTicket(o.issue.body_html, tab, cc && cc.comments));
         if (!wi && !extractSummary(o.issue.body_html, tab)) swEl.body.prepend(el('p', { class: 'none summary', text: 'No summary: send it back.' }));
       }
@@ -10908,6 +11227,7 @@ function startCockpit() {
           if (r.status !== 304) opened.set(k, { etag: r.etag, issue: r.data, repo: i._repo });
         }
         if (needsComments(i)) await commentTask(i, false);
+        if (needsDeps(i)) await depTask(i);
         if (k === swTop) drawSwipe();
       }
     } catch (e) { handleError(e); }
@@ -10918,7 +11238,8 @@ function startCockpit() {
       swEl.msg.textContent = 'Waits for ' + waits.join(', ') + ': bless or send back each line first.';
       for (const id of waits) { const ln = $('.ln[data-line="' + id + '"]', swEl.body); if (ln) ln.classList.add('wait'); }
     },
-    back(k, note, typed) { swTop = k; swDrawn = ''; drawSwipe(); swEl.msg.textContent = note; if (typed) { swEl.text.value = typed; swComment(true); } },
+    gone(k, typed, act) { swGone(k, typed, act); },
+    back(k, note, typed) { swGone(null); swTop = k; swDrawn = ''; drawSwipe(); swEl.msg.textContent = note; if (typed) { swEl.text.value = typed; swComment(true); } },
   };
   // The comment's speech bubble: open or closed; its tail points at the Comment button.
   function swComment(open) {
@@ -10927,6 +11248,26 @@ function startCockpit() {
     b.setAttribute('aria-expanded', String(open));
     if (open) swEl.reason.style.setProperty('--tail', Math.max(8, b.offsetLeft + b.offsetWidth / 2 - 6) + 'px');
   }
+  const DID = { bless: 'Blessed', 'send-back': 'Sent back', later: 'Parked' };
+  // The last card answered here, with its undo: the next card stands in its place at once.
+  let swLast = null;
+  function swGone(k, typed, act) {
+    swLast = k && { k, typed, act, title: issues.get(k).title };
+    swShowLast();
+  }
+  function swShowLast() {
+    const on = !!swLast && canUndo(swLast.k);
+    $('#sw-last').hidden = !on;
+    if (on) $('#sw-last span').textContent = DID[swLast.act] + ': ' + swLast.title;
+  }
+  $('#sw-last button').addEventListener('click', () => {
+    const { k, typed } = swLast;
+    if (!undo(k)) { swShowLast(); return; }
+    swGone(null);
+    swTop = k;
+    drawSwipe();
+    if (typed) { swEl.text.value = typed; swComment(true); }
+  });
   function swAct(act) {
     const k = swTop;
     const i = k && issues.get(k);
@@ -10945,6 +11286,7 @@ function startCockpit() {
       if (swEl.text.value.trim()) swTexts.set(k, swEl.text.value);
       if (labelsOf(i).includes(PARKED)) { swSkip.push(k); swTop = null; drawSwipe(); return; }
       swTop = null;
+      swGone(k, swEl.text.value, 'later');
       return parkItem(k, true, swEl.msg, swEl.acts);
     }
     return answer(k, act, swEl.text, swEl.msg, swEl.acts, swUi);
@@ -10963,13 +11305,13 @@ function startCockpit() {
     if (a) { e.preventDefault(); swAct(a); }
   });
   // ---------- Groups (SPEC R5.e to R5.h): the waiting cards of one group on one screen, src/page/group-view.js ----------
-  // The cards that wait on each card, from the front matter and the links read so far; made again after each draw.
+  // The open cards that wait on each card, as far as GitHub's links are read; made again after each draw.
   let waiters = null;
   const blocking = new Map();      // key -> {mark, list: [{key, title}]}: the cards that wait on a card, as GitHub links them
   function waitersNow() {
     if (waiters) return waiters;
-    const links = new Map([...deps].map(([k, d]) => [k, d.blockers.map((b) => b.key)]));
-    waiters = ORDER.waitersOf([...issues.values()], (i) => stateOf(i).includes(LABEL['done']), links);
+    waiters = new Map();
+    for (const k of deps.keys()) if (issues.has(k)) for (const b of openBlockers(k)) { if (!waiters.has(b)) waiters.set(b, new Set()); waiters.get(b).add(k); }
     for (const [k, b] of blocking) { if (!waiters.has(k)) waiters.set(k, new Set()); for (const x of b.list) waiters.get(k).add(x.key); }
     return waiters;
   }
@@ -10982,6 +11324,7 @@ function startCockpit() {
       const i = issues.get(k);
       if (!i) continue;
       if (needsComments(i)) tasks.push(() => commentTask(i, false));
+      if (needsDeps(i)) tasks.push(() => depTask(i));
       const n = (i.issue_dependencies_summary || {}).blocking || 0;
       const mark = i.updated_at + '|' + n;
       if (n > (waitersNow().get(k) || new Set()).size && (blocking.get(k) || {}).mark !== mark) tasks.push(async () => {
@@ -10993,52 +11336,119 @@ function startCockpit() {
     try { await inPool(tasks); saveSoon(); } catch (e) { handleError(e); }
     render();
   }
-  // One answer from the Groups view: bless, send-back, later or drop, for the text the person read on the card. The
-  // answers go out one after the other, so GitHub gets no burst of writes. Each one reads the card again first: with
-  // another text or state than on the screen, nothing is written.
-  let quickLine = Promise.resolve();
+  // One answer from the Groups view: bless, send-back, later or drop, for the text the person read on the card; or
+  // unpark. It goes through the outbox (src/page/outbox.js): one after the other, after a moment for the
+  // undo, and once there is a network. Each one reads the card again first: with another text or state than on the
+  // screen, nothing is written.
+  const HOLD_MS = pollFloorMs < 2000 && hash.has('hold') ? Number(hash.get('hold')) : 5000;
+  const waitLabel = (tab) => (tab === 'output' ? LABEL['wait-output'] : LABEL['wait-input']);
+  // What an entry writes, and the labels it moves the card by.
+  function planOf(e) {
+    const opts = { text: e.text, lines: e.lines, notes: e.notes }, wait = waitLabel(e.tab);
+    const answered = (to) => ({ remove: [wait, PARKED], add: [to] });
+    return {
+      bless: () => ({ act: 'bless', opts, from: wait, ov: answered(AFTER[e.tab].bless) }),
+      'send-back': () => ({ act: 'send back', opts, from: wait, ov: answered(LABEL['sent-back']) }),
+      later: () => ({ act: 'park', opts: {}, from: wait, ov: { remove: [], add: [PARKED] } }),
+      drop: () => ({ act: 'backlog', opts: { text: e.text }, from: wait, ov: answered(LABEL['backlog']) }),
+      unpark: () => ({ act: 'park', opts: { off: true }, from: wait, ov: { remove: [PARKED], add: [] } }),
+    }[e.act]();
+  }
+  function move(e) {
+    overrides.set(e.k, Object.assign({ done: false }, planOf(e).ov));
+    if (e.act === 'bless' || e.act === 'send-back') proof.set(e.k, { ok: true, by: me, via: null, updated: null });
+  }
+  let memory = [];
+  const earlier = new Set();       // the answers an earlier visit left: no card on screen says why one was not written
+  const outbox = OUTBOX.makeOutbox({
+    read: () => loadJson(KEY.outbox, memory),
+    write: (l) => { memory = l; store(KEY.outbox, l.length ? JSON.stringify(l) : null); },
+    hold: HOLD_MS, now: () => Date.now(), later: (f, ms) => setTimeout(f, ms), send: (e) => sendAnswer(e),
+    changed: () => { if (banner.dataset.kind === 'offline') setBanner(offlineText(), 'offline'); renderSoon(); },
+  });
+  async function sendAnswer(e) {
+    const p = planOf(e), k = e.k;
+    if (Date.now() < pausedUntil) return { wait: true };
+    // Drawn at once: the view finds the card in the deck again, with its new text beside the old one.
+    const back = (note, more) => { overrides.delete(k); proof.delete(k); if (earlier.has(e.id)) setBanner(e.title + ': ' + note, 'error'); render(); return Object.assign({ ok: false, note }, more); };
+    const rp = repoPath(e.repo);
+    try {
+      const read = await gh(rp + '/issues/' + e.number, { media: 'application/vnd.github.full+json' });
+      const now = read.data;
+      const st = SEChecks.canon(now.labels.map((l) => l.name)).filter((l) => STATES.includes(l));
+      const to = p.ov.add.find((l) => STATES.includes(l));
+      let comments = null, issue = now;
+      if (e.tried) comments = await commentsOf(Object.assign({}, now, { _key: k, _repo: e.repo }), true);
+      // A try before this one was cut short after its record: only the labels are missing, or not even they.
+      const ours = e.tried ? comments.filter((c) => { const r = ANSWERS.parse(c); return r && !r.bad && r.body_sha256 === sha256(now.body) && r.act.startsWith(e.act) && c.created_at >= e.tried; }).pop() : null;
+      // A newer record from another device wins over it.
+      const over = !!ours && ANSWERS.records(comments).pop().c !== ours, recorded = !!ours && !over;
+      // The act reads the comments as they were before its own record.
+      if (recorded) comments = comments.filter((c) => c !== ours);
+      if (recorded && st.join() === to) return done();
+      if (recorded) issue = Object.assign({}, now, { labels: now.labels.filter((l) => !STATES.includes(SEChecks.canon([l.name])[0])).concat({ name: p.from }) });
+      else if (over || now.state !== 'open' || (e.act !== 'unpark' && sha256(now.body) !== e.sha) || st.join() !== p.from) {
+        overrides.delete(k);
+        merge(e.repo, [now]);
+        const gone = over || now.state !== 'open' || st.join() !== p.from;
+        return back(gone ? 'It had moved on, so nothing was written.' : 'The card changed after you read it. Nothing was written. Read the new text, then answer again.', { gone, fresh: { etag: read.etag, issue: now, repo: e.repo } });
+      }
+      // GitHub's own clock: a record from this time on is this answer's.
+      if (!e.tried) outbox.note(e, { tried: now.updated_at });
+      await write({ rp, issue, act: p.act, opts: Object.assign({ comments }, p.opts), retry: e.act !== 'later' && e.act !== 'unpark', recorded });
+      return done();
+    } catch (x) {
+      handleError(x);
+      // No network, a token that has run out, or a wait that GitHub asks for: the answer stays, and goes out later.
+      // The outbox alone holds it then; with any other refusal of a label, the writer alone does (write.js).
+      if (x.status === -1 || x.status === 401 || rateLimited(x)) { writer.forget(rp, e.number); return { wait: true }; }
+      return back(x.recordWritten ? 'Your answer was written, but the label change failed: ' + x.message + '. The page tries again at the next poll.' : 'Not written: ' + x.message + '.');
+    }
+    function done() {
+      if (e.act !== 'later' && e.act !== 'unpark') lineState.delete(k);
+      opened.delete(k);
+      const ov = overrides.get(k);
+      if (ov) ov.done = true;
+      return { ok: true };
+    }
+  }
+  function enqueue(e, title) {
+    move(e);
+    renderSoon();
+    return outbox.add(Object.assign({ title }, e));
+  }
   function quick(k, act, text, shown) {
     const tab = tabOf(shown);
-    const wait = tab === 'output' ? LABEL['wait-output'] : LABEL['wait-input'];
     const la = act === 'later' || act === 'drop' ? { waits: [] } : lineOpts(k, shown, act);
     if (la.waits.length) return Promise.resolve({ ok: false, note: 'Waits for ' + la.waits.join(', ') + '.' });
-    const plan = {
-      bless: { act: 'bless', opts: { text, lines: la.lines, notes: la.notes }, ov: { remove: [wait, PARKED], add: [AFTER[tab][act]] } },
-      'send-back': { act: 'send back', opts: { text, lines: la.lines, notes: la.notes }, ov: { remove: [wait, PARKED], add: [AFTER[tab][act]] } },
-      later: { act: 'park', opts: {}, ov: { remove: [], add: [PARKED] } },
-      drop: { act: 'backlog', opts: { text }, ov: { remove: [wait, PARKED], add: [LABEL['backlog']] } },
-    }[act];
-    const ov = Object.assign({ done: false }, plan.ov);
-    overrides.set(k, ov);
-    if (act === 'bless' || act === 'send-back') proof.set(k, { ok: true, by: me, via: null, updated: null });
-    renderSoon();
-    // Drawn at once: the view finds the card in the deck again, with its new text beside the old one.
-    const back = (note) => { overrides.delete(k); proof.delete(k); render(); return { ok: false, note }; };
-    const run = async () => {
-      if (Date.now() < pausedUntil) return back('Not written: GitHub asked the page to wait. Answer again after ' + new Date(pausedUntil).toLocaleTimeString() + '.');
-      const rp = repoPath(shown._repo);
-      try {
-        const now = (await gh(rp + '/issues/' + shown.number, { media: 'application/vnd.github.full+json' })).data;
-        const st = SEChecks.canon(now.labels.map((l) => l.name)).filter((l) => STATES.includes(l));
-        if (now.state !== 'open' || now.body !== shown.body || st.join() !== wait) {
-          overrides.delete(k);
-          merge(shown._repo, [now]);
-          const gone = now.state !== 'open' || st.join() !== wait;
-          return Object.assign(back('The card changed after you read it. Nothing was written. Read the new text, then answer again.'), { gone });
-        }
-        await write({ rp, issue: now, act: plan.act, opts: plan.opts, retry: act !== 'later' });
-        if (act !== 'later') lineState.delete(k);
-        opened.delete(k);
-        ov.done = true;
-        return { ok: true };
-      } catch (e) {
-        handleError(e);
-        return back(e.recordWritten ? 'Your answer was written, but the label change failed: ' + e.message + '. The page tries again at the next poll.' : 'Not written: ' + e.message + '.');
-      }
-    };
-    const r = quickLine.then(run);
-    quickLine = r.catch(() => {});
-    return r;
+    return enqueue({ k, repo: shown._repo, number: shown.number, act, text, lines: la.lines, notes: la.notes, tab, sha: sha256(shown.body) }, shown.title);
+  }
+  // Undo, for a wrong tap: only while the answer has not left the device.
+  const canUndo = (k) => { const e = outbox.find(k); return !!e && !e.tried && e.act !== 'unpark'; };
+  function undo(k) {
+    if (!outbox.cancel(k)) return false;
+    overrides.delete(k);
+    proof.delete(k);
+    render();
+    return true;
+  }
+  let offlineWhy = '';
+  const offlineText = () => { const n = outbox.list().length; return 'No connection to GitHub (' + offlineWhy + ').' + (n ? ' ' + (n === 1 ? 'Your answer waits' : 'Your ' + n + ' answers wait') + ' on this device and will go out when it is back.' : ' You can go on: your answers wait here until it is back.'); };
+  // The network is back, or the page comes into sight again: ask at once. Out of sight, the browser may stop the page at
+  // any time: what is still in its moment goes out now, and what the person typed is kept.
+  window.addEventListener('online', () => { if (document.body.dataset.ready) schedule(0); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') { keepTyped(); outbox.pump(true); } else if (timer) schedule(0);
+  });
+  window.addEventListener('pagehide', () => keepTyped());
+  // What the person typed and has not sent: the notes, and the answers to the lines with the text they are for.
+  const typed = loadJson(KEY.typed, { notes: [], lines: [] });
+  for (const [k, l] of typed.lines) lineState.set(k, Object.assign({ open: new Set(), body: null }, l));
+  function keepTyped() {
+    const some = (x) => Object.keys(x).length > 0;
+    const lines = [...lineState].filter(([, l]) => some(l.ans) || some(l.notes)).map(([k, l]) => [k, { ans: l.ans, notes: l.notes, says: l.says }]);
+    const notes = groupsView.notes();
+    store(KEY.typed, lines.length || notes.length ? JSON.stringify({ notes, lines }) : null);
   }
   // The full text of a card, in the card's own place: the ticket the other views show.
   async function groupFull(k, box) {
@@ -11053,15 +11463,29 @@ function startCockpit() {
       box.append(SEChecks.isWorkItem(o.issue.body) ? buildWorkItem(k, d, o.issue, cc && cc.comments) : buildTicket(o.issue.body_html, tabOf(o.issue), cc && cc.comments));
     } catch (e) { box.textContent = 'Could not read the card: ' + e.message; handleError(e); }
   }
+  // ---------- The front (SPEC R5.m) ----------
+  function openBlockers(k) { return ((deps.get(k) || {}).blockers || []).filter((b) => { const x = issues.get(b.key); return x ? x.state === 'open' : b.state === 'open'; }).map((b) => b.key); }
+  function frontLine() {
+    const f = ORDER.front(swDeck.filter((i) => !labelsOf(i).includes(PARKED)));
+    return 'Front: ' + (f.front ? f.front + (f.front === 1 ? ' card' : ' cards') + (f.open ? ', of these ' + f.open + ' open others' : '') : 'no card') + '.' + (f.later ? ' Later: ' + f.later + '.' : '');
+  }
+  // For what a card behind the front waits; empty for a card of the front.
+  function laterText(i) {
+    if (!ORDER.behind(i)) return '';
+    const by = openBlockers(i._key), n = Math.max(by.length, i.issue_dependencies_summary.blocked_by);
+    const x = by.map((k) => issues.get(k)).filter(Boolean)[0];
+    const name = x ? x.title + ' (' + planState(x)[1] + ')' : by.length ? deps.get(i._key).blockers.find((b) => b.key === by[0]).title : '';
+    return 'Later: it waits for ' + (name ? name + (n > 1 ? ' and ' + (n - 1) + ' more' : '') : n + ' open ' + (n === 1 ? 'card' : 'cards')) + '.';
+  }
   const groupsView = groupView({
-    $, el, repos, tabOf, waiters: waitersNow, lines: linesOf, replies: repliesEl, canWrite: writeBlock, quick, full: groupFull, read: groupRead,
-    ready: () => document.body.dataset.ready === '1',
+    front: frontLine, later: laterText,
+    $, el, repos, tabOf, waiters: waitersNow, lines: linesOf, replies: repliesEl, said: lastSaid, issues: () => [...issues.values()], canWrite: writeBlock, quick, undo, canUndo, typed: typed.notes, unsent: (k) => { const e = outbox.find(k); return !!e && (Date.now() - e.at > HOLD_MS + 1500 || statusEl.dataset.conn === 'offline'); }, full: groupFull, read: groupRead,
+    ready: () => document.body.dataset.ready === '1', nothing,
     deck: () => swDeck.filter((i) => !labelsOf(i).includes(PARKED)),
     parked: () => swDeck.filter((i) => labelsOf(i).includes(PARKED)).length,
     titleOf: (k) => (issues.get(k) || {}).title || titles().get(k),
     log: () => loadJson(KEY.pace, []), setLog: (l) => store(KEY.pace, JSON.stringify(l)),
   });
-  window.addEventListener('beforeunload', (e) => { if (groupsView.writing() || writer.pending.length) e.preventDefault(); });
 
   // The views: MVP (the one card that matters now), Groups, Queues and Plan.
   function showView(name) {
@@ -11074,6 +11498,7 @@ function startCockpit() {
     document.body.dataset.swipe = swipeOn() ? '1' : '';
     if (swipeOn()) { swDrawn = ''; swReadFor = ''; swShown = null; drawSwipe(); }
     groupsView.render();
+    renderPlan();
   }
   // The floating answer bar sits under the sticky header, whatever its height.
   const headEl = $('header');
@@ -11114,6 +11539,21 @@ function startCockpit() {
     help.close();
     await start();
   });
+  // A token that has run out: a new one takes its place, and the page goes on with what it holds.
+  $('#r-save').addEventListener('click', async () => {
+    const tok = $('#r-token').value.trim();
+    if (!tok) { $('#r-err').textContent = 'Paste the new token.'; return; }
+    setTokens(tokens().filter((t) => !refused.has(t) && t !== tok).concat(tok));
+    $('#r-token').value = '';
+    $('#renew').close();
+    if (!issues.size || !document.body.dataset.ready) { await start(); return; }
+    setConn('idle');
+    try { me = (await gh('/user')).data.login; } catch (e) { handleError(e); return; }
+    saveSoon();
+    render();
+    schedule(0);
+  });
+  $('#r-help').addEventListener('click', () => { $('#renew').close(); showHelp('', 'token'); });
   function showSettings() {
     $('#s-repo').value = repos().join('\n');
     $('#s-repo').readOnly = !!LINK_REPOS;
@@ -11255,6 +11695,8 @@ function startCockpit() {
     if (linkNote()) setBanner(linkNote(), 'error');
     checkSource();
     try {
+      // An answer the page before this one did not finish. One that still fails is tried again at each poll.
+      if (writer.pending.length) await retryLabels().catch(() => {});
       // From the cache first, if it fits this page version, these repositories and this token.
       const tag = (await sha256Hex(tokens().join('\n'))).slice(0, 12);
       const snap = await loadSnap();
@@ -11264,22 +11706,28 @@ function startCockpit() {
         render();
         await revalidate();
         setLive();
+        outbox.pump();
         schedule();
         return;
       }
       partial = false;
-      try { await fullRead(); } catch (e) { partial = true; throw e; }
+      await fullRead();
       render();
       saveSoon();
       setLive();
+      outbox.pump();
     } catch (e) {
       // What has loaded stays on the page, with the error; never an empty page that looks like "nothing to do".
+      partial = true;
       render();
       handleError(e);
       if (e.status === 401) return;
     }
     schedule();
   }
+  // Answers of an earlier visit that are not out yet: their cards stand where the answers put them.
+  // An answer both memories hold is the outbox's.
+  for (const e of outbox.list()) { earlier.add(e.id); move(e); writer.forget(repoPath(e.repo), e.number); }
   start();
 }
 
@@ -11864,6 +12312,7 @@ module.exports = { showDocs, isDocs };
 const { SILENT } = require('../template/checks.js');
 const G = require('./groups.js');
 const PACE = require('./pace.js');
+const { behind } = require('./order.js');
 
 const DONE_WORD = { bless: 'Blessed', 'bless-with-changes': 'Blessed with your note', 'send-back': 'Sent back', later: 'Set aside for later', drop: 'Dropped into the backlog', gone: 'Moved on before your answer, so nothing was written' };
 const KEYS = [['j k', 'next and previous card'], ['y', 'yes to its next question'], ['b', 'bless'], ['n', 'note'], ['s', 'send back'], ['l', 'later'], ['x', 'in or out of the group'], ['o', 'full text'], ['Shift B', 'bless the group'], ['[ ]', 'other group']];
@@ -11873,13 +12322,14 @@ const KEYS = [['j k', 'next and previous card'], ['y', 'yes to its next question
 // canWrite() -> null or why not, quick(key, act, text, issue) -> { ok, note }, full(key, box), read(keys), log, setLog }
 function groupView(p) {
   const { $, el } = p;
+  const SAID = { 'send-back': 'You sent it back', bless: 'You blessed it before', 'bless-with-changes': 'You blessed it before, with a note', drop: 'You dropped it before' };
   const root = $('#groups');
   const box = $('#g-cards'), pick = $('#g-pick'), foot = $('#g-foot'), head = $('#g-what');
   let cur = null;                  // the group on screen: { firm: chosen from all cards, not while they load, at: its place, key, name, element, unlocks, keys }; it stays while the person works
   let list = [];                   // the groups as drawn last
   let readFor = '';
   const cards = new Map();         // key -> the card on screen: { e, issue, brief, ... }
-  const drafts = new Map();        // key -> the note typed
+  const drafts = new Map(p.typed); // key -> the note typed
   const seen = new Map();          // key -> the body the person saw here last
   const out = new Set();           // the cards the person took out of the group's bless
   const answered = new Map();      // key -> { act, state: 'writing' | 'done', title, was: the card's last change before it }: until it waits again
@@ -11927,6 +12377,21 @@ function groupView(p) {
   const noteOf = (k) => (drafts.get(k) || '').trim();
 
   // ---------- One card ----------
+  // What a card gives, and the plan or the result.
+  function gist(b, tab) {
+    const out = b.outcome ? [rich('p', b.outcome, { class: 'gc-out' })] : [];
+    if (b.see) { const s = rich('p', b.see, { class: 'gc-see' }); s.prepend(el('b', { text: tab === 'output' ? 'You get: ' : 'The plan: ' })); out.push(s); }
+    return out;
+  }
+  // What a card that comes back needs first: the person's own last word, the newest version, the replies.
+  function again(s, replies) {
+    const out = [];
+    if (s && SAID[s.act]) {
+      out.push(el('p', { class: 'gc-again', text: SAID[s.act] + (s.text ? ': “' + s.text + '”' : '.') }));
+      if (s.since) { const x = rich('p', s.since); x.prepend(el('b', { text: 'Its newest version: ' })); out.push(x); }
+    }
+    return replies ? out.concat(replies) : out;
+  }
   function draw(c) {
     const { issue: i, brief: b, key: k } = c;
     const result = c.tab === 'output';
@@ -11939,10 +12404,11 @@ function groupView(p) {
       el('a', { class: 'num', href: i.html_url || 'https://github.com/' + i._repo + '/issues/' + i.number, target: '_blank', rel: 'noopener noreferrer', text: '#' + i.number }),
       el('label', { class: 'gc-in' }, c.inText, c.tick)), el('h3', { id, text: i.title }));
     if (c.changed) e.append(el('p', { class: 'gc-changed', text: 'The text changed since you read it here. This is the new version.' }));
+    e.append(...gist(b, c.tab));
+    c.later = el('p', { class: 'gc-later' });
+    e.append(c.later);
     c.replies = el('div');
     e.append(c.replies);
-    if (b.outcome) e.append(rich('p', b.outcome, { class: 'gc-out' }));
-    if (b.see) { const s = rich('p', b.see, { class: 'gc-see' }); s.prepend(el('b', { text: result ? 'You get: ' : 'The plan: ' })); e.append(s); }
     if (b.summary) e.append(el('ul', { class: 'gc-sum' }, ...b.summary.map((x) => rich('li', x))));
     if (!b.item && !b.summary) e.append(el('p', { class: 'gc-none', text: 'It has no summary for you, so there is nothing to bless. Send it back.' }));
     c.asks = new Map();
@@ -12017,11 +12483,17 @@ function groupView(p) {
       const a = answered.get(k);
       c.e.dataset.done = a ? a.act : '';
       if (a) {
-        if (!c.over) { c.over = el('p', { class: 'gc-over' }); c.e.append(c.over); }
-        c.over.textContent = DONE_WORD[a.act] + (a.state === 'writing' ? ' (writing…)' : '') + ': ' + a.title;
+        if (!c.over) {
+          const b = el('button', { type: 'button', 'data-act': 'undo', text: 'Undo' });
+          b.addEventListener('click', () => undo([k]));
+          c.over = { box: el('div', { class: 'gc-over' }, el('p'), b), b };
+          c.e.append(c.over.box);
+        }
+        c.over.box.firstChild.textContent = DONE_WORD[a.act] + (p.unsent(k) ? ', not sent yet' : '') + ': ' + a.title;
+        c.over.b.hidden = !p.canUndo(k);
         continue;
       }
-      if (c.over) { c.over.remove(); c.over = null; }
+      if (c.over) { c.over.box.remove(); c.over = null; }
       const ans = ansOf(c), waits = waitsFor(c), ok = canBless(c), note = noteOf(k);
       for (const [id, q] of c.asks) { q.yes.setAttribute('aria-pressed', String(ans[id] === 'bless')); q.no.setAttribute('aria-pressed', String(ans[id] === 'send-back')); }
       c.tick.checked = inGroup(c);
@@ -12033,12 +12505,18 @@ function groupView(p) {
       c.acts.bless.title = ok ? '' : 'Waits for your answer to ' + waits.join(', ');
       if (c.acts.drop) c.acts.drop.textContent = c.sure ? 'Drop it: tap again' : 'Drop';
       for (const x of ['bless', 'send-back', 'later', 'drop']) if (c.acts[x]) c.acts[x].disabled = !!block;
+      c.later.textContent = p.later(c.issue);
+      c.later.hidden = !c.later.textContent;
       const u = G.unlockOf(c.issue, p.waiters());
       const names = [...u.keys].map(p.titleOf).filter(Boolean);
       c.waits.textContent = !u.n ? '' : many(u.n, 'card waits', 'cards wait') + ' on it' + (names.length ? ': ' + names.slice(0, 3).join('; ') + (u.n > Math.min(3, names.length) ? ' and ' + (u.n - Math.min(3, names.length)) + ' more' : '') : '') + '.';
       c.msg.textContent = said.get(k) || '';
-      const r = p.replies(k), sig = r ? r.textContent : '';
-      if (c.sig !== sig) { c.sig = sig; c.replies.textContent = ''; if (r) c.replies.append(r); }
+      const r = p.replies(k), s = p.said(k), sig = JSON.stringify(s) + (r ? r.textContent : '');
+      if (c.sig !== sig) {
+        c.sig = sig;
+        c.replies.textContent = '';
+        c.replies.append(...again(s, r));
+      }
     }
     drawFoot(block);
     drawProgress();
@@ -12064,12 +12542,18 @@ function groupView(p) {
       if (block) foot.append(el('p', { class: 'msg', text: block }));
     } else {
       const next = list.length > 1 ? beside(1) : null;
-      foot.append(el('p', { class: 'g-done', text: cur.name + ' is done.' }));
+      const can = cur.keys.filter((k) => answered.has(k) && p.canUndo(k));
+      foot.append(el('p', { class: 'g-done', text: cur.title + ' is done.' }));
       if (next) {
-        const b = el('button', { type: 'button', 'data-group-act': 'next', text: 'Next: ' + next.name + ' (' + many(next.cards.length, 'card') + ')' });
+        const b = el('button', { type: 'button', 'data-group-act': 'next', text: 'Next: ' + next.title + ' (' + many(next.cards.length, 'card') + ')' });
         b.addEventListener('click', () => go(next.key));
         foot.append(el('div', { class: 'buttons' }, b));
       } else foot.append(el('p', { class: 'meta', text: 'Nothing else waits for you.' }));
+      if (can.length > 1) {
+        const b = el('button', { type: 'button', 'data-group-act': 'undo', text: 'Undo all ' + can.length });
+        b.addEventListener('click', () => undo(can));
+        foot.append(el('div', { class: 'buttons' }, b));
+      }
     }
     if (had) { const b = $('button', foot); if (b) b.focus({ preventScroll: true }); }
   }
@@ -12078,6 +12562,7 @@ function groupView(p) {
     const wait = p.deck().filter((i) => !answered.has(i._key));
     const t = PACE.left(log, wait.length, wait.reduce((n, i) => n + G.wordsOf(briefOf(i)), 0));
     const later = p.parked();
+    $('#g-front').textContent = p.front();
     $('#g-progress').textContent = !wait.length ? PACE.today(log, now) + ' answered today' + (later ? ' · ' + later + ' for later' : '')
       : wait.length + ' wait · ' + PACE.today(log, now) + ' answered today · about ' + minutes(t.min) + (t.guess ? ' to read' : ' at your pace') + (later ? ' · ' + later + ' for later' : '');
   }
@@ -12098,6 +12583,7 @@ function groupView(p) {
   async function write(c, act) {
     const r = await p.quick(c.key, act, noteOf(c.key), c.issue);
     // Later writes no note, so the note stays.
+    if (r.undone) { render(); return; }
     if (r.ok) { if (act !== 'later') drafts.delete(c.key); if (answered.has(c.key)) answered.get(c.key).state = 'done'; }
     // A card that no longer waits leaves one line that says so; any other comes back with the reason.
     else if (r.gone) answered.set(c.key, { act: 'gone', state: 'done', title: c.issue.title });
@@ -12128,6 +12614,13 @@ function groupView(p) {
     update();
     return Promise.all(yes.map((c) => write(c, 'bless')));
   }
+  // Takes answers back: the card stands here again, with its note.
+  function undo(keys) {
+    const back = keys.filter((k) => p.undo(k));
+    for (const k of back) answered.delete(k);
+    p.setLog(PACE.add(p.log(), Date.now(), -back.length));
+    render();
+  }
   async function full(c) {
     const on = c.full.hidden;
     c.full.hidden = !on;
@@ -12137,6 +12630,13 @@ function groupView(p) {
   }
 
   // ---------- The screen ----------
+  // The group that holds a card, with the card in sight.
+  function open1(k) {
+    render();
+    const g = list.find((x) => (x.cards || []).some((i) => i._key === k));
+    if (g) go(g.key);
+    if (cards.has(k)) { cards.get(k).e.scrollIntoView({ block: 'start' }); cards.get(k).e.focus({ preventScroll: true }); }
+  }
   function go(key) {
     cur = null;
     answered.clear();
@@ -12154,21 +12654,22 @@ function groupView(p) {
     for (const [k, a] of answered) if (a.state === 'done' && by.has(k) && by.get(k).updated_at !== a.was) answered.delete(k);
     // The group on screen stays as it is while the person works on it; the others are made of the cards outside it.
     const pinned = cur && cur.firm && !key ? cur : null;
-    const others = G.groups(deck.filter((i) => !(pinned && pinned.keys.includes(i._key))), { repos: p.repos(), waiters: p.waiters() });
+    const others = G.groups(deck.filter((i) => !(pinned && pinned.keys.includes(i._key))), { repos: p.repos(), waiters: p.waiters(), all: p.issues() });
     if (!pinned) {
       const g = others.find((x) => x.key === key) || others[0];
-      cur = g ? { firm: p.ready(), at: others.indexOf(g), key: g.key, name: g.name, element: g.element, unlocks: g.unlocks, keys: g.cards.map((i) => i._key) } : null;
+      cur = g ? { firm: p.ready(), at: others.indexOf(g), key: g.key, name: g.name, title: g.title, element: g.element, unlocks: g.unlocks, keys: g.cards.map((i) => i._key) } : null;
       list = others;
     } else {
       list = others.slice();
       list.splice(pinned.at, 0, Object.assign({}, pinned, { cards: pinned.keys.filter((k) => by.has(k) && !answered.has(k)) }));
     }
     $('#g-empty').hidden = !!cur;
-    $('#g-empty').textContent = p.ready() ? 'Nothing waits for you.' : 'Reading the cards…';
-    for (const x of [box, foot, head, pick.parentElement]) x.hidden = !cur;
+    $('#g-empty').textContent = p.ready() ? p.nothing() : 'Reading the cards…';
+    for (const x of [box, foot, head, $('#g-title'), pick.parentElement]) x.hidden = !cur;
     if (!cur) { box.textContent = ''; drawProgress(); return; }
     drawPick();
-    head.textContent = [cur.element, cur.unlocks ? many(cur.unlocks, 'card waits', 'cards wait') + ' on this group' : 'nothing waits on this group'].filter(Boolean).join(' · ');
+    $('#g-title').textContent = cur.title;
+    head.textContent = [cur.name, cur.element, cur.unlocks ? many(cur.unlocks, 'card waits', 'cards wait') + ' on this group' : 'nothing waits on this group'].filter(Boolean).join(' · ');
     for (const k of [...cards.keys()]) if (!cur.keys.includes(k)) { cards.get(k).e.remove(); cards.delete(k); }
     cur.keys.forEach((k, at) => {
       const i = by.get(k), c = cards.get(k);
@@ -12178,7 +12679,8 @@ function groupView(p) {
         const n = { key: k, issue: i, tab: p.tabOf(i), brief: briefOf(i), changed: seen.has(k) && seen.get(k) !== i.body };
         // A new text needs a new look, and text no button answers needs one too: the card is not in the group's bless
         // until the person puts it there.
-        if (n.changed || (n.brief.loose.length && !seen.has(k))) out.add(k);
+        // So does a card behind the front: the person works layer by layer.
+        if (n.changed || ((n.brief.loose.length || behind(i)) && !seen.has(k))) out.add(k);
         seen.set(k, i.body);
         cards.set(k, n);
         const e = draw(n);
@@ -12192,11 +12694,11 @@ function groupView(p) {
     if (p.ready() && want !== readFor) { readFor = want; p.read(cur.keys); }
   }
   function drawPick() {
-    const sig = list.map((g) => g.key + g.cards.length).join('|') + cur.key;
+    const sig = list.map((g) => g.key + g.title + g.cards.length).join('|') + cur.key;
     if (pick.dataset.sig === sig) return;
     pick.dataset.sig = sig;
     pick.textContent = '';
-    for (const g of list) pick.append(el('option', { value: g.key, text: g.name + ' · ' + many(g.cards.length, 'card') + (g.unlocks ? ' · unlocks ' + g.unlocks : '') }));
+    for (const g of list) pick.append(el('option', { value: g.key, text: g.title + (/[, ]/.test(g.name) ? '' : ' (' + g.name + ')') + ' · ' + many(g.cards.length, 'card') + (g.unlocks ? ' · unlocks ' + g.unlocks : '') }));
     pick.value = cur.key;
   }
   const beside = (d) => { const at = list.findIndex((g) => g.key === cur.key); return list[(at + d + list.length) % list.length]; };
@@ -12229,7 +12731,10 @@ function groupView(p) {
     act();
   });
 
-  return { render: () => render(), keys: () => (cur ? cur.keys : []), writing: () => [...answered.values()].filter((a) => a.state === 'writing').length };
+  // The head of a card for the other views.
+  const intro = (k, i, tab) => gist(G.brief(i, tab), tab).concat(again(p.said(k), p.replies(k)));
+
+  return { intro, render: () => render(), open: open1, notes: () => [...drafts].filter(([, t]) => t.trim()), keys: () => (cur ? cur.keys : []) };
 }
 
 module.exports = { groupView };
@@ -12384,14 +12889,23 @@ function unlockOf(i, waiters) {
   const keys = new Set(waiters.get(i._key) || []);
   return { keys, n: Math.max(keys.size, (i.issue_dependencies_summary || {}).blocking || 0) };
 }
-// groups(cards, ctx): [{ key, repo, name, element, cards, unlocks }], the group whose bless unlocks most first.
-// ctx: { repos, waiters: Map of key -> Set of keys }. A group with one card would be a screen of its own: such cards
+// groups(cards, ctx): [{ key, repo, name, title, element, cards, front, unlocks }], the group whose bless unlocks most first.
+// ctx: { repos, waiters: Map of key -> Set of keys, all: every card the page holds }. A group with one card would be a screen of its own: such cards
 // stand together by the letters of their group (PG2, PG3, PG4: "PG"), then by their element, then ALONE to a screen.
 const ALONE = 8;
+// The plain title of a group: that of the card which has the group's code as its id; else its first card's; for cards
+// that only share a screen, their element.
+const bare = (i) => { const id = ORDER.packageId(i); return id && i.title.startsWith(id) ? i.title.slice(id.length).trim() || id : i.title; };
+function titleOf(g, all) {
+  if (g.cards.length > 1 && new Set(g.cards.map(groupOf)).size > 1) return (g.element ? g.element + ': ' : '') + g.cards.length + ' separate topics';
+  const own = all.find((i) => i._repo === g.repo && ORDER.packageId(i) === g.name);
+  return own ? bare(own) : bare(g.cards[0]) + (g.cards.length > 1 ? ' and ' + (g.cards.length - 1) + ' more' : '');
+}
 function groups(cards, ctx) {
   const plan = ORDER.planCmp(ctx.repos);
   const unlock = new Map(cards.map((i) => [i._key, unlockOf(i, ctx.waiters)]));
-  const most = (a, b) => unlock.get(b._key).n - unlock.get(a._key).n || plan(a, b);
+  // The front of a group first (SPEC R5.m).
+  const most = (a, b) => ORDER.behind(a) - ORDER.behind(b) || unlock.get(b._key).n - unlock.get(a._key).n || plan(a, b);
   const out = [];
   // Splits the cards by a name: a name with several cards is a group; the others come back, for the next split.
   const split = (list, nameOf, title) => {
@@ -12409,17 +12923,21 @@ function groups(cards, ctx) {
   else for (let k = 0; k < rest.length; k += ALONE) out.push({ name: 'Single cards: ' + names(rest.slice(k, k + ALONE)), cards: rest.slice(k, k + ALONE) });
   for (const g of out) {
     g.cards.sort(most);
-    const known = new Set(g.cards.flatMap((i) => [...unlock.get(i._key).keys]));
+    // What waits behind the front opens nothing yet.
+    const now = g.cards.filter((i) => !ORDER.behind(i));
+    g.front = now.length;
+    const known = new Set(now.flatMap((i) => [...unlock.get(i._key).keys]));
     // A card of the group that waits on another one of the group is answered here too: the group does not unlock it.
     for (const i of g.cards) known.delete(i._key);
-    g.unlocks = known.size + g.cards.reduce((t, i) => t + unlock.get(i._key).n - unlock.get(i._key).keys.size, 0);
+    g.unlocks = known.size + now.reduce((t, i) => t + unlock.get(i._key).n - unlock.get(i._key).keys.size, 0);
     const els = [...new Set(g.cards.map(elementOf).filter(Boolean))];
     g.element = els.length <= 2 ? els.join(', ') : '';
     g.repo = g.cards[0]._repo;
+    g.title = titleOf(g, ctx.all || cards);
     // The first card may leave the group while the person works on it; the name stays.
     g.key = g.repo + ' ' + g.name;
   }
-  return out.sort((a, b) => b.unlocks - a.unlocks || b.cards.length - a.cards.length || plan(a.cards[0], b.cards[0]));
+  return out.sort((a, b) => !a.front - !b.front || b.unlocks - a.unlocks || b.cards.length - a.cards.length || plan(a.cards[0], b.cards[0]));
 }
 
 module.exports = { sentences, summaryLines, brief, wordsOf, groupOf, unlockOf, groups };
@@ -12489,62 +13007,99 @@ function planCmp(list) {
     return a.number - b.number;
   };
 }
-// ---------- The value of a waiting item (CP1.12) ----------
-// value(x): the number of open cards that wait on x, directly or through other cards, by `blocked_by` in their
-// front matter. An entry is "#N" or "N", "owner/name#N", or a package id of the same repository; others count for nothing.
-// A pure function of the issue list: the page reads nothing more for it.
-function blockersOf(i, all) {
-  const out = [];
-  const bb = B.front(i.body).fields.blocked_by;
-  for (const e of [].concat(bb == null || bb === '' ? [] : bb)) {
-    const s = String(e).trim();
-    let m = /^#?(\d+)$/.exec(s);
-    if (m) { out.push(keyOf(i._repo, Number(m[1]))); continue; }
-    m = /^([\w.-]+\/[\w.-]+)#(\d+)$/.exec(s);
-    if (m) { out.push(keyOf(m[1], Number(m[2]))); continue; }
-    const hit = all.find((x) => x._repo === i._repo && packageId(x) === s);
-    if (hit) out.push(hit._key);
-  }
-  return out;
+// ---------- The front (SPEC R5.m) ----------
+// By GitHub's own links, which its list counts for each card: `blocked_by`, the open cards it waits for, and `blocking`,
+// the open cards it opens. The `blocked_by` line in a card's text is incomplete, so nothing here reads it.
+const links = (i) => i.issue_dependencies_summary || {};
+const behind = (i) => (links(i).blocked_by || 0) > 0;
+const opens = (i) => links(i).blocking || 0;
+// The line over the cards: { front: cards with no open blocker, open: those of them that open others, later: the rest }.
+function front(cards) {
+  const f = cards.filter((i) => !behind(i));
+  return { front: f.length, open: f.filter((i) => opens(i) > 0).length, later: cards.length - f.length };
 }
-// The open cards that wait on each card, directly or through others: Map of key -> Set of keys. links: more blockers
-// per key than the front matter names (the links GitHub keeps), a Map of key -> [keys].
-function waitersOf(all, done, links) {
-  const open = all.filter((i) => i.state === 'open' && !done(i));
-  const direct = new Map(open.map((i) => [i._key, blockersOf(i, all).concat((links && links.get(i._key)) || [])]));
-  const waiters = new Map();
-  for (const c of open) {
-    // Everything c waits on, through the closure; a visited set ends cycles.
-    const seen = new Set([c._key]);
-    const stack = [...direct.get(c._key)];
-    while (stack.length) {
-      const k = stack.pop();
-      if (seen.has(k)) continue;
-      seen.add(k);
-      if (!waiters.has(k)) waiters.set(k, new Set());
-      waiters.get(k).add(c._key);
-      for (const n of direct.get(k) || []) stack.push(n);
-    }
-  }
-  return waiters;
-}
-const valueOf = (all, done) => new Map([...waitersOf(all, done)].map(([k, s]) => [k, s.size]));
-// The MVP order: value, highest first; then the shorter estimate (none last); then the longer wait; then the plan.
-// ctx: { all: every issue the page holds, repos: the repositories in the order of the setting, done(issue) }.
+// The order of the front: what opens most first; then the shorter estimate (none last); then the longer wait; then the
+// plan. ctx: { repos: the repositories in the order of the setting }.
 function mvpOrder(items, ctx) {
-  const value = valueOf(ctx.all, ctx.done || (() => false));
   const est = (i) => { const e = C.estimateOf(i.body); return e == null ? Infinity : e; };
   const plan = planCmp(ctx.repos);
-  return items.slice().sort((a, b) => (value.get(b._key) || 0) - (value.get(a._key) || 0) || est(a) - est(b)
+  return items.slice().sort((a, b) => opens(b) - opens(a) || est(a) - est(b)
     || (a.updated_at < b.updated_at ? -1 : a.updated_at > b.updated_at ? 1 : 0) || plan(a, b));
 }
-// The review order: the cards that are not parked in MVP order, then the parked ones in it (SE CP1.13).
+// The review order: the front, then what is behind it, then the parked cards, each in that order (SE CP1.13).
 // ctx adds parked(issue). Card A2's src/pull.js replaces this function.
 function reviewOrder(cards, ctx) {
-  return C.swipeOrder(cards, ctx.parked || (() => false), (xs) => mvpOrder(xs, ctx));
+  const layers = (xs) => mvpOrder(xs.filter((i) => !behind(i)), ctx).concat(mvpOrder(xs.filter(behind), ctx));
+  return C.swipeOrder(cards, ctx.parked || (() => false), layers);
 }
 
-module.exports = { packageId, natural, planCmp, blockersOf, waitersOf, valueOf, mvpOrder, reviewOrder };
+module.exports = { packageId, natural, planCmp, behind, front, mvpOrder, reviewOrder };
+
+},
+"./page/outbox.js": function (module, exports, require) {
+// The person's answers on their way to GitHub (SPEC R5.l). An answer waits here for a moment, so an undo in that moment
+// leaves no trace; with no network, or with a token that has run out, it stays until it can go out, also over a restart
+// of the page. The answers go one after the other, in their order. Pure: the clock, the storage and the sending come in.
+//
+//   makeOutbox({ read, write, hold, now, later, send, changed })
+//     read() -> [entries], write(entries): the storage; hold: the moment in ms; later(f, ms): a timer
+//     send(entry) -> { ok: true } | { wait: true }: not now, keep it | anything else: the answer is over, and add's
+//     promise gives it
+//   add(entry) -> a promise of what became of it; an entry is plain data with `k`, the card's key
+//   note(entry, more): keeps more data with an entry on its way
+'use strict';
+
+function makeOutbox(o) {
+  const waiting = new Map();       // id -> the function that settles add's promise
+  let going = null, busy = null, timer = 0;
+  const has = (id) => o.read().some((e) => e.id === id);
+  const remove = (id, r) => {
+    o.write(o.read().filter((e) => e.id !== id));
+    const f = waiting.get(id);
+    waiting.delete(id);
+    if (f) f(r);
+    o.changed();
+  };
+  function add(entry) {
+    const e = Object.assign({ id: entry.k + '|' + o.now() + '|' + Math.random().toString(36).slice(2, 7), at: o.now() }, entry);
+    o.write(o.read().concat(e));
+    const p = new Promise((ok) => waiting.set(e.id, ok));
+    wake(o.hold);
+    o.changed();
+    return p;
+  }
+  function wake(ms) { const n = ++timer; o.later(() => { if (n === timer) pump(); }, Math.max(0, ms)); }
+  // Sends what is due; with `all`, also what is still in its moment.
+  function pump(all) {
+    if (!going) going = run(all).finally(() => { going = null; busy = null; });
+    return going;
+  }
+  async function run(all) {
+    for (;;) {
+      const e = o.read()[0];
+      if (!e) return;
+      const wait = e.at + (e.act === 'unpark' ? 0 : o.hold) - o.now();
+      if (!all && wait > 0) { wake(wait); return; }
+      busy = e.id;
+      const r = await o.send(e);
+      busy = null;
+      if (r.wait) return;
+      if (has(e.id) || waiting.has(e.id)) remove(e.id, r);
+    }
+  }
+  function note(e, more) { Object.assign(e, more); o.write(o.read().map((x) => (x.id === e.id ? Object.assign({}, x, more) : x))); }
+  const find = (k) => o.read().filter((e) => e.k === k).pop() || null;
+  // Takes an answer back before it went out; false when it is out, or on its way.
+  function cancel(k) {
+    const e = find(k);
+    if (!e || e.id === busy || e.tried) return false;
+    remove(e.id, { undone: true });
+    return true;
+  }
+  return { add, pump, note, find, cancel, list: () => o.read() };
+}
+
+module.exports = { makeOutbox };
 
 },
 "./page/pace.js": function (module, exports, require) {
@@ -12601,6 +13156,36 @@ module.exports = Object.assign({}, C, {
 });
 
 },
+"./page/replies.js": function (module, exports, require) {
+// What of a card's comments is said to the person (SPEC R5.k): an answer to their note, never a line the tool writes for
+// itself (a claim, a hand-in, a heartbeat), and never the footer of a session. Pure functions of a comment's text.
+'use strict';
+const ANSWERS = require('../answers.js');
+
+const FOOTER = /\n+-{3,}\s*\n+_Generated by \[Claude Code\][^\n]*\s*$/;
+// How each line of the tool starts, of SE's older runner too.
+const TOOL = /^(Claimed|Handed in|Heartbeat|Released|Escalated|Stopped|Sent back) (by|\(|of)|^Template check\b/;
+const HAND_IN = /^Handed in \([^)]*\)\.\s*/;
+
+const words = (body) => String(body || '').replace(/\r\n/g, '\n').replace(FOOTER, '').replace(/<!--[\s\S]*?-{2}>/g, '').trim();
+// The paragraphs of a comment that speak to the person, or null for all of them: a hand-in says what it changed after
+// its first line, and an older report names what it needs.
+function partOf(body) {
+  const t = words(body);
+  if (!TOOL.test(t)) return null;
+  if (HAND_IN.test(t)) return t.replace(HAND_IN, '').split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
+  return t.split(/\n\s*\n/).filter((x) => /\bNeeds you\b/i.test(x));
+}
+// Whether a comment says anything to the person.
+function speaks(c) {
+  if (ANSWERS.parse(c)) return false;
+  const part = partOf(c.body);
+  return part ? part.length > 0 : words(c.body) !== '';
+}
+
+module.exports = { speaks, partOf, words };
+
+},
 "./page/store.js": function (module, exports, require) {
 // The page's own store (SE cockpit CP1.17): one IndexedDB database with one object store, "state". The page keeps its
 // last read there, each card whole, so a start draws at once and asks GitHub only with ETags (SPEC R5.d).
@@ -12639,17 +13224,44 @@ module.exports = { open };
 // written once; the label steps follow (SE cockpit D9).
 //
 // plan: { rp: '/repos/owner/name', issue: the issue as GitHub sent it, act: an act of src/acts.js ('bless',
-//         'send back', 'park'), opts: the act's options, retry: true }
+//         'send back', 'park'), opts: the act's options, retry: true, recorded: its comment is written already }
 // With retry, label steps that fail stay queued, each card on its own, and retry() runs them again at the next poll. A new
 // answer on a card takes the place of the queued one; the same answer again only runs it again. A failure after the
-// comment throws an Error with recordWritten: true. A refusal of acts.steps throws before anything is written.
+// comment throws an Error with recordWritten: true. `keep` { load(), save(list) } holds the queue outside the page: a phone
+// may end the page between two steps, and the page that opens next goes on, on a card that is as it was. A refusal of acts.steps throws before anything is written.
 'use strict';
 const ACTS = require('../acts.js');
+const ANSWERS = require('../answers.js');
+const def = require('../definition.js');
+const { labelsOf } = require('../card.js');
+const sha256 = require('../sha256.js');
+
+const STATE_LABELS = def.states.flatMap((s) => s.labels);
 
 const isRecord = (s) => !!s && s.method === 'POST' && /(^|\/)comments$/.test(s.path);
 
-function makeWriter(gh) {
-  const pending = [];              // { rp, n, steps: those not done yet, record: its comment, adds: the labels it sets, error }
+function makeWriter(gh, keep = { load: () => [], save: () => {} }) {
+  // { rp, n, steps: those not done yet, record: its comment, adds: the labels it sets, from: the label of the state it
+  // answers, sha: of the text it answers, late: a try before this one failed, or an earlier page left it; error }
+  const pending = keep.load().map((x) => ({ ...x, late: true }));
+  const save = () => keep.save(pending.map(({ rp, n, steps, record, adds, from, sha }) => ({ rp, n, steps, record, adds, from, sha })));
+  const same = (a, b) => String(a || '').replace(/\r\n/g, '\n').trim() === String(b || '').replace(/\r\n/g, '\n').trim();
+  // The newest record on a card, read from the last page of its comments back.
+  async function lastRecord(x, count) {
+    for (let p = Math.max(1, Math.ceil(count / 100)); p > 0; p--) {
+      const r = ANSWERS.records((await gh(x.rp + '/issues/' + x.n + '/comments?per_page=100&page=' + p, { method: 'GET' })).data).pop();
+      if (r) return r.c.body;
+    }
+    return '';
+  }
+  // Whether the card is still where the answer left it, with the same text, and no newer record stands on it: another
+  // device may have answered since.
+  async function stands(x) {
+    const i = (await gh(x.rp + '/issues/' + x.n, { method: 'GET' })).data;
+    const at = labelsOf(i).filter((l) => STATE_LABELS.includes(l));
+    return i.state === 'open' && at.includes(x.from) && at.every((l) => l === x.from || x.adds.includes(l)) && sha256(i.body || '') === x.sha
+      && (!x.record || same(await lastRecord(x, i.comments), x.record));
+  }
   // acts' request: a path below repos/<owner>/<name>/, through the page's gh().
   const requestFor = (rp) => async (method, path, body) => (await gh(rp + '/' + path, { method, body })).data;
   // One run at a time: a poll may ask while an answer is still written, and two runs would skip each other's steps.
@@ -12663,16 +13275,21 @@ function makeWriter(gh) {
     let failed = null;
     for (const x of pending.slice()) {
       try {
+        if (x.late && !(await stands(x))) { drop(x); continue; }
+        x.late = false;
         while (x.steps.length && pending.includes(x)) {
           await ACTS.perform([x.steps[0]], requestFor(x.rp));
           x.steps.shift();
+          save();
         }
         drop(x);
-      } catch (e) { x.error = e; failed = failed || e; }
+      } catch (e) { x.error = e; x.late = true; failed = failed || e; }
     }
     if (failed) throw failed;
   }
-  const drop = (x) => { if (pending.includes(x)) pending.splice(pending.indexOf(x), 1); };
+  const drop = (x) => { if (pending.includes(x)) { pending.splice(pending.indexOf(x), 1); save(); } };
+  // Leaves an answer to another part of the page (the outbox): this one tries it no more.
+  const forget = (rp, n) => { for (const x of pending.filter((y) => y.rp === rp && y.n === n)) drop(x); };
   // Runs the queue until x is done or has failed.
   async function finish(x) {
     x.error = null;
@@ -12685,7 +13302,7 @@ function makeWriter(gh) {
     const n = plan.issue.number;
     const old = pending.find((x) => x.rp === plan.rp && x.n === n);
     const again = !!old && !!record && old.record === record;
-    if (record && !again) await ACTS.perform([r.steps[0]], requestFor(plan.rp));
+    if (record && !again && !plan.recorded) await ACTS.perform([r.steps[0]], requestFor(plan.rp));
     try {
       const adds = rest.flatMap((s) => (s.body && s.body.labels) || []);
       if (old && !again) {
@@ -12695,8 +13312,8 @@ function makeWriter(gh) {
       }
       if (plan.retry === false) await ACTS.perform(rest, requestFor(plan.rp));
       else {
-        const x = again ? old : { rp: plan.rp, n, steps: rest.slice(), record, adds };
-        if (!again) pending.push(x);
+        const x = again ? old : { rp: plan.rp, n, steps: rest.slice(), record, adds, from: ACTS.labelOf(r.from), sha: sha256(plan.issue.body || '') };
+        if (!again) { pending.push(x); save(); }
         await finish(x);
       }
     } catch (e) {
@@ -12705,7 +13322,7 @@ function makeWriter(gh) {
     }
     return r;
   }
-  return { write, retry, pending };
+  return { write, retry, forget, pending };
 }
 
 module.exports = { makeWriter };
@@ -13427,9 +14044,9 @@ const RUNNER = [
   { id: 'runs_per_hour', value: 6, does: 'The most runs of the runner and the sweep in any 60 minutes, whoever started them, before the tool starts no more by itself (flow-next). 0: nothing starts by itself; the integrator and a run by hand still start one.' },
   { id: 'merge', value: 'on', does: 'on: the tool merges each blessed output by itself, once runner_check is green on it with the newest base (flow-merge). off: somebody merges by hand.' },
   { id: 'bless_frees', value: 'on', does: 'on: where the person blesses a design that says implementation_api: true, its mark with-person was of the design, and the runner may build it. off: the build waits for a session until somebody takes the mark off.' },
-  { id: 'merge_trivial', value: 'on', does: 'on: an output waits for no yes of the person where the person blessed its design with implementation_trivial: true, and it went to plan with no deviation, choice or open point. off: every output waits.' },
+  { id: 'visible', value: '', does: 'What a person sees: paths separated by spaces, with * and **; ! before one names what nobody sees, and the last that fits counts. An output with green checks that changes none of it, and no text in the code, is accepted without a yes. Empty: every output waits for one.' },
   { id: 'after_merge', value: '', does: 'Workflows the tool starts on the base after each merge, separated by spaces, like pages.yml: a push by the tool starts none by itself. Empty: none.' },
-  { id: 'day_budget_usd', value: 100, does: 'The most the runs may cost in any 24 hours, in US dollars, before the tool starts no more by itself; it says so on a card, and goes on when the oldest cost is a day old. A run it starts gets at most what is left. A run by hand is not held back. 0: no ceiling.' },
+  { id: 'day_budget_usd', value: 50, does: 'The most the runs may cost in any 24 hours, in US dollars, before the tool starts no more by itself; it says so on a card, and goes on when the oldest cost is a day old. A run it starts gets at most what is left. A run by hand is not held back. 0: no ceiling.' },
   { id: 'batch_rounds', value: 3, does: 'Rounds per batch request: the first round and the retry rounds of the refused answers.' },
   { id: 'batch_poll_s', value: 60, does: 'Seconds between two polls of a batch.' },
   { id: 'batch_wait_min', value: 330, does: 'Minutes a job waits for its batch; then it keeps the state file, and the next sweep goes on.' },
@@ -13591,7 +14208,7 @@ module.exports = sha256;
 
 },
 "./stands.js": function (module, exports, require) {
-// What stands still until the person does something (SPEC R5.l): the page lists these cards with one sentence each, so that no
+// What stands still until the person does something (SPEC R5.p): the page lists these cards with one sentence each, so that no
 // card waits for an integrator that is not there. A design or an output that waits for its review is no such card, unless
 // the tool asked something with it. Shared: runs in node and in the browser.
 'use strict';
@@ -15115,11 +15732,14 @@ module.exports = {
       "by": [
         "tool"
       ],
-      "git": "the base takes the merge the check was green on; the issue closes",
+      "git": "the pull request is merged at the commit the check was green on; the issue closes",
       "new": true
     },
     {
-      "from": "done",
+      "from": [
+        "done",
+        "wait-output"
+      ],
       "to": "sent-back",
       "act": "merge fails",
       "by": [
@@ -15129,7 +15749,10 @@ module.exports = {
       "new": true
     },
     {
-      "from": "done",
+      "from": [
+        "done",
+        "wait-output"
+      ],
       "to": "wait-output",
       "act": "merge waits",
       "by": [
