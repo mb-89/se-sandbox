@@ -3,3 +3,5 @@ runner_base: flow-trial
 batch: off
 max_workers: 3
 day_budget_usd: 50
+# No run of the runner or the sweep starts by itself; an integrator or the person starts each.
+runs_per_hour: 0
