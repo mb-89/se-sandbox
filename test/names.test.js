@@ -28,3 +28,8 @@ test('greets four names in one sentence, in the function and in the command', ()
   assert.equal(greet(['Ada', 'Ben', 'Cleo', 'Dan']), 'Hello, Ada, Ben, Cleo and Dan.');
   assert.equal(run('Ada', 'Ben', 'Cleo', 'Dan'), 'Hello, Ada, Ben, Cleo and Dan.\n');
 });
+
+test('greets a name with a hyphen as it is', () => {
+  assert.equal(greet('Anna-Lena'), 'Hello, Anna-Lena.');
+  assert.equal(run('Anna-Lena'), 'Hello, Anna-Lena.\n');
+});
