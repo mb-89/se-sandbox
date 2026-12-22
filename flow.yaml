@@ -4,3 +4,5 @@ batch: off
 max_workers: 3
 # The plan reaches cards of SE that wait for the owner; they do not hold back the trial.
 review_ceiling: 500
+# What a person sees. An output that changes none of it, with green checks and a blessed design, is accepted without a yes.
+visible: README.md requirements.md flow.yaml .github/

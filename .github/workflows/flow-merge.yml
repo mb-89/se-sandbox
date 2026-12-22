@@ -41,7 +41,7 @@ jobs:
           node-version: 22
       - name: Take flow.html from se-flow's dev file
         env:
-          FROM: ${{ vars.FLOW_HTML_URL || 'https://raw.githubusercontent.com/mb-89/se-sandbox/flow-trial/.flow/flow.html' }}
+          FROM: ${{ vars.FLOW_HTML_URL || 'https://mb-89.github.io/se-flow/dev/' }}
         run: |
           mkdir -p "$(dirname "$FLOW")"
           curl -fsSL --proto '=https' --retry 3 -o "$FLOW" "$FROM"
