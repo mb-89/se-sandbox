@@ -7,6 +7,11 @@ name: flow-next
 
 on:
   workflow_dispatch:
+    inputs:
+      release:
+        description: "A card (issue number) that a session holds which has ended: its claim ends, and the card goes back"
+        required: false
+        type: string
   schedule:
     - cron: '23 * * * *'
 
@@ -39,7 +44,7 @@ jobs:
       - name: Take flow.html from se-flow's dev file
         run: |
           mkdir -p "$(dirname "$FLOW")"
-          curl -fsSL --retry 3 -o "$FLOW" "https://mb-89.github.io/se-flow/dev/"
+          curl -fsSL --retry 3 -o "$FLOW" "https://raw.githubusercontent.com/mb-89/se-sandbox/flow-trial/.flow/flow.html"
           node "$FLOW" help > /dev/null
       # The look asks only whether there is a key.
       - name: Look

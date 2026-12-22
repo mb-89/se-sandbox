@@ -62,7 +62,7 @@ jobs:
       - name: Take flow.html from se-flow's dev file
         run: |
           mkdir -p "$(dirname "$FLOW")"
-          curl -fsSL --retry 3 -o "$FLOW" "https://mb-89.github.io/se-flow/dev/"
+          curl -fsSL --retry 3 -o "$FLOW" "https://raw.githubusercontent.com/mb-89/se-sandbox/flow-trial/.flow/flow.html"
           node "$FLOW" help > /dev/null
       - name: Claim
         id: claim
@@ -112,7 +112,7 @@ jobs:
       - name: Take flow.html from se-flow's dev file
         run: |
           mkdir -p "$(dirname "$FLOW")"
-          curl -fsSL --retry 3 -o "$FLOW" "https://mb-89.github.io/se-flow/dev/"
+          curl -fsSL --retry 3 -o "$FLOW" "https://raw.githubusercontent.com/mb-89/se-sandbox/flow-trial/.flow/flow.html"
           node "$FLOW" help > /dev/null
       - uses: actions/download-artifact@v7
         with:
@@ -204,7 +204,7 @@ jobs:
       - name: Take flow.html from se-flow's dev file
         run: |
           mkdir -p "$(dirname "$FLOW")"
-          curl -fsSL --retry 3 -o "$FLOW" "https://mb-89.github.io/se-flow/dev/"
+          curl -fsSL --retry 3 -o "$FLOW" "https://raw.githubusercontent.com/mb-89/se-sandbox/flow-trial/.flow/flow.html"
           node "$FLOW" help > /dev/null
       - name: Hand in
         id: hand-in

@@ -6,12 +6,10 @@
       "mcp__claude-code-remote__create_session",
       "mcp__claude-code-remote__send_message",
       "mcp__claude-code-remote__send_later",
-      "mcp__claude-code-remote__subscribe_pr_activity",
       "mcp__flow__pull",
       "mcp__flow__waiting",
       "mcp__flow__claim",
       "mcp__flow__release",
-      "mcp__flow__end_dead_claims",
       "mcp__flow__moves",
       "mcp__flow__why",
       "mcp__flow__how",
@@ -20,10 +18,8 @@
       "mcp__flow__template",
       "mcp__flow__new",
       "mcp__flow__push",
-      "mcp__flow__propose",
-      "mcp__flow__watch",
-      "mcp__flow__start",
-      "mcp__flow__start_sweep"
+      "mcp__flow__round",
+      "mcp__flow__watch"
     ],
     "deny": [
       "Bash(node *flow.html bless *)",
