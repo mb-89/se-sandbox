@@ -1,11 +1,12 @@
 {
   "permissions": {
     "allow": [
+      "mcp__claude-code-remote__list_triggers",
+      "mcp__claude-code-remote__create_trigger",
       "mcp__claude-code-remote__list_sessions",
-      "mcp__claude-code-remote__get_session",
-      "mcp__claude-code-remote__create_session",
       "mcp__claude-code-remote__send_message",
-      "mcp__claude-code-remote__send_later",
+      "mcp__claude-code-remote__create_session",
+      "mcp__claude-code-remote__get_session",
       "mcp__flow__pull",
       "mcp__flow__waiting",
       "mcp__flow__claim",

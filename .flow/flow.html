@@ -662,7 +662,7 @@ details.item .title, details.item .tag { overflow-wrap: anywhere; }
   #menu .menu-body { min-width: 0; width: min(300px, calc(100vw - 24px)); }
 }
 </style>
-<meta name="flow-built" content="2026-12-22T11:25:00Z">
+<meta name="flow-built" content="2026-12-22T11:39:54Z">
 <script type="application/json" id="flow-manifest">{"name":"se-flow","version":"0.1.0","loader":1,"serve":{"run":["node","\u003cfile>","serve"],"protocol":"json-lines","request":{"id":"any","cmd":"string","args":["string"],"stdin":"string, optional"},"answer":{"id":"the request's","ok":"boolean","exit":"number","answer":"the --json answer","text":"the text answer","error":"the refusal"}},"commands":[{"name":"how","usage":"how \u003crole>","who":"everyone","says":"The role's steps, from this definition: what the dispatcher, the integrator, a worker or the person does.","json":true},{"name":"template","usage":"template \u003ckind>","who":"person, agent","says":"The template to fill, before any writing.","json":true},{"name":"new","usage":"new \u003ckind> \u003cfile>","who":"person, agent","says":"Checks it like the page form; refused with every missing field at once.","json":true},{"name":"pull","usage":"pull --as \u003crole>","who":"person, agent, runner","says":"The next card for that role and the chapters to deliver, or why there is none. For a review: its questions to the person first, then the choices the worker made.","json":true},{"name":"waiting","usage":"waiting","who":"person, dispatcher, integrator","says":"What waits for the person, most valuable first: each card's questions, then the choices the worker made. It only lists; the answers are the person's.","json":true},{"name":"claim","usage":"claim \u003ccard>","who":"agent","says":"A worker session claims its card once it runs: the act pull, as the runner's claim makes it. One that loses its claim ends.","json":true},{"name":"release","usage":"release \u003ccard>","who":"agent, integrator, person","says":"Ends a claim the tool cannot judge: your own when you stop, or with --owner that of a session you know has ended. A claim of a run that lives stays.","json":true},{"name":"end-dead-claims","usage":"end-dead-claims","who":"integrator, person","says":"One look at the claims: ends those of runs that GitHub says have ended, so their cards go back to the queue, and names those it cannot judge, such as a session's.","json":true},{"name":"round","usage":"round","who":"integrator","says":"One round of the integrator: ends the claims of runs and sessions that have ended, asks flow-next to start the runs and the merges, and answers with what only a session can do: the workers to start, the sessions to look at, and what to tell the person.","json":true},{"name":"propose","usage":"propose","who":"integrator","says":"What to start now: for each card a worker may pull, a session (it may need a person), the batch (a design that is not urgent) or either box, and the starts that follow. Above review_ceiling it holds the new designs back, says so in review.why, and names what to do instead; --lift leaves the mark out for one run, when the person asks for it.","json":true},{"name":"start","usage":"start","who":"integrator","says":"Start the runner for one card with an ask, and watch it until it runs or start_check_min passes: started, or why not.","json":true},{"name":"watch","usage":"watch","who":"integrator","says":"The state of a run of the runner, by its id or its ask: queued, starting, started, or how it ended (claim-lost, api-closed, sign-in-refused, budget-out, released, stopped, done).","json":true},{"name":"push","usage":"push \u003ccard> \u003cfile>","who":"person, agent, runner","says":"Checks the chapters of the target state; refused with every gap, and with every point of a refused hand-in or of the card before that is gone without an answer. A refused push leaves its points on the card.","json":true},{"name":"bless","usage":"bless \u003ccard>","who":"person","says":"Blesses what waits for the person; with --text, with changes. The comment is the record.","json":true},{"name":"send-back","usage":"send-back \u003ccard>","who":"person","says":"Sends back what waits for the person, with --text and the reason.","json":true},{"name":"park","usage":"park \u003ccard>","who":"person","says":"Parks a card that waits for the person, or unparks it with --off.","json":true},{"name":"urgent","usage":"urgent \u003ccard>","who":"person","says":"Marks a card urgent, or takes the mark off with --off.","json":true},{"name":"gate","usage":"gate --event \u003cfile>","who":"tool","says":"The gate on writes from outside: undoes a card write that fails its template, and says why.","json":false},{"name":"moves","usage":"moves \u003ccard>","who":"everyone","says":"Where the card stands, the moves open from there, and who may make each.","json":true},{"name":"why","usage":"why \u003ccard>","who":"everyone","says":"Which filter or key keeps the card from being pulled now.","json":true},{"name":"settings","usage":"settings","who":"everyone","says":"The settings and where each value comes from: the default or the project's own section.","json":true},{"name":"check","usage":"check \u003cfile>","who":"person, agent, runner","says":"The page's own checks on a card, before anyone writes it; every problem at once.","json":true},{"name":"flow","usage":"flow","who":"everyone","says":"This definition, as JSON.","json":true},{"name":"run","usage":"run","who":"runner","says":"One run of the runner for one card (--card): the claim, the sign-in, the agent's acknowledgement, the work, the hand-in. --dry-run says whether it would take the card and writes nothing. --stage watchdog ends the claims whose owner has ended, and names the ones it cannot judge.","json":true},{"name":"sweep","usage":"sweep","who":"runner","says":"The cards that are not urgent, in one batch at half the price; each answer is checked, and pushed as soon as it passes. --resume goes on with a sweep that ended before its cards did.","json":true},{"name":"setup","usage":"setup","who":"person","says":"Walks you through putting the runner into a project: the workflows, the labels, the Claude sign-in, the switch. --write writes what it names.","json":true},{"name":"platform","usage":"platform","who":"everyone","says":"Looks at each assumption about Claude Code, the Claude API and GitHub: holds, broken or not probed, with what to do. No session, no model call. It ends with an error when one is broken; --strict also when a probe could not run.","json":true},{"name":"manifest","usage":"manifest","who":"tool","says":"The file's manifest, as the loader contract asks: its name, version, commands and the serve protocol.","json":true},{"name":"serve","usage":"serve","who":"tool","says":"Answers requests as JSON lines on standard input and output, one request per line, with the same answers as --json. A project's loader runs it.","json":false},{"name":"mcp","usage":"mcp","who":"tool","says":"The tool as an MCP server on standard input and output: a project's .mcp.json names it, and its agents call the commands as tools. The person's acts are no tools there.","json":false}]}</script>
 <script>document.addEventListener('DOMContentLoaded',function(){var s='*'+'/';var c=[].slice.call(document.childNodes).reverse().filter(function(n){return n.nodeType===8&&n.data.indexOf(s)===0;})[0];if(c)(new Function(c.data.slice(2)))();});</script>
 </head>
@@ -2464,6 +2464,7 @@ const args = require('../node/cli-args.js');
 const source = require('../node/cards-source.js');
 const project = require('../node/project.js');
 const pull = require('../pull.js');
+const engine = require('../engine.js');
 const github = require('../node/github.js');
 
 const KNOWN = ['as', 'queue', 'repo', 'fixture', 'dir', 'json', 'all', 'deeper', 'lift'];
@@ -2542,6 +2543,12 @@ module.exports = {
       // Each repository with open cards on the plan, the urgent path included: each needs its integrator (card #12).
       repos: plan.repos,
     };
+    // Where an agent has work: the cards it may take now and those a worker holds (the dispatcher's hourly look).
+    if (o.as === 'person') {
+      answer.work = {};
+      const open = [...plan.cards.values()].filter((c) => c.kind === 'card' && c.open && engine.held(c));
+      for (const c of [...pull.order({ role: 'agent', plan, settings: values }).order.map((x) => x.card), ...open]) answer.work[c.repo || repo] = (answer.work[c.repo || repo] || 0) + 1;
+    }
     Object.assign(answer, source.gaps(src));
     if (src.stats) answer.read = { requests: src.stats.requests, notModified: src.stats.notModified, seconds: Math.round((Date.now() - started) / 100) / 10 };
     if (o.all) answer.order = r.order.map(entry);
@@ -2649,7 +2656,7 @@ const pairs = (what) => ({ type: 'string', description: `${what}, each as <card>
 module.exports = {
   name: 'round',
   tool: {
-    writes: 'on a card whose claim it ends, a comment and its labels; and one start of the workflow flow-next, which starts runs that spend API credits, within the project\'s settings runs_per_hour, max_workers and day_budget_usd, and the merges of outputs that have their yes',
+    writes: 'on a card whose claim it ends, a comment and its labels; and one start of the workflow flow-next, which starts the merges of outputs that have their yes, and, only where the project sets runs_per_hour above 0, runs that spend API credits, within that setting and day_budget_usd',
     input: { started: pairs('The sessions you started since the last round'), ended: pairs('The sessions of the last answer\'s look that you looked at and that have ended: their claims end'), lift: args.LIFT },
     args: (i) => [...['started', 'ended'].filter((k) => i[k]).map((k) => `--${k}=${i[k]}`), ...(i.lift ? ['--lift'] : [])],
   },
@@ -5044,8 +5051,8 @@ const TABLE = [
   { id: 'dispatch-by-token', says: 'A workflow_dispatch made with a workflow\'s own token starts a run.', leans: ['src/node/runner/merge.js', 'src/node/runner/run.js', 'src/commands/run.js', 'src/node/runner/next.js', 'src/node/runner/workflows.js', '.github/workflows/release.yml'], source: `${GH}actions/concepts/security/github_token`, probe: reads(/`workflow_dispatch` and `repository_dispatch` events always create workflow runs/), broken: 'Nothing starts by itself: the look of flow-next, the check of a card\'s branch and the sweep that goes on do not start. Let the integrator start them.' },
   { id: 'token-pull-request', says: 'The workflows of a pull request that a workflow\'s token opens do not run without a person\'s approval.', leans: ['src/node/runner/run.js', 'src/settings.js'], source: `${GH}actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow`, probe: reads(/approval-required/), broken: 'Read the page: where the check runs by itself now, empty the setting runner_check.' },
   { id: 'token-other-events', says: 'Any other event a workflow\'s token causes starts no workflow, so the gate\'s own writes do not loop, and the end of a run asks for the next look itself.', leans: ['src/node/runner/workflows.js', 'src/node/runner/next.js'], source: `${GH}actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow`, probe: reads(/events triggered by the `GITHUB_TOKEN` will not create a new workflow run/), broken: 'Make the gate leave out the events of the bots in flow.json.' },
-  { id: 'schedule-late', says: 'A scheduled run may come hours late or not at all, so the runner\'s schedule is only the last net: the ends of its runs and the events of the issues carry the work.', leans: ['.github/workflows/platform.yml', 'src/node/runner/workflows.js', 'SE: .github/workflows/flow-runner.yml', 'SE: .github/workflows/branch-cleanup.yml'], source: `${GH}actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule`, probe: reads(/can be delayed during periods of high loads[\s\S]*some queued jobs may be dropped/), broken: 'Read the page. A promise would let flow-next start on the schedule alone.' },
-  { id: 'schedule-ends', says: 'GitHub turns the schedules of a public repository off after 60 days without activity. The last net is then gone: a claim whose run died waits for the next event, the next run or the integrator.', leans: ['.github/workflows/platform.yml', 'src/node/runner/workflows.js'], source: `${GH}actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule`, probe: reads(/automatically disabled when no repository activity has occurred in 60 days/), broken: 'Read the page, and correct the row.' },
+  { id: 'schedule-late', says: 'A scheduled run may come hours late or not at all, so no workflow that setup writes has a schedule.', leans: ['.github/workflows/platform.yml', 'SE: .github/workflows/flow-runner.yml', 'SE: .github/workflows/branch-cleanup.yml'], source: `${GH}actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule`, probe: reads(/can be delayed during periods of high loads[\s\S]*some queued jobs may be dropped/), broken: 'Read the page. Correct the row.' },
+  { id: 'schedule-ends', says: 'GitHub turns the schedules of a public repository off after 60 days without activity. The look at the platforms then stops.', leans: ['.github/workflows/platform.yml'], source: `${GH}actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule`, probe: reads(/automatically disabled when no repository activity has occurred in 60 days/), broken: 'Read the page, and correct the row.' },
   { id: 'concurrency-queue', says: 'A concurrency group with queue: max keeps every waiting run; without it GitHub drops all but the newest, which is what the looks of flow-next want.', leans: ['src/node/runner/workflows.js', 'src/node/runner/next.js'], source: `${GH}actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency`, probe: reads(/`max`: Up to 100 jobs or workflow runs can be `pending`/), broken: 'A waiting sweep or event may be lost: read the page and change the groups in workflows.js. More looks than one may run at once: runs_per_hour may be passed by a few.' },
   { id: 'run-annotations', says: 'A step may leave ten annotations of a kind, and the runner leaves at most two.', leans: ['src/node/runner/run.js', 'src/node/runner/watch.js'], source: `${GH}rest/checks/runs`, probe: reads(/limited to 10 warning annotations and 10 error annotations per step/), broken: 'watch reads the state of a run from them: read the page, and count the signs of a step.' },
   { id: 'dispatch-names-run', says: 'The answer to a workflow_dispatch names the run it started.', leans: ['src/node/runner/rest.js', 'src/node/runner/watch.js'], source: `${GH}rest/actions/workflows`, probe: reads(/`workflow_run_id`/), broken: 'Nothing stops: watch finds the run by its ask. Read the page, and correct rest.js.' },
@@ -5283,7 +5290,7 @@ async function round({ repo, ref = 'main', deps, gh, store, me, settings, lift =
     if (!owner.startsWith(SESSION)) continue;
     live += 1;
     const silent = now() - (Date.parse(c.updatedAt) || 0);
-    if (silent > 2 * settings.integrator_check_min * MIN) look.push({ session: owner.slice(SESSION.length), card: c.number, why: `it holds #${c.number}, and the card has not changed for ${Math.round(silent / MIN)} min` });
+    if (silent > settings.claim_silent_min * MIN) look.push({ session: owner.slice(SESSION.length), card: c.number, why: `it holds #${c.number}, and the card has not changed for ${Math.round(silent / MIN)} min` });
   }
   for (const [n, s] of Object.entries(st.sessions)) {
     // Handed in between two rounds, or gone from the queue.
@@ -5293,13 +5300,15 @@ async function round({ repo, ref = 'main', deps, gh, store, me, settings, lift =
   }
 
   // The cards a run may take are flow-next's. A look that has ended since a card last changed left it: a session takes it.
+  // With runs_per_hour 0 no run starts by itself, so every card is a session's.
   let looks = await looksOf(gh);
+  const byRuns = settings.runs_per_hour > 0;
   const runs = (await Promise.all([WORKFLOWS.runner, WORKFLOWS.sweep].map((w) => gh.runs(w.file, 100).catch((e) => { if (e.status !== 404) throw e; return []; })))).flat();
   const forRun = ready.filter((x) => x.box !== 'session' && !going(x, runs));
   const since = (t) => !looks.ended || looks.ended < (Date.parse(t) || 0);
   if (looks && !looks.going) {
     const merges = settings.merge === 'on' ? (await merge.candidates(gh, repo)).filter((i) => since(i.updated_at)) : [];
-    const n = forRun.filter((x) => since(by.get(x.number).updatedAt)).length;
+    const n = !byRuns ? 0 : forRun.filter((x) => since(by.get(x.number).updatedAt)).length;
     if (n || merges.length) {
       try {
         await gh.dispatch(WORKFLOWS.next.file, ref);
@@ -5311,7 +5320,7 @@ async function round({ repo, ref = 'main', deps, gh, store, me, settings, lift =
       }
     }
   }
-  const left = (x) => !looks || (!looks.going && !since(by.get(x.number).updatedAt));
+  const left = (x) => !byRuns || !looks || (!looks.going && !since(by.get(x.number).updatedAt));
   const want = ready.filter((x) => !st.sessions[x.number] && (x.box === 'session' || (forRun.includes(x) && left(x))));
   const free = Math.max(0, settings.max_workers - live);
   const start = want.slice(0, free).map((x) => {
@@ -6743,7 +6752,8 @@ module.exports = { day, words, tell, usd, FULL };
 // whose owner has ended, asks `propose` what the API box may take now, and starts that. What asks for a look:
 //   - the end of each run of the runner and of the sweep, also of a run that died: the job `next` of their workflows;
 //   - an event of an issue that makes a card ready: `makesWork`, asked by the gate's workflow;
-//   - a schedule, the last net: GitHub may run it late or never (src/node/platform.js, schedule-late).
+//   - the integrator's round, and a person by hand. No schedule: nothing looks for work by itself but the dispatcher.
+// It starts a run only where runs_per_hour is above 0; it ends dead claims and starts the merges all the same.
 // The looks run one at a time, and GitHub keeps one waiting: many events ask for one look.
 //
 // The bounds, all read from GitHub's own list of runs and from the cards, so no state is kept anywhere:
@@ -8688,8 +8698,8 @@ ${TOKEN}${VARS}        run: node "$FLOW" run --job events
 
 function next() {
   return `${HEAD('The look of se-flow for what is next (SPEC R7.g): ends the claims of ended runs, and starts what is ready.')}
-# The end of each run and the events of the issues start it. The schedule is the last net: GitHub may run it late or
-# never, so nothing leans on it but a claim or a card in a repository where nothing else happens.
+# The integrator, a person, the end of each run and the events of the issues start it. It has no schedule, and it starts a run
+# only where the project sets runs_per_hour above 0.
 name: ${WORKFLOWS.next.name}
 
 on:
@@ -8699,8 +8709,6 @@ on:
         description: "A card (issue number) that a session holds which has ended: its claim ends, and the card goes back"
         required: false
         type: string
-  schedule:
-    - cron: '23 * * * *'
 
 permissions:
   actions: write
@@ -8839,11 +8847,12 @@ I start one agent, the dispatcher. That is the one I talk to, and it always stay
 starts one integrator, as a session of its own, so I see it. The integrator keeps the loop running over its repository.
 The work of the loop is done by worker agents, which the integrator starts.
 
-- The dispatcher, by itself: starts one integrator for each repository with work, replaces a dead one, puts in the cards I
-  ask for, and tells me what waits for me. It works no card.
-- The integrator, by itself: starts workers (sessions, runs of the runner, the batch) for the cards the flow tool proposes,
-  ends dead claims, and merges the pull request of an output I blessed once its checks are green.
+- The dispatcher, by itself: starts one integrator for each repository with work, wakes it once an hour where
+  there is work, replaces a dead one, puts in the cards I ask for, and tells me what waits for me. It works no card.
+- The integrator, by itself: starts workers for the cards the flow tool names, ends dead claims, and has the tool merge the
+  outputs that have my yes, or that the rule accepts, once their checks are green. It sets no wake of its own.
 - A worker, by itself: claims its one card, pushes its branch \`work/<id>\`, hands the card in and opens its pull request.
+- Nothing else runs by itself.
 - Only I bless, send back, park, mark urgent, plan a card out of the backlog, and answer the questions on a card. No agent
   does it for me or answers in my place.
 - When a call of an agent is refused, it tells me once, in one sentence, and goes on with the rest.
@@ -12061,7 +12070,7 @@ const MARKUP = `
 
 <h2>6. The runner on GitHub</h2>
 <div class="scroll"><figure><svg id="f-runner" role="img" aria-label="How a run of the runner workflow takes the one card it was started for: the claim, the sign-in, the agent's acknowledgement, the work and the hand-in"></svg></figure></div>
-<p class="note">A run works one card. The integrator starts it, or the look for work: the end of each run and each event that makes a card ready ask for one, and it starts at most <code>runs_per_hour</code> runs in an hour. Each part shows its state as it ends, so the integrator knows within a few minutes that the run works the card, or why not. An API with no credits releases the card, and it is no failure of the card.</p>
+<p class="note">A run works one card. A person starts it. Where a project sets <code>runs_per_hour</code> above 0, the look for work starts at most so many in an hour, asked for by the end of each run and each event that makes a card ready. Each part shows its state as it ends, so the integrator knows within a few minutes that the run works the card, or why not. An API with no credits releases the card, and it is no failure of the card.</p>
 
 <h2>7. Where Git comes in</h2>
 <div class="scroll"><figure><svg id="f-git" role="img" aria-label="The transitions that touch Git: the branch at the build claim, the pull request at the build push, the merge at the output bless"></svg></figure></div>
@@ -13866,13 +13875,11 @@ const steps = {
   },
   dispatcher: {
     started: () => `the agent file .claude/agents/dispatcher.md starts you, in Auto mode. ${noShell}`,
+    hourly: () => `${session('list_triggers')}: where none named "flow: hourly look" writes to this session, ${session('create_trigger')} with that name, cron_expression 0 * * * *, this session as its target, and the prompt "Hourly look: do the steps of how dispatcher from the look on."`,
     talk: () => `${tool('new')} puts a card in, ${tool('waiting')} lists what waits for the person; their answers are theirs, in the page`,
-    repos: () => `"repos" in the answer of ${tool('waiting')}`,
-    alive: (v) => `integrators_per_repo is ${v.integrators_per_repo}; ${session('list_sessions')}, found by the title: it takes no tag; then ${session('get_session')} for each. Dead is: archived, failed, or without an event (updated_at) for ${2 * v.integrator_check_min} min, two of its wakes. An idle one between two wakes lives`,
-    start_integrator: () => `${session('create_session')} with title integrator <owner>/<name>, source_url https://github.com/<owner>/<name> and no other source (with several, a session reads no project's settings), model opus, effort high, permission_mode auto, and the prompt below. For a dead one, first ${session('send_message')} to it: a new integrator replaces it, and it starts nothing more`,
-    tell: () => 'for example: "Started the integrator of <owner>/<name>; the old one has been silent for two hours, you can close it."',
-    wake: (v) => `${session('send_later')}, ${v.integrator_check_min} min; only where none is set yet`,
-    sleep: () => 'never wait in a turn for an integrator or a worker',
+    work: () => `"work" in the answer of ${tool('waiting')}: for each repository, the cards an agent may take now and those a worker holds. None: end your turn`,
+    wake: () => `${session('list_sessions')}, found by the title integrator <owner>/<name>: it takes no tag. One that is there and is neither archived nor failed lives: ${session('send_message')} "There is work: do a round." Else ${session('create_session')} with that title, source_url https://github.com/<owner>/<name> and no other source (with several, a session reads no project's settings), model opus, permission_mode auto, and the prompt below. One that has not moved since your last message (updated_at in ${session('get_session')}) is dead: start a new one`,
+    sleep: () => 'for example: "Started the integrator of <owner>/<name>; the old one did not answer, you can close it." Never wait in a turn for another agent',
   },
   agent: {
     started: () => `the agent file .claude/agents/worker.md starts you, in Auto mode; start no session and make no scheduled task. ${withShell}`,
@@ -13887,13 +13894,12 @@ const steps = {
     started: () => `the agent file .claude/agents/integrator.md starts you, on Opus, effort high, in Auto mode. You work no card and use no shell. ${noShell}`,
     twin: (v) => `${session('list_sessions')}, found by the title integrator <owner>/<name>: it takes no tag; integrators_per_repo is ${v.integrators_per_repo}. Your prompt names the dead one you replace, if there is one`,
     end_twin: () => `the older ones stay; ${session('send_message')} to the dispatcher`,
-    wake: (v) => `${session('send_later')} to your own session, ${v.integrator_check_min} min (integrator_check_min)`,
     round: () => `${tool('round')}; with lift only when the person asks for more designs. ${tool('watch')} says how one run goes, when somebody asks`,
     start: () => `${session('create_session')} with title, model, source_url, permission_mode and prompt of each entry of "start", unchanged`,
     look: () => `${session('get_session')} for each entry of "look". It has ended when it is archived, failed, or says that it stopped; one that works stays`,
     tell: () => `each line of "tell", with ${session('send_message')} to the dispatcher, or here where you have none`,
     again: () => `${tool('round')} with started and ended, each as <card>=<session id>`,
-    sleep: () => 'for example: "No work waits in <owner>/<name>; next look at <time>."',
+    sleep: () => 'for example: "No work waits in <owner>/<name>."',
   },
   runner: {
     started: () => 'workflow_dispatch of flow-runner.yml with the inputs card and ask (by-itself: the look for work started it); GitHub runs one run per card at a time',
@@ -13927,12 +13933,11 @@ const STOPS = {
   dispatcher: [
     ['starting the integrator (create_session)', 'tell the person: they can start it themselves in the Claude app, with the repository and the agent integrator'],
     ['a message to an integrator (send_message)', 'tell the person what it should know; the integrator sees the cards at its next look anyway'],
-    ['your next look (send_later)', 'tell the person that you look only when they or a session write to you'],
+    ['the hourly look (create_trigger)', 'tell the person that nothing looks for work by itself, and that you look when they ask'],
   ],
   integrator: [
-    ['starting a worker (create_session)', 'tell the dispatcher which cards wait for a session; the cards of the API box still start'],
-    ['the round (round)', 'the look for work (flow-next) goes on with runs and merges by itself; tell the dispatcher that no session starts'],
-    ['your next wake (send_later)', 'tell the dispatcher that you wake only on messages'],
+    ['starting a worker (create_session)', 'tell the dispatcher which cards wait for a session; nothing else starts them'],
+    ['the round (round)', 'tell the dispatcher that no worker starts'],
     ['a message (send_message)', 'say it in your own session; what matters for a card stands on the card'],
   ],
   agent: [
@@ -14041,7 +14046,7 @@ const RUNNER = [
   { id: 'work_minutes', value: 300, does: "The agent's time limit, in minutes: the tool stops the agent when it passes. (The workflow files fix the job's limit, 360 minutes.)" },
   { id: 'start_check_min', value: 3, does: 'Minutes within which the integrator knows that a worker it started runs, or what is wrong: the worker signs in, claims, and acknowledges (watch).' },
   { id: 'api_retry_min', value: 60, does: 'Minutes after the API took no work (api-closed) before propose lets one card through to it again, as a probe.' },
-  { id: 'runs_per_hour', value: 6, does: 'The most runs of the runner and the sweep in any 60 minutes, whoever started them, before the tool starts no more by itself (flow-next). 0: nothing starts by itself; the integrator and a run by hand still start one.' },
+  { id: 'runs_per_hour', value: 0, does: 'The most runs of the runner and the sweep in any 60 minutes, whoever started them, before the tool starts no more by itself (flow-next). 0, the default: no run starts by itself, and the round gives each card to a session; a person still starts a run by hand.' },
   { id: 'merge', value: 'on', does: 'on: the tool merges each blessed output by itself, once runner_check is green on it with the newest base (flow-merge). off: somebody merges by hand.' },
   { id: 'bless_frees', value: 'on', does: 'on: where the person blesses a design that says implementation_api: true, its mark with-person was of the design, and the runner may build it. off: the build waits for a session until somebody takes the mark off.' },
   { id: 'visible', value: '', does: 'What a person sees: paths separated by spaces, with * and **; ! before one names what nobody sees, and the last that fits counts. An output with green checks that changes none of it, and no text in the code, is accepted without a yes. Empty: every output waits for one.' },
@@ -14114,7 +14119,7 @@ function check(id, value, dflt) {
 // The settings, from the project's section (a map, or null for none). `from` names where the section is.
 // Settings the tool read once and reads no more (the integrator starts each run; a claim ends with its owner): a project's section may
 // still hold them; they are left out, and setup names them for removal.
-const RETIRED = ['lease', 'runner_switch', 'box_preference', 'fallback_start', 'failed_in_a_row', 'runner_runs', 'loop_free_workers', 'integrator_fire_url', 'ring_cooldown_s', 'heartbeat_s'];
+const RETIRED = ['integrator_check_min', 'lease', 'runner_switch', 'box_preference', 'fallback_start', 'failed_in_a_row', 'runner_runs', 'loop_free_workers', 'integrator_fire_url', 'ring_cooldown_s', 'heartbeat_s'];
 
 // Answers { values, source: { id: 'default' | from }, retired: [ids the section names and the tool reads no more] }.
 function resolve(section, from) {
@@ -15409,9 +15414,9 @@ module.exports = {
   "roles": {
     "person": "a person, in the page or with node",
     "agent": "a worker: an agent in a session the integrator starts, given one card; it claims it, works it, hands it in and reports to the integrator; it clones, branches and opens the pull request in the card's repository",
-    "dispatcher": "the one agent the person starts and talks to, always free for them: it keeps one integrator for each repository with work, as a session of its own that the person sees, and works no card itself",
+    "dispatcher": "the one agent the person starts and talks to, always free for them: once an hour it looks which repositories have work, starts or wakes their integrators, each a session of its own that the person sees, and works no card itself",
     "loop-runner": "the older name of the dispatcher",
-    "integrator": "one session per repository, in the cloud, on opus, titled integrator <owner>/<name>: the dispatcher starts it and replaces a dead one; it keeps the loop over its repository: it starts the workers the tool proposes, and keeps the hard cases moving; it wakes itself every integrator_check_min",
+    "integrator": "one session per repository, in the cloud, on opus, titled integrator <owner>/<name>: the dispatcher starts it, wakes it where there is work, and replaces a dead one; it does one round when it is woken, starts the workers, and works no card itself",
     "runner": "the runner workflow on GitHub Actions: the integrator, or the look for work, starts it for one card of the repository it runs in",
     "tool": "the flow tool itself"
   },
@@ -16018,9 +16023,9 @@ module.exports = {
       "new": true
     },
     {
-      "id": "integrator_check_min",
-      "value": 45,
-      "does": "Minutes between two wakes of the integrator: a scheduled message to its own session, set again on each wake, so its prompt cache stays warm while it works.",
+      "id": "claim_silent_min",
+      "value": 90,
+      "does": "Minutes without a change on a card that a session holds, before the round asks the integrator to look whether that session still lives.",
       "new": true
     },
     {
@@ -16145,71 +16150,46 @@ module.exports = {
           "new": true
         },
         {
+          "id": "hourly",
+          "label": "Make the hourly look, once: one scheduled task that writes to this session every hour. It is the only thing that starts by itself",
+          "new": true
+        },
+        {
           "id": "talk",
           "label": "The person comes first: answer them, put what they want done in as a card, tell them what waits for them. Work no card, claim none, merge none",
           "new": true
         },
         {
-          "id": "repos",
-          "label": "Which repositories have open cards on the plan, the urgent path included?",
-          "new": true
-        },
-        {
-          "id": "alive",
-          "label": "Does each of them have its integrator (integrators_per_repo), and does it live? Found in the session list by its title",
-          "kind": "decision",
-          "new": true
-        },
-        {
-          "id": "start_integrator",
-          "label": "Start the ones that are missing or dead, each as a session of its own that the person sees, titled integrator <owner>/<name> and tagged integrator",
-          "new": true
-        },
-        {
-          "id": "tell",
-          "label": "Tell the person in one line what you started or replaced",
+          "id": "work",
+          "label": "At the hourly look: which repositories have work for an agent?",
           "new": true
         },
         {
           "id": "wake",
-          "label": "Set the next look: one scheduled message to this session, integrator_check_min from now",
+          "label": "For each of them: wake its integrator, found in the session list by its title. Where none lives, start one, as a session of its own that the person sees",
           "new": true
         },
         {
           "id": "sleep",
-          "label": "End your turn, so you are free: the person, a message or the wake starts the next one",
+          "label": "Tell the person in one line what you started or replaced, else nothing, and end your turn, so you are free",
           "new": true
         }
       ],
       "edges": [
         [
           "started",
+          "hourly"
+        ],
+        [
+          "hourly",
           "talk"
         ],
         [
           "talk",
-          "repos"
+          "work"
         ],
         [
-          "repos",
-          "alive"
-        ],
-        [
-          "alive",
-          "start_integrator",
-          "no"
-        ],
-        [
-          "alive",
-          "wake",
-          "yes"
-        ],
-        [
-          "start_integrator",
-          "tell"
-        ],
-        [
-          "tell",
+          "work",
           "wake"
         ],
         [
@@ -16311,11 +16291,6 @@ module.exports = {
           "new": true
         },
         {
-          "id": "wake",
-          "label": "Set the next wake: one scheduled message to this session, integrator_check_min from now, where none is set",
-          "new": true
-        },
-        {
           "id": "round",
           "label": "Ask for the round: it does all that needs no session, and answers with a short list",
           "new": true
@@ -16343,7 +16318,7 @@ module.exports = {
         },
         {
           "id": "sleep",
-          "label": "End your turn, in one line. The wake or a worker's message starts the next round. Never end yourself and make no scheduled task but the wake: the person closes you",
+          "label": "End your turn, in one line. The dispatcher's message or a worker's report starts the next round. Set no wake, make no scheduled task and never end yourself: the person closes you",
           "new": true
         }
       ],
@@ -16359,12 +16334,8 @@ module.exports = {
         ],
         [
           "twin",
-          "wake",
+          "round",
           "no"
-        ],
-        [
-          "wake",
-          "round"
         ],
         [
           "round",
@@ -16394,7 +16365,7 @@ module.exports = {
         ],
         [
           "sleep",
-          "wake"
+          "round"
         ]
       ]
     },
