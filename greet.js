@@ -1,9 +1,13 @@
 // Says hello to a name. The trial's cards add small things to it.
 'use strict';
-const greet = (names) => {
+const greet = (names, { loud = false } = {}) => {
   const list = [].concat(names).filter(Boolean);
   const last = list.pop() || 'world';
-  return 'Hello, ' + (list.length ? list.join(', ') + ' and ' : '') + last + '.';
+  const text = 'Hello, ' + (list.length ? list.join(', ') + ' and ' : '') + last;
+  return loud ? text.toUpperCase() + '!' : text + '.';
 };
 module.exports = { greet };
-if (require.main === module) console.log(greet(process.argv.slice(2).filter((arg) => !arg.startsWith('--'))));
+if (require.main === module) {
+  const args = process.argv.slice(2);
+  console.log(greet(args.filter((arg) => !arg.startsWith('--')), { loud: args.includes('--loud') }));
+}
