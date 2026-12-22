@@ -20,7 +20,10 @@
       "mcp__flow__new",
       "mcp__flow__push",
       "mcp__flow__round",
-      "mcp__flow__watch"
+      "mcp__flow__watch",
+      "mcp__flow__close",
+      "mcp__flow__look",
+      "mcp__flow__retro"
     ],
     "deny": [
       "Bash(node *flow.html bless *)",
