@@ -131,18 +131,17 @@ The body is the work item's document in Markdown. It starts with the versions li
 ```
 ## Versions
 
-| Version | Date | Event | Model | What changed |
+| Version | Date | Event | By | What changed |
 |---|---|---|---|---|
-| v1 | 2026-12-14 | Initial version | opus | Design input written. |
-| v2 | 2026-12-15 | Changed after send-back | opus | One tab instead of two. |
-| v3 | 2026-12-16 | Design implemented | sonnet | Built; the Design output section is new. |
+| v1 | 2026-12-14 | Initial version | person | Design input written. |
+| v2 | 2026-12-15 | Changed after send-back | session:session_x | One tab instead of two. |
+| v3 | 2026-12-16 | Design implemented | run:7/1 | Built; the Design output section is new. |
 ```
 
 - It comes first in the body, before everything else (after the front matter).
-- Five columns: Version (`v1`, `v2`, ...), Date (`YYYY-MM-DD`), Event, Model, What changed.
-- Model: the model that wrote the version: `haiku`, `sonnet`, `opus`, a `claude-…` model id, or `person`.
-  `node flow.html push` refuses a changed body whose newest row is not new or names no model; the runner fills in its
-  own row. An older table without the column stays readable; the next push adds the column.
+- Five columns: Version (`v1`, `v2`, ...), Date (`YYYY-MM-DD`), Event, By, What changed.
+- By: who made the version, as the claim names it. Leave it empty: `node flow.html push` fills it. It refuses a changed
+  body whose newest row is not new. An older table without the column stays readable; the next push adds the column.
 - One short sentence per row in "What changed".
 - Three events: `Initial version` (the first design input), `Changed after send-back` (a rework), `Design
   implemented` (the build; the Design output section is new).
@@ -662,8 +661,8 @@ details.item .title, details.item .tag { overflow-wrap: anywhere; }
   #menu .menu-body { min-width: 0; width: min(300px, calc(100vw - 24px)); }
 }
 </style>
-<meta name="flow-built" content="2026-12-22T11:39:54Z">
-<script type="application/json" id="flow-manifest">{"name":"se-flow","version":"0.1.0","loader":1,"serve":{"run":["node","\u003cfile>","serve"],"protocol":"json-lines","request":{"id":"any","cmd":"string","args":["string"],"stdin":"string, optional"},"answer":{"id":"the request's","ok":"boolean","exit":"number","answer":"the --json answer","text":"the text answer","error":"the refusal"}},"commands":[{"name":"how","usage":"how \u003crole>","who":"everyone","says":"The role's steps, from this definition: what the dispatcher, the integrator, a worker or the person does.","json":true},{"name":"template","usage":"template \u003ckind>","who":"person, agent","says":"The template to fill, before any writing.","json":true},{"name":"new","usage":"new \u003ckind> \u003cfile>","who":"person, agent","says":"Checks it like the page form; refused with every missing field at once.","json":true},{"name":"pull","usage":"pull --as \u003crole>","who":"person, agent, runner","says":"The next card for that role and the chapters to deliver, or why there is none. For a review: its questions to the person first, then the choices the worker made.","json":true},{"name":"waiting","usage":"waiting","who":"person, dispatcher, integrator","says":"What waits for the person, most valuable first: each card's questions, then the choices the worker made. It only lists; the answers are the person's.","json":true},{"name":"claim","usage":"claim \u003ccard>","who":"agent","says":"A worker session claims its card once it runs: the act pull, as the runner's claim makes it. One that loses its claim ends.","json":true},{"name":"release","usage":"release \u003ccard>","who":"agent, integrator, person","says":"Ends a claim the tool cannot judge: your own when you stop, or with --owner that of a session you know has ended. A claim of a run that lives stays.","json":true},{"name":"end-dead-claims","usage":"end-dead-claims","who":"integrator, person","says":"One look at the claims: ends those of runs that GitHub says have ended, so their cards go back to the queue, and names those it cannot judge, such as a session's.","json":true},{"name":"round","usage":"round","who":"integrator","says":"One round of the integrator: ends the claims of runs and sessions that have ended, asks flow-next to start the runs and the merges, and answers with what only a session can do: the workers to start, the sessions to look at, and what to tell the person.","json":true},{"name":"propose","usage":"propose","who":"integrator","says":"What to start now: for each card a worker may pull, a session (it may need a person), the batch (a design that is not urgent) or either box, and the starts that follow. Above review_ceiling it holds the new designs back, says so in review.why, and names what to do instead; --lift leaves the mark out for one run, when the person asks for it.","json":true},{"name":"start","usage":"start","who":"integrator","says":"Start the runner for one card with an ask, and watch it until it runs or start_check_min passes: started, or why not.","json":true},{"name":"watch","usage":"watch","who":"integrator","says":"The state of a run of the runner, by its id or its ask: queued, starting, started, or how it ended (claim-lost, api-closed, sign-in-refused, budget-out, released, stopped, done).","json":true},{"name":"push","usage":"push \u003ccard> \u003cfile>","who":"person, agent, runner","says":"Checks the chapters of the target state; refused with every gap, and with every point of a refused hand-in or of the card before that is gone without an answer. A refused push leaves its points on the card.","json":true},{"name":"bless","usage":"bless \u003ccard>","who":"person","says":"Blesses what waits for the person; with --text, with changes. The comment is the record.","json":true},{"name":"send-back","usage":"send-back \u003ccard>","who":"person","says":"Sends back what waits for the person, with --text and the reason.","json":true},{"name":"park","usage":"park \u003ccard>","who":"person","says":"Parks a card that waits for the person, or unparks it with --off.","json":true},{"name":"urgent","usage":"urgent \u003ccard>","who":"person","says":"Marks a card urgent, or takes the mark off with --off.","json":true},{"name":"gate","usage":"gate --event \u003cfile>","who":"tool","says":"The gate on writes from outside: undoes a card write that fails its template, and says why.","json":false},{"name":"moves","usage":"moves \u003ccard>","who":"everyone","says":"Where the card stands, the moves open from there, and who may make each.","json":true},{"name":"why","usage":"why \u003ccard>","who":"everyone","says":"Which filter or key keeps the card from being pulled now.","json":true},{"name":"settings","usage":"settings","who":"everyone","says":"The settings and where each value comes from: the default or the project's own section.","json":true},{"name":"check","usage":"check \u003cfile>","who":"person, agent, runner","says":"The page's own checks on a card, before anyone writes it; every problem at once.","json":true},{"name":"flow","usage":"flow","who":"everyone","says":"This definition, as JSON.","json":true},{"name":"run","usage":"run","who":"runner","says":"One run of the runner for one card (--card): the claim, the sign-in, the agent's acknowledgement, the work, the hand-in. --dry-run says whether it would take the card and writes nothing. --stage watchdog ends the claims whose owner has ended, and names the ones it cannot judge.","json":true},{"name":"sweep","usage":"sweep","who":"runner","says":"The cards that are not urgent, in one batch at half the price; each answer is checked, and pushed as soon as it passes. --resume goes on with a sweep that ended before its cards did.","json":true},{"name":"setup","usage":"setup","who":"person","says":"Walks you through putting the runner into a project: the workflows, the labels, the Claude sign-in, the switch. --write writes what it names.","json":true},{"name":"platform","usage":"platform","who":"everyone","says":"Looks at each assumption about Claude Code, the Claude API and GitHub: holds, broken or not probed, with what to do. No session, no model call. It ends with an error when one is broken; --strict also when a probe could not run.","json":true},{"name":"manifest","usage":"manifest","who":"tool","says":"The file's manifest, as the loader contract asks: its name, version, commands and the serve protocol.","json":true},{"name":"serve","usage":"serve","who":"tool","says":"Answers requests as JSON lines on standard input and output, one request per line, with the same answers as --json. A project's loader runs it.","json":false},{"name":"mcp","usage":"mcp","who":"tool","says":"The tool as an MCP server on standard input and output: a project's .mcp.json names it, and its agents call the commands as tools. The person's acts are no tools there.","json":false}]}</script>
+<meta name="flow-built" content="2026-12-22T11:58:26Z">
+<script type="application/json" id="flow-manifest">{"name":"se-flow","version":"0.1.0","loader":1,"serve":{"run":["node","\u003cfile>","serve"],"protocol":"json-lines","request":{"id":"any","cmd":"string","args":["string"],"stdin":"string, optional"},"answer":{"id":"the request's","ok":"boolean","exit":"number","answer":"the --json answer","text":"the text answer","error":"the refusal"}},"commands":[{"name":"how","usage":"how \u003crole>","who":"everyone","says":"The role's steps, from this definition: what the dispatcher, the integrator, a worker or the person does.","json":true},{"name":"template","usage":"template \u003ckind>","who":"person, agent","says":"The template to fill, before any writing.","json":true},{"name":"new","usage":"new \u003ckind> \u003cfile>","who":"person, agent","says":"Checks it like the page form; refused with every missing field at once.","json":true},{"name":"pull","usage":"pull --as \u003crole>","who":"person, agent, runner","says":"The next card for that role and the chapters to deliver, or why there is none. For a review: its questions to the person first, then the choices the worker made.","json":true},{"name":"waiting","usage":"waiting","who":"person, dispatcher, integrator","says":"What waits for the person, most valuable first: each card's questions, then the choices the worker made. It only lists; the answers are the person's.","json":true},{"name":"claim","usage":"claim \u003ccard>","who":"agent","says":"A worker session claims its card once it runs: the act pull, as the runner's claim makes it. One that loses its claim ends.","json":true},{"name":"release","usage":"release \u003ccard>","who":"agent, integrator, person","says":"Ends a claim the tool cannot judge: your own when you stop, or with --owner that of a session you know has ended. A claim of a run that lives stays.","json":true},{"name":"end-dead-claims","usage":"end-dead-claims","who":"integrator, person","says":"One look at the claims: ends those of runs that GitHub says have ended, so their cards go back to the queue, and names those it cannot judge, such as a session's.","json":true},{"name":"round","usage":"round","who":"integrator","says":"One round of the integrator: ends the claims of runs and sessions that have ended, starts the merge of blessed outputs, decides for each ready card between a run, the batch and a session, starts the runs, and answers with what only a session can do: the workers to start, the sessions to look at, and what to tell the person.","json":true},{"name":"propose","usage":"propose","who":"integrator","says":"What to start now: for each card a worker may pull, a session (it may need a person), the batch (a design that is not urgent) or either box, and the starts that follow. Above review_ceiling it holds the new designs back, says so in review.why, and names what to do instead; --lift leaves the mark out for one run, when the person asks for it.","json":true},{"name":"start","usage":"start","who":"integrator","says":"Start the runner for one card with an ask, and watch it until it runs or start_check_min passes: started, or why not.","json":true},{"name":"watch","usage":"watch","who":"integrator","says":"The state of a run of the runner, by its id or its ask: queued, starting, started, or how it ended (claim-lost, api-closed, sign-in-refused, budget-out, released, stopped, done).","json":true},{"name":"push","usage":"push \u003ccard> \u003cfile>","who":"person, agent, runner","says":"Checks the chapters of the target state; refused with every gap, and with every point of a refused hand-in or of the card before that is gone without an answer. A refused push leaves its points on the card.","json":true},{"name":"bless","usage":"bless \u003ccard>","who":"person","says":"Blesses what waits for the person; with --text, with changes. The comment is the record.","json":true},{"name":"send-back","usage":"send-back \u003ccard>","who":"person","says":"Sends back what waits for the person, with --text and the reason.","json":true},{"name":"park","usage":"park \u003ccard>","who":"person","says":"Parks a card that waits for the person, or unparks it with --off.","json":true},{"name":"urgent","usage":"urgent \u003ccard>","who":"person","says":"Marks a card urgent, or takes the mark off with --off.","json":true},{"name":"gate","usage":"gate --event \u003cfile>","who":"tool","says":"The gate on writes from outside: undoes a card write that fails its template, and says why.","json":false},{"name":"moves","usage":"moves \u003ccard>","who":"everyone","says":"Where the card stands, the moves open from there, and who may make each.","json":true},{"name":"why","usage":"why \u003ccard>","who":"everyone","says":"Which filter or key keeps the card from being pulled now.","json":true},{"name":"settings","usage":"settings","who":"everyone","says":"The settings and where each value comes from: the default or the project's own section.","json":true},{"name":"check","usage":"check \u003cfile>","who":"person, agent, runner","says":"The page's own checks on a card, before anyone writes it; every problem at once.","json":true},{"name":"flow","usage":"flow","who":"everyone","says":"This definition, as JSON.","json":true},{"name":"run","usage":"run","who":"runner","says":"One run of the runner for one card (--card): the claim, the sign-in, the agent's acknowledgement, the work, the hand-in. --dry-run says whether it would take the card and writes nothing. --stage watchdog ends the claims whose owner has ended, and names the ones it cannot judge.","json":true},{"name":"sweep","usage":"sweep","who":"runner","says":"The cards that are not urgent, in one batch at half the price; each answer is checked, and pushed as soon as it passes. --resume goes on with a sweep that ended before its cards did.","json":true},{"name":"setup","usage":"setup","who":"person","says":"Walks you through putting the runner into a project: the workflows, the labels, the Claude sign-in, the switch. --write writes what it names.","json":true},{"name":"platform","usage":"platform","who":"everyone","says":"Looks at each assumption about Claude Code, the Claude API and GitHub: holds, broken or not probed, with what to do. No session, no model call. It ends with an error when one is broken; --strict also when a probe could not run.","json":true},{"name":"manifest","usage":"manifest","who":"tool","says":"The file's manifest, as the loader contract asks: its name, version, commands and the serve protocol.","json":true},{"name":"serve","usage":"serve","who":"tool","says":"Answers requests as JSON lines on standard input and output, one request per line, with the same answers as --json. A project's loader runs it.","json":false},{"name":"mcp","usage":"mcp","who":"tool","says":"The tool as an MCP server on standard input and output: a project's .mcp.json names it, and its agents call the commands as tools. The person's acts are no tools there.","json":false}]}</script>
 <script>document.addEventListener('DOMContentLoaded',function(){var s='*'+'/';var c=[].slice.call(document.childNodes).reverse().filter(function(n){return n.nodeType===8&&n.data.indexOf(s)===0;})[0];if(c)(new Function(c.data.slice(2)))();});</script>
 </head>
 <body data-conn="idle" data-polls="0">
@@ -1129,7 +1128,6 @@ const def = require('./definition.js');
 const B = require('./body.js');
 const R = require('./ref.js');
 const template = require('./template/index.js');
-const model = require('./model.js');
 const bless = require('./template/bless.js');
 const versions = require('./template/versions.js');
 const kept = require('./template/kept.js');
@@ -1215,6 +1213,10 @@ const issuesOf = (v) => list(v == null ? [] : v).flatMap((x) => String(x).split(
 // What the check of a hand-in finds: the gaps of the target state, and what it dropped (src/template/kept.js). opts:
 // { comments, earlier }. The sweep asks the same before it pushes.
 const handInGaps = (card, body, to, opts) => named(card, body).concat(template.gaps(body, to, { kind: template.kindOf(card.body) || undefined }), kept.gaps(card, body, opts));
+
+// Everything that push refuses in the text of a hand-in. `check --card` asks the same function, so the two never differ. The
+// runner and the sweep write the Versions row themselves, after handInGaps.
+const refusals = (card, body, to, opts) => handInGaps(card, body, to, opts).concat(body === card.body ? [] : versions.check(card.body, body));
 
 // What a hand-in may not change: the card's id, for it names the card's branch, and its template, for it names the checks.
 function named(card, body) {
@@ -1316,10 +1318,8 @@ const ACTS = {
 
   push(card, o) {
     const t = transition(card.state, 'push', o.role);
-    // Every card update names its model (se-flow #27): a new Versions row with its model. The tool fills an empty
-    // Model cell with the tier of the card's phase, so the agent writes no model name.
-    const phase = card.state === 'design' ? 'design' : 'build';
-    const body = o.body == null ? card.body : versions.fill(card.body, o.body, model.tierOf(card, phase));
+    // The row of an update names who made it (src/template/versions.js), as the claim does.
+    const body = o.body == null ? card.body : versions.fill(card.body, o.body, o.owner || o.role);
     const n = card.number;
     if (o.claim !== undefined && !(require('./engine.js').held(card) && claimOwner.ownerOf(o.comments) === o.claim)) {
       throw refuse(`the claim of #${n} is not of ${o.claim || 'this hand-in'} any more`, 'the claim the work was done under', `node flow.html moves ${n} says where it stands`);
@@ -1329,11 +1329,7 @@ const ACTS = {
     if (o.claim === undefined && o.owner && holder && holder !== o.owner) {
       throw refuse(`the claim of #${n} is of ${holder}, not of ${o.owner}`, 'the claim the work was done under', `look whether ${holder} has ended; then node flow.html release ${n} --owner ${holder}, node flow.html claim ${n}, and push again`);
     }
-    mustHaveNoGaps(handInGaps(card, body, t.to, { comments: o.comments }), t.to);
-    if (body !== card.body) {
-      const problems = versions.check(card.body, body);
-      if (problems.length) throw Object.assign(refuse(`#${n}: the update names no model: ${problems.join('; ')}`, 'a new row in ## Versions that names the model that wrote it', 'add the row, then push again'), { gaps: problems });
-    }
+    mustHaveNoGaps(refusals(card, body, t.to, { comments: o.comments }), t.to);
     // The git steps come first, as in the pull: one that fails leaves the card as it was, to be pushed again.
     const steps = [];
     let branch = null;
@@ -1523,7 +1519,7 @@ async function perform(list, request, seed) {
   return results;
 }
 
-module.exports = { steps, perform, handInGaps, transition, movesFrom, cardOf, labelOf, unlabel, idOf, branchOf, ACTS };
+module.exports = { steps, perform, handInGaps, refusals, transition, movesFrom, cardOf, labelOf, unlabel, idOf, branchOf, ACTS };
 
 },
 "./answers.js": function (module, exports, require) {
@@ -1931,6 +1927,7 @@ module.exports = {
 // `check <file> | --issue <n>`: the page's own item checks on one card, before anyone writes it (SPEC R2.a, R4.a).
 //
 //   node flow.html check <file> [--comments <file>] [--state <id>] [--was <file>] [--trace <file>] [--json]
+//   node flow.html check <file> --card <n> [--repo <owner/name>] [--json]
 //   node flow.html check --issue <n> [--repo <owner/name>] [--trace <file>] [--json]
 //
 // <file>: the issue as it will be after the write, as GitHub's issue JSON (title, state, labels, body); or a list of
@@ -1939,13 +1936,15 @@ module.exports = {
 // --was: the body before this hand-in; with it, the check names the points the hand-in dropped, as push does.
 // --issue reads the issue and its comments from GitHub (the token as every command finds it). --trace: a trace file, see
 // src/template/checks.js; without it, the project's (the setting trace).
+// --card: the file is the new text of that card: everything that push would refuse, from the same function
+// (src/acts.js refusals).
 // Exit 0: no problem. Exit 1: problems, one per line; do not write. Exit 2: bad input.
 'use strict';
 const C = require('../template/checks.js');
 const kept = require('../template/kept.js');
-const { FILE } = require('../node/cli-args.js');
+const { CARD, FILE } = require('../node/cli-args.js');
 
-const USAGE = 'node flow.html check <file|-> [--comments <file>] [--state <id>] [--was <file>] [--trace <file>] [--json] | check --issue <n> [--repo <owner/name>]';
+const USAGE = 'node flow.html check <file|-> [--comments <file>] [--state <id>] [--was <file>] [--trace <file>] [--json] | check <file> --card <n> [--json] | check --issue <n> [--repo <owner/name>]';
 
 function parse(args) {
   const o = { files: [] };
@@ -1961,6 +1960,7 @@ function parse(args) {
     else if (a === '--was') o.was = val();
     else if (a === '--trace') o.trace = val();
     else if (a === '--issue') o.issue = val();
+    else if (a === '--card') o.card = val();
     else if (a === '--repo') o.repo = val();
     else if (a.startsWith('--')) throw new Error('unknown option ' + a + '; remedy: ' + USAGE);
     else o.files.push(a);
@@ -2001,21 +2001,30 @@ async function inputs(o) {
   return [[v, comments]];
 }
 
+// The problems of a hand-in: the file against the card on GitHub, as push looks at it.
+async function handIn(o) {
+  const acts = require('../acts.js');
+  const n = Number(String(o.card).replace(/^#/, ''));
+  if (!Number.isInteger(n) || n <= 0 || o.files.length !== 1) throw new Error('--card takes one file and a card number; remedy: ' + USAGE);
+  const { request } = require('../node/github-write.js').client({ repo: o.repo });
+  const card = acts.cardOf(await request('GET', `issues/${n}`));
+  const { to } = acts.transition(card.state, 'push', 'agent');
+  return { number: n, title: card.title, problems: acts.refusals(card, readText(require('fs'), o.files[0]), to, { comments: await require('../node/act.js').comments(request, n) }) };
+}
+
 module.exports = {
   name: 'check',
   tool: {
-    input: {
-      file: FILE, state: { type: 'string', enum: C.STATE_IDS, description: 'The state the text is checked for: the one your hand-in goes to.' },
-      was: { type: 'string', format: 'path', description: 'A file with the text before this hand-in: names the points that are gone.' },
-    },
+    input: { file: FILE, card: { ...CARD, description: 'The number of the card the text is for: then the answer is everything that push would refuse. Leave it out for a new card.' } },
     needs: ['file'],
-    args: (i) => [i.file, ...(i.state ? ['--state', i.state] : []), ...(i.was ? ['--was', i.was] : [])],
+    args: (i) => [i.file, ...(i.card ? ['--card', i.card] : ['--state', 'backlog'])],
   },
   async run(args) {
-    let o, list, was, trace = null;
+    let o, list, was, hand, trace = null;
     try {
       o = parse(args);
-      list = await inputs(o);
+      if (o.card != null) hand = await handIn(o);
+      else list = await inputs(o);
       if (o.was) was = { body: readText(require('fs'), o.was) };
       // --trace, else the project's trace (the setting trace), else none.
       trace = o.trace ? JSON.parse(require('fs').readFileSync(o.trace, 'utf8')) : require('../node/project.js').trace();
@@ -2023,8 +2032,8 @@ module.exports = {
       console.error('flow: check: ' + e.message);
       return 2;
     }
-    const one = list.length === 1;
-    const results = list.map(([issue, comments]) => {
+    const one = hand || list.length === 1;
+    const results = hand ? [hand] : list.map(([issue, comments]) => {
       const out = C.problems(issue, comments, trace).slice();
       if (was) out.push(...kept.gaps(was, issue.body, { comments }));
       const st = C.stateIdsOf(issue)[0];
@@ -2543,7 +2552,7 @@ module.exports = {
       // Each repository with open cards on the plan, the urgent path included: each needs its integrator (card #12).
       repos: plan.repos,
     };
-    // Where an agent has work: the cards it may take now and those a worker holds (the dispatcher's hourly look).
+    // Where an agent has work: the cards it may take now and those a worker holds (the dispatcher's look).
     if (o.as === 'person') {
       answer.work = {};
       const open = [...plan.cards.values()].filter((c) => c.kind === 'card' && c.open && engine.held(c));
@@ -2656,20 +2665,20 @@ const pairs = (what) => ({ type: 'string', description: `${what}, each as <card>
 module.exports = {
   name: 'round',
   tool: {
-    writes: 'on a card whose claim it ends, a comment and its labels; and one start of the workflow flow-next, which starts the merges of outputs that have their yes, and, only where the project sets runs_per_hour above 0, runs that spend API credits, within that setting and day_budget_usd',
-    input: { started: pairs('The sessions you started since the last round'), ended: pairs('The sessions of the last answer\'s look that you looked at and that have ended: their claims end'), lift: args.LIFT },
-    args: (i) => [...['started', 'ended'].filter((k) => i[k]).map((k) => `--${k}=${i[k]}`), ...(i.lift ? ['--lift'] : [])],
+    writes: 'on a card whose claim it ends, a comment and its labels; and starts of the project\'s workflows: runs of flow-runner and flow-sweep, which spend API credits, at most max_workers at once and within day_budget_usd in 24 hours, and flow-merge, which merges the outputs that have their yes',
+    input: { started: pairs('The sessions you started since the last round'), ended: pairs('The sessions of the last answer\'s look that you looked at and that have ended: their claims end'), again: { type: 'string', description: 'Cards of the last answer\'s released whose cause is gone, by their numbers, separated by spaces: they may start again.' }, lift: args.LIFT },
+    args: (i) => [...['started', 'ended', 'again'].filter((k) => i[k]).map((k) => `--${k}=${i[k]}`), ...(i.lift ? ['--lift'] : [])],
   },
   async run(argv) {
-    const o = args.parse(argv, ['repo', 'dir', 'json', 'lift', 'started', 'ended'], ['json', 'lift']);
+    const o = args.parse(argv, ['repo', 'dir', 'json', 'lift', 'started', 'ended', 'again'], ['json', 'lift']);
     const repo = repoOf(o.repo, process.env, o.dir).full;
     const gh = rest.door(repo, github.token());
     const r = await round({
-      repo, gh, deps: real(), store: storeOf(repo), me: ownerHere().replace(/^session:/, '') || '<your session id>', lift: !!o.lift, started: o.started, ended: o.ended,
+      repo, gh, deps: real(), store: storeOf(repo), me: ownerHere().replace(/^session:/, '') || '<your session id>', lift: !!o.lift, started: o.started, ended: o.ended, again: o.again,
       ref: ((await gh.api('GET', `repos/${repo}`)) || {}).default_branch || 'main', settings: settingsOf.load(process.env, project.load(o.dir).values),
     });
     if (o.json) { console.log(JSON.stringify(r, null, 2)); return 0; }
-    console.log([...r.did, ...r.start.map((x) => `Start a session: ${x.title}, on ${x.model}; ${x.why}`), ...r.look.map((x) => `Look at ${x.session}: ${x.why}`), ...r.tell.map((t) => `Tell the person: ${t}`), r.waits, r.idle ? `No work waits in ${repo}.` : ''].filter(Boolean).join('\n') || 'Nothing to do for a session.');
+    console.log([...r.did, ...r.start.map((x) => `Start a session: ${x.title}, on ${x.model}; ${x.why}`), ...r.look.map((x) => `Look at ${x.session}: ${x.why}`), ...r.released.map((x) => `Given back: #${x.card}: ${x.why}`), ...r.tell.map((t) => `Tell the person: ${t}`), r.waits, r.idle ? `No work waits in ${repo}.` : ''].filter(Boolean).join('\n') || 'Nothing to do for a session.');
     return 0;
   },
 };
@@ -2677,8 +2686,8 @@ module.exports = {
 },
 "./commands/run.js": function (module, exports, require) {
 // `run`: one run of the runner (SPEC R7, UC7). Every workflow setup writes calls `run --job <name>` with its event
-// (src/node/runner/event.js): runner (with --step: claim, sign-in, ack, work, pack, hand-in), sweep, events, next (the look that starts what is ready,
-// src/node/runner/next.js). By hand,
+// (src/node/runner/event.js): runner (with --step: claim, sign-in, ack, work, pack, hand-in), sweep, events and merge.
+// By hand,
 // `run --card <n>` works that card in one process, and `--dry-run` says whether the runner would take it and writes
 // nothing. The stage watchdog is the look at the claims by hand: it ends those whose owner has ended.
 // `--fixture <file>` reads the cards from a recording instead of GitHub: card A2's recording of GitHub's answers, or
@@ -2692,7 +2701,7 @@ const settingsOf = require('../node/runner/settings.js');
 const { real } = require('../node/runner/deps.js');
 const rest = require('../node/runner/rest.js');
 const event = require('../node/runner/event.js');
-const nextLook = require('../node/runner/next.js');
+const { ASK } = require('../node/runner/tries.js');
 const github = require('../node/github.js');
 const { ownerHere } = require('../node/act.js');
 const { WORKFLOWS, FILE } = require('../node/runner/workflows.js');
@@ -2701,7 +2710,7 @@ const money = require('../node/runner/money.js');
 
 const STAGES = ['all', 'watchdog'];
 // The stages of the workflow files before the thin ones (SE's files until it runs setup --write again): they keep
-// working with the dev file. pick claims the card a run by hand names, and nothing else; next starts nothing (flow-next does); ring
+// working with the dev file. pick claims the card a run by hand names, and nothing else; next starts nothing (the round does); ring
 // rings nothing (there is no doorbell, PLAN.md "Limits of today"); heartbeat ends at once (the run's log shows the agent's steps).
 const OLD_STAGES = ['pick', 'work', 'hand-in', 'next', 'ring', 'heartbeat'];
 // The parts of a run, each its own step of the workflow (workflows.js RUNNER_STEPS), and the nodes each walks; pack is no
@@ -2794,10 +2803,12 @@ function print(ctx, v, code) {
 // A yes/no input of a workflow comes as a boolean or as its text.
 const ticked = (x) => x === true || x === 'true';
 
-const JOBS = ['runner', 'sweep', 'events', 'next', 'merge'];
+const JOBS = ['runner', 'sweep', 'events', 'merge'];
 
 // One workflow job: its event, its inputs and the repository's variables, and everything it does.
 async function job(v) {
+  // The workflow flow-next of a project whose files are older: nothing looks for work by itself any more.
+  if (v.job === 'next') { console.log('Nothing to start: the round of the integrator starts the work; remedy: remove .github/workflows/flow-next.yml'); return 0; }
   if (!JOBS.includes(v.job)) throw new Error(`the job is "${v.job}"; expected one of ${JOBS.join(', ')}; remedy: run setup again`);
   const env = process.env;
   event.applyVars(env);
@@ -2807,7 +2818,6 @@ async function job(v) {
   v.ref = env.GITHUB_REF_NAME || v.ref;
   v['run-url'] = env.GITHUB_RUN_ID ? `${env.GITHUB_SERVER_URL || 'https://github.com'}/${v.repo}/actions/runs/${env.GITHUB_RUN_ID}` : v['run-url'];
   if (v.job === 'events') return events(v);
-  if (v.job === 'next') return nextJob(v, inputs);
   if (v.job === 'merge') return mergeJob(v);
   if (v.job === 'runner' && !SIGNED.includes(v.step)) return runnerPart(v, inputs);
   const signed = await event.signIn(env, v['identity-in'] ? { ask: fs.readFileSync(0, 'utf8').trim().split(' ') } : {});
@@ -2845,7 +2855,7 @@ async function runnerPart(v, inputs) {
     if (ctx.given.owner !== ownerHere()) throw new Error(`the claim of #${ctx.given.number} is of ${ctx.given.owner}, and this is ${ownerHere()}; expected the claim of this attempt; remedy: start a new run (node flow.html start ${ctx.given.number})`);
   }
   ctx.path = [];
-  ctx.byItself = inputs.ask === nextLook.ASK;
+  ctx.byItself = inputs.ask === ASK;
   if (v.step === 'claim') {
     // The checkout holds every branch; the run starts from the integration branch the settings name.
     const base = ctx.settings.runner_base;
@@ -2903,22 +2913,6 @@ async function sweepJob(v, inputs, signed) {
   return 0;
 }
 
-// The look for what is next (flow-next): it ends the claims of ended runs and starts what is ready.
-async function nextJob(v, inputs) {
-  const ctx = context(v);
-  ctx.path = [];
-  const card = String(inputs.release || '').trim().replace(/^#/, '');
-  if (card) {
-    if (!/^\d+$/.test(card)) throw new Error(`the input release is "${card}"; expected an issue number; remedy: give the number of the card whose session has ended`);
-    // As the command: a claim whose owner still runs stays.
-    const { owner } = await ctx.deps.claimOf(v.repo, Number(card));
-    await require('./release.js').run([card, '--repo', v.repo, '--owner', owner || 'none', '--why', 'a person says that its owner has ended'], ctx.deps);
-  }
-  const read = () => ctx.deps.read(v.repo);
-  await nextLook.next({ repo: v.repo, ref: v.ref, gh: ctx.gh, deps: ctx.deps, settings: ctx.settings, signedIn: event.hasSignIn(process.env), dryRun: ctx.dryRun, say: ctx.say, read });
-  return print(ctx, v, 0);
-}
-
 // The merges (flow-merge): each blessed output, one after the other (src/node/runner/merge.js).
 async function mergeJob(v) {
   const ctx = context(v);
@@ -2929,29 +2923,23 @@ async function mergeJob(v) {
   return print(ctx, v, failed ? 1 : 0);
 }
 
-// The events of the repository's issues (the gate's workflow): each goes to the gate, and one that makes a card ready
-// asks for a look. Any other event asks nothing.
+// The events of the repository's issues (the gate's workflow): the gate judges the card. It starts nothing.
 async function events(v) {
-  const file = process.env.GITHUB_EVENT_PATH;
   const ctx = context(v);
-  if (v.event === 'issues') {
-    await require('./gate.js').run(['--event', file, '--repo', v.repo]);
-    ctx.say(await nextLook.ask(JSON.parse(fs.readFileSync(file, 'utf8')), { repo: v.repo, api: github.restApi(ctx.token), settings: ctx.settings, gh: ctx.gh, ref: v.ref }));
-    return print(ctx, v, 0);
-  }
-  ctx.say(`The event ${v.event} asks nothing of the tool now.`);
+  if (v.event === 'issues') await require('./gate.js').run(['--event', process.env.GITHUB_EVENT_PATH, '--repo', v.repo]);
+  else ctx.say(`The event ${v.event} asks nothing of the tool.`);
   return print(ctx, v, 0);
 }
 
-// A stage of the older workflow files. Their hourly pick only ends the claims whose owner has ended: flow-next starts the runs.
+// A stage of the older workflow files. Their hourly pick only ends the claims whose owner has ended: the round starts the runs.
 async function oldStage(ctx, v) {
-  if (v.stage === 'next') { ctx.say('Nothing to start: the workflow flow-next starts the runs now (node flow.html setup --write writes the new workflows).'); return print(ctx, v, 0); }
+  if (v.stage === 'next') { ctx.say('Nothing to start: the round of the integrator starts the runs now (node flow.html setup --write writes the new workflows).'); return print(ctx, v, 0); }
   if (v.stage === 'heartbeat') { ctx.say('No heartbeat: the log of the run shows the steps of the agent.'); return print(ctx, v, 0); }
   if (v.stage === 'ring') { ctx.say('Nothing rings: there is no doorbell (node flow.html setup --write writes the new workflows).'); return print(ctx, v, 0); }
   if (v.stage === 'pick') {
     if (!ctx.wanted) {
       if (ctx.gh) await runner.lookAtClaims(ctx.deps, ctx.repo, { dryRun: ctx.dryRun }, ctx.say);
-      ctx.say('Nothing to pick: the workflow flow-next starts each run for one card now (node flow.html setup --write writes the new workflows).');
+      ctx.say('Nothing to pick: the round of the integrator starts each run for one card now (node flow.html setup --write writes the new workflows).');
       return print(ctx, v, 0);
     }
     ctx.path = [];
@@ -5048,12 +5036,10 @@ const TABLE = [
   { id: 'actions-runtime', says: 'Each action the workflows use runs on a Node the runners have.', leans: ['src/node/runner/workflows.js', '.github/workflows/check.yml'], source: `${GH}actions/reference/workflows-and-actions/metadata-syntax`, probe: actionsRuntime, broken: 'Raise the named action to a version on a runtime the page lists.' },
   { id: 'job-limit', says: 'A job on a GitHub-hosted runner may run as long as the workflows and the settings ask.', leans: ['src/node/runner/workflows.js', 'src/settings.js'], source: `${GH}actions/reference/limits`, probe: jobLimit, broken: 'Lower timeout-minutes, work_minutes and batch_wait_min below the limit.' },
   { id: 'node-version', says: 'The Node the workflows ask for still gets fixes.', leans: ['src/node/runner/workflows.js'], source: 'https://github.com/nodejs/release#release-schedule', probe: nodeVersion, broken: 'Raise node-version in the workflows, and run the tests on it.' },
-  { id: 'dispatch-by-token', says: 'A workflow_dispatch made with a workflow\'s own token starts a run.', leans: ['src/node/runner/merge.js', 'src/node/runner/run.js', 'src/commands/run.js', 'src/node/runner/next.js', 'src/node/runner/workflows.js', '.github/workflows/release.yml'], source: `${GH}actions/concepts/security/github_token`, probe: reads(/`workflow_dispatch` and `repository_dispatch` events always create workflow runs/), broken: 'Nothing starts by itself: the look of flow-next, the check of a card\'s branch and the sweep that goes on do not start. Let the integrator start them.' },
+  { id: 'dispatch-by-token', says: 'A workflow_dispatch made with a workflow\'s own token starts a run.', leans: ['src/node/runner/merge.js', 'src/node/runner/run.js', 'src/commands/run.js', 'src/node/round.js', 'src/node/runner/workflows.js', '.github/workflows/release.yml'], source: `${GH}actions/concepts/security/github_token`, probe: reads(/`workflow_dispatch` and `repository_dispatch` events always create workflow runs/), broken: 'The check of a card\'s branch and the sweep that goes on do not start: start them by hand.' },
   { id: 'token-pull-request', says: 'The workflows of a pull request that a workflow\'s token opens do not run without a person\'s approval.', leans: ['src/node/runner/run.js', 'src/settings.js'], source: `${GH}actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow`, probe: reads(/approval-required/), broken: 'Read the page: where the check runs by itself now, empty the setting runner_check.' },
-  { id: 'token-other-events', says: 'Any other event a workflow\'s token causes starts no workflow, so the gate\'s own writes do not loop, and the end of a run asks for the next look itself.', leans: ['src/node/runner/workflows.js', 'src/node/runner/next.js'], source: `${GH}actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow`, probe: reads(/events triggered by the `GITHUB_TOKEN` will not create a new workflow run/), broken: 'Make the gate leave out the events of the bots in flow.json.' },
-  { id: 'schedule-late', says: 'A scheduled run may come hours late or not at all, so no workflow that setup writes has a schedule.', leans: ['.github/workflows/platform.yml', 'SE: .github/workflows/flow-runner.yml', 'SE: .github/workflows/branch-cleanup.yml'], source: `${GH}actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule`, probe: reads(/can be delayed during periods of high loads[\s\S]*some queued jobs may be dropped/), broken: 'Read the page. Correct the row.' },
-  { id: 'schedule-ends', says: 'GitHub turns the schedules of a public repository off after 60 days without activity. The look at the platforms then stops.', leans: ['.github/workflows/platform.yml'], source: `${GH}actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule`, probe: reads(/automatically disabled when no repository activity has occurred in 60 days/), broken: 'Read the page, and correct the row.' },
-  { id: 'concurrency-queue', says: 'A concurrency group with queue: max keeps every waiting run; without it GitHub drops all but the newest, which is what the looks of flow-next want.', leans: ['src/node/runner/workflows.js', 'src/node/runner/next.js'], source: `${GH}actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency`, probe: reads(/`max`: Up to 100 jobs or workflow runs can be `pending`/), broken: 'A waiting sweep or event may be lost: read the page and change the groups in workflows.js. More looks than one may run at once: runs_per_hour may be passed by a few.' },
+  { id: 'token-other-events', says: 'Any other event a workflow\'s token causes starts no workflow, so the gate\'s own writes do not loop.', leans: ['src/node/runner/workflows.js', 'src/node/round.js'], source: `${GH}actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow`, probe: reads(/events triggered by the `GITHUB_TOKEN` will not create a new workflow run/), broken: 'Make the gate leave out the events of the bots in flow.json.' },
+  { id: 'concurrency-queue', says: 'A concurrency group with queue: max keeps every waiting run; without it GitHub drops all but the newest, which is what the merge wants.', leans: ['src/node/runner/workflows.js', 'src/node/round.js'], source: `${GH}actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency`, probe: reads(/`max`: Up to 100 jobs or workflow runs can be `pending`/), broken: 'A waiting sweep or event may be lost: read the page and change the groups in workflows.js.' },
   { id: 'run-annotations', says: 'A step may leave ten annotations of a kind, and the runner leaves at most two.', leans: ['src/node/runner/run.js', 'src/node/runner/watch.js'], source: `${GH}rest/checks/runs`, probe: reads(/limited to 10 warning annotations and 10 error annotations per step/), broken: 'watch reads the state of a run from them: read the page, and count the signs of a step.' },
   { id: 'dispatch-names-run', says: 'The answer to a workflow_dispatch names the run it started.', leans: ['src/node/runner/rest.js', 'src/node/runner/watch.js'], source: `${GH}rest/actions/workflows`, probe: reads(/`workflow_run_id`/), broken: 'Nothing stops: watch finds the run by its ask. Read the page, and correct rest.js.' },
   { id: 'identity-token', says: 'A job with id-token: write finds the address and the token for its identity in two variables.', leans: ['src/node/runner/event.js', 'src/node/runner/workflows.js'], source: `${GH}actions/reference/security/oidc`, probe: reads(/ACTIONS_ID_TOKEN_REQUEST_URL[\s\S]*ACTIONS_ID_TOKEN_REQUEST_TOKEN|ACTIONS_ID_TOKEN_REQUEST_TOKEN[\s\S]*ACTIONS_ID_TOKEN_REQUEST_URL/), broken: 'No run signs in by the identity: set the secret ANTHROPIC_API_KEY until event.js is corrected.' },
@@ -5067,7 +5053,7 @@ const TABLE = [
   // GitHub's API
   { id: 'github-api-version', says: 'GitHub still answers the version of its API that the tool names.', leans: ['src/node/door.js'], source: `${GH}rest/about-the-rest-api/api-versions`, probe: githubVersion, broken: 'Read what the next version changes, then raise GITHUB_VERSION in door.js.' },
   { id: 'quota-of-a-person', says: 'All sessions, tools and tokens of one person share one hourly quota of GitHub calls.', leans: ['src/node/github.js', 'src/node/door.js'], source: `${GH}rest/using-the-rest-api/rate-limits-for-the-rest-api`, probe: reads(/All of these requests count towards your personal rate limit of [\d,]+ requests per hour/), broken: 'Read the page: more sessions at once may be possible.' },
-  { id: 'quota-of-a-workflow', says: 'The runs of one repository share another, smaller hourly quota.', leans: ['src/node/door.js', 'src/node/runner/next.js'], source: `${GH}rest/using-the-rest-api/rate-limits-for-the-rest-api`, probe: reads(/rate limit for `GITHUB_TOKEN` is [\d,]+ requests per hour per repository/), broken: 'Read the page, and look at runs_per_hour and the number of runs at once.' },
+  { id: 'quota-of-a-workflow', says: 'The runs of one repository share another, smaller hourly quota.', leans: ['src/node/door.js', 'src/node/round.js'], source: `${GH}rest/using-the-rest-api/rate-limits-for-the-rest-api`, probe: reads(/rate limit for `GITHUB_TOKEN` is [\d,]+ requests per hour per repository/), broken: 'Read the page, and look at runs_per_hour and the number of runs at once.' },
   { id: 'unchanged-is-free', says: 'A signed-in question for an unchanged answer (304) costs no call of the quota.', leans: ['src/node/github.js', 'src/node/cache.js'], source: `${GH}rest/using-the-rest-api/best-practices-for-using-the-rest-api`, probe: reads(/does not count against your primary rate limit if a `304` response is returned/), broken: 'Each look at the cards costs the quota: look less often (integrator_check_min).' },
   // The Claude API
   { id: 'models', says: 'Each model of the tiers is active.', leans: ['src/model.js', 'src/settings.js'], source: `${API}about-claude/model-deprecations`, probe: models, broken: 'Put the replacement the page names into TIERS in model.js.' },
@@ -5205,10 +5191,10 @@ module.exports = { find, load, effective, trace };
 },
 "./node/round.js": function (module, exports, require) {
 // One round of the integrator (SPEC R6.g; the person, 22 Dec: "Everything that the integrator needs should be available
-// through one of our tools within a short command"). It does what needs no session: it ends the dead claims, and asks the
-// workflow flow-next for a look, which starts the runs and the merges within runs_per_hour and day_budget_usd. It answers
-// with what only a session can do:
+// through one of our tools within a short command"). It is the only place that starts work: it ends the dead claims, starts
+// the merge, takes `propose`'s box for each card, and starts the runs of the API box. It answers with what only a session can do:
 //   { repo, did: [lines], start: [what create_session takes, and the card], look: [{ session, card, why }],
+//     released: [{ card, why }], a worker gave it back: once the cause is gone, `again` starts it, "12 14",
 //     tell: [lines for the person, each once], waits, idle }
 // What the integrator did with the last answer comes in: `started` and `ended`, "12=session_x 14=session_y".
 // `store` keeps between two rounds what GitHub does not know: the sessions that have not claimed yet, and what was told.
@@ -5217,11 +5203,14 @@ const fs = require('fs');
 const path = require('path');
 const cache = require('./cache.js');
 const engine = require('../engine.js');
+const github = require('./github.js');
+const { trusted } = require('../card.js');
 const roles = require('../roles.js');
 const { TIERS, higher } = require('../model.js');
 const { stands } = require('../stands.js');
 const { settled } = require('./runner/propose.js');
-const { going } = require('./runner/next.js');
+const { going, heldBack, ASK } = require('./runner/tries.js');
+const money = require('./runner/money.js');
 const merge = require('./runner/merge.js');
 const { judge } = require('../merge.js');
 const { WORKFLOWS } = require('./runner/workflows.js');
@@ -5251,15 +5240,20 @@ function storeOf(repo, env) {
   };
 }
 
-// The looks of flow-next: { going, ended: when the last one ended }, or null where the project has none.
-async function looksOf(gh) {
-  try {
-    const all = await gh.runs(WORKFLOWS.next.file, 10);
-    return { going: all.some((r) => r.status !== 'completed'), ended: Math.max(0, ...all.filter((r) => r.status === 'completed').map((r) => Date.parse(r.updated_at) || 0)) };
-  } catch (e) { if (e.status !== 404) throw e; return null; }
+// The runs GitHub lists of a workflow, or null where the project has none.
+const runsOf = async (gh, w) => { try { return await gh.runs(w.file, 100); } catch (e) { if (e.status !== 404) throw e; return null; } };
+const live = (runs) => runs.filter((r) => r.status !== 'completed').length;
+
+// Why a worker's session gave the card back in its own words, or '': its release is the newest word on the card. Such a card
+// waits until the integrator says that the cause is gone (`again`), or somebody writes on it: else each round would start
+// one more session on the same fault.
+const GAVE_UP = /^Released: ([\s\S]+) \(session:[\w-]+\)\. /;
+function gaveUp(card) {
+  const m = GAVE_UP.exec(String(((card.comments || []).filter(trusted).pop() || {}).body || ''));
+  return m && !/^its (session|owner) has ended$/.test(m[1]) ? m[1] : '';
 }
 
-async function round({ repo, ref = 'main', deps, gh, store, me, settings, lift = false, started = '', ended = '', now = () => Date.now() }) {
+async function round({ repo, ref = 'main', deps, gh, store, me, settings, lift = false, started = '', ended = '', again = '', now = () => Date.now() }) {
   const [begun, over] = [pairs(started, 'started'), pairs(ended, 'ended')];
   const st = { sessions: {}, told: [], ...store.get() };
   const did = [];
@@ -5278,73 +5272,92 @@ async function round({ repo, ref = 'main', deps, gh, store, me, settings, lift =
   const own = (c) => c.kind === 'card' && c.open && (!c.repo || c.repo === repo.toLowerCase());
   const cards = src.cards.filter(own);
   const by = new Map(cards.map((c) => [c.number, c]));
-  const { proposal } = await settled(src, settings, { now: now(), lift });
+  const lists = await Promise.all([WORKFLOWS.runner, WORKFLOWS.sweep].map((w) => runsOf(gh, w)));
+  const runs = lists.flatMap((l) => l || []);
+  const { proposal } = await settled(src, settings, { now: now(), lift, left: (c) => heldBack(c, runs, now()) });
   const ready = proposal.cards.filter((x) => by.has(x.number));
 
   // The sessions: those that hold a card, and those that are on their way to one.
   const look = [];
-  let live = 0;
+  let held = 0;
   for (const c of cards.filter((x) => engine.held(x))) {
     const { owner } = await deps.claimOf(repo, c.number);
     delete st.sessions[c.number];
     if (!owner.startsWith(SESSION)) continue;
-    live += 1;
+    held += 1;
     const silent = now() - (Date.parse(c.updatedAt) || 0);
     if (silent > settings.claim_silent_min * MIN) look.push({ session: owner.slice(SESSION.length), card: c.number, why: `it holds #${c.number}, and the card has not changed for ${Math.round(silent / MIN)} min` });
   }
   for (const [n, s] of Object.entries(st.sessions)) {
     // Handed in between two rounds, or gone from the queue.
     if (!ready.some((x) => x.number === Number(n))) { delete st.sessions[n]; continue; }
-    live += 1;
+    held += 1;
     if (now() - s.at > settings.start_check_min * MIN) look.push({ session: s.id, card: Number(n), why: `it has not claimed #${n} within ${settings.start_check_min} min` });
   }
 
-  // The cards a run may take are flow-next's. A look that has ended since a card last changed left it: a session takes it.
-  // With runs_per_hour 0 no run starts by itself, so every card is a session's.
-  let looks = await looksOf(gh);
-  const byRuns = settings.runs_per_hour > 0;
-  const runs = (await Promise.all([WORKFLOWS.runner, WORKFLOWS.sweep].map((w) => gh.runs(w.file, 100).catch((e) => { if (e.status !== 404) throw e; return []; })))).flat();
-  const forRun = ready.filter((x) => x.box !== 'session' && !going(x, runs));
-  const since = (t) => !looks.ended || looks.ended < (Date.parse(t) || 0);
-  if (looks && !looks.going) {
-    const merges = settings.merge === 'on' ? (await merge.candidates(gh, repo)).filter((i) => since(i.updated_at)) : [];
-    const n = !byRuns ? 0 : forRun.filter((x) => since(by.get(x.number).updatedAt)).length;
-    if (n || merges.length) {
-      try {
-        await gh.dispatch(WORKFLOWS.next.file, ref);
-        did.push(`Asked ${WORKFLOWS.next.name} for a look: ${n} card(s) for a run, ${merges.length} for a merge.`);
-      } catch (e) {
-        if (![403, 404].includes(e.status)) throw e;
-        looks = null;
-        did.push(`${WORKFLOWS.next.name} cannot start (${e.message}); expected ${WORKFLOWS.next.file} in the project; remedy: node flow.html setup --write`);
-      }
+  if (lists[0]) await merge.start({ gh, repo, ref, settings, say: (l) => did.push(l) }, now());
+
+  // The boxes. The API box takes nothing without its workflows, without a sign-in, or once the day's money is spent: then its
+  // cards go to sessions, as `propose` does while the API is closed.
+  const open = ready.filter((x) => !st.sessions[x.number] && !going(x, runs));
+  const anew = String(again).split(/[\s,]+/).filter(Boolean).map((x) => Number(x.replace(/^#/, '')));
+  const released = [];
+  for (const x of open) {
+    const c = by.get(x.number);
+    if (!c.comments && c.commentCount && src.api) await github.comments(repo, src.api, c);
+    const why = anew.includes(x.number) ? '' : gaveUp(c);
+    if (why) released.push({ card: x.number, why });
+  }
+  const want = open.filter((x) => !released.some((r) => r.card === x.number));
+  let shut = '';
+  if (want.some((x) => x.box !== 'session')) {
+    const day = await money.day(gh.api, repo, settings.day_budget_usd, now());
+    shut = !lists[0] || !lists[1] ? 'the project has no workflows for it' : (await gh.signedIn()) === false ? 'it has no sign-in (node flow.html setup)' : day.left <= 0 ? money.words(day, settings.day_budget_usd) : '';
+  }
+  const free = { runs: shut ? 0 : Math.max(0, settings.max_workers - live(lists[0] || [])), sessions: Math.max(0, settings.max_workers - held) };
+  const [chosen, batch, starts] = [[], [], []];
+  let more = 0;
+  for (const x of want) {
+    const api = x.box !== 'session' && !shut;
+    if (api && x.door === 'batch') { if (live(lists[1])) more += 1; else batch.push(x.number); continue; }
+    // A card of either box goes where fewer work; the probe of a closed API is a run.
+    const run = api && free.runs > 0 && (x.door === 'probe' || free.runs >= free.sessions);
+    if (run) { free.runs -= 1; starts.push({ w: WORKFLOWS.runner, inputs: { card: String(x.number), ask: ASK }, what: `a run for #${x.number}${x.door === 'probe' ? ', as the probe of the API' : ''}` }); } else if (free.sessions > 0 && x.door !== 'probe') { free.sessions -= 1; chosen.push(x); } else more += 1;
+  }
+  if (batch.length) starts.push({ w: WORKFLOWS.sweep, inputs: { cards: batch.join(' ') }, what: `one sweep of ${batch.map((c) => `#${c}`).join(', ')}` });
+  for (const x of starts) {
+    try {
+      const r = await gh.dispatch(x.w.file, ref, { ...x.inputs, ...(lift ? { lift: 'true' } : {}) });
+      const id = r && (r.workflow_run_id || r.id);
+      did.push(`Started ${x.what}${id ? ` (run ${id})` : ''}.`);
+    } catch (e) {
+      if (e.passing) throw e;
+      did.push(`${x.what} did not start: ${e.message}; remedy: node flow.html setup says what the project lacks`);
     }
   }
-  const left = (x) => !byRuns || !looks || (!looks.going && !since(by.get(x.number).updatedAt));
-  const want = ready.filter((x) => !st.sessions[x.number] && (x.box === 'session' || (forRun.includes(x) && left(x))));
-  const free = Math.max(0, settings.max_workers - live);
-  const start = want.slice(0, free).map((x) => {
+  const start = chosen.map((x) => {
     const back = (by.get(x.number).sentBack || {})[x.phase === 'build' ? 'output' : 'input'] || 0;
     const model = back >= settings.sent_back_limit && higher(x.model.id) ? TIERS[higher(x.model.id)] : x.model.id;
     return { card: x.number, title: `worker ${repo}#${x.number}`, model, source_url: `https://github.com/${repo}`, permission_mode: 'auto', prompt: roles.workerPrompt(repo, { card: x.number, phase: x.phase, me }), why: x.why };
   });
 
   // The outputs that the rule of the merge gives back to a worker: each is a paid run, so the person hears the number first.
-  const again = settings.merge === 'on' ? cards.filter((c) => c.state === 'wait-output' && !c.marks.parked && judge(c, { marked: 'tool' }).to === 'back').length : 0;
+  const reworks = settings.merge === 'on' ? cards.filter((c) => c.state === 'wait-output' && !c.marks.parked && judge(c, { marked: 'tool' }).to === 'back').length : 0;
   const words = [
-    again ? `Up to ${again} output(s) with a check that is not green go back to a worker, at most ${settings.max_workers} (max_workers) at once.` : '',
+    reworks ? `Up to ${reworks} output(s) with a check that is not green go back to a worker, at most ${settings.max_workers} (max_workers) at once.` : '',
     proposal.api.open ? '' : `The API takes no work now: ${proposal.api.why}.`,
+    ...released.map((r) => `A worker gave #${r.card} back: ${r.why}. It starts again once that is repaired.`),
+    shut ? `The API box is closed, and sessions take its cards: ${shut}.` : '',
     proposal.review.why ? `${proposal.review.held} design(s) held back: ${proposal.review.why}.` : '',
     ...cards.filter((c) => ['wait-output', 'done'].includes(c.state)).map((c) => { const t = stands(c, settings, now()); return t && `#${c.number}: ${t}`; }),
   ].filter(Boolean);
   const tell = words.filter((t) => !st.told.includes(t));
   if (st.closed && proposal.api.open) tell.unshift('The API takes work again.');
   store.set({ sessions: st.sessions, told: words, closed: !proposal.api.open });
-  const more = want.length - start.length;
   return {
-    repo, did, start, look, tell,
-    waits: more ? `${more} more card(s) wait for a session: ${live} of ${settings.max_workers} (max_workers) are taken.` : '',
-    idle: !start.length && !look.length && !live && !ready.length && !runs.some((r) => r.status !== 'completed'),
+    repo, did, start, look, released, tell,
+    waits: more ? `${more} more card(s) wait for a place: at most ${settings.max_workers} (max_workers) sessions and as many runs at once, and one sweep.` : '',
+    idle: !start.length && !look.length && !released.length && !held && !ready.length && !live(runs),
   };
 }
 
@@ -6399,7 +6412,7 @@ module.exports = { BOT, BOT_EMAIL, withToken, git, tip, prepare, pack, take, pus
 //   4. a yes with changes goes back for the changes. A conflict or a red check: the card goes back for rework with the reason, at most TRIES times; then it waits for
 //      the person (src/merge.js).
 // The job runs no code of the project and no agent: it reads commits as data. What GitHub does not answer changes nothing,
-// and the next look tries again.
+// and the next round tries again.
 const def = require('../../definition.js');
 const acts = require('../../acts.js');
 const merge = require('../../merge.js');
@@ -6407,12 +6420,13 @@ const answers = require('../../answers.js');
 const bless = require('../../template/bless.js');
 const { fromIssue, unmarked } = require('../../card.js');
 const { again } = require('../door.js');
+const { WORKFLOWS } = require('./workflows.js');
 const { git, withToken, BOT, BOT_EMAIL } = require('./git.js');
 
 const state = (id) => def.states.find((s) => s.id === id);
 const DONE = state('done').labels;
 const WAITS = state('wait-output').labels;
-// How often one card starts again because the base moved, before the next look takes it.
+// How often one card starts again because the base moved, before the next round takes it.
 const MOVES = 5;
 // More changed files than this are not judged one by one.
 const MOST_FILES = 300;
@@ -6550,7 +6564,7 @@ async function one(ctx, n) {
     const o = { unmark: marked === 'tool' };
     if (got.to === 'wait') { ctx.quiet(`#${n}: waits for the person: ${files ? got.why : got.why.replace('only the merge looks at what it changes', 'its hand-in does not name the commit its branch is at')}.`); return false; }
     if (got.to === 'back') {
-      // Each rework is a paid run: a project's old cards go back a few at a time, and the hand-in of one asks for the next look.
+      // Each rework is a paid run: a project's old cards go back a few at a time, and a later round takes the next ones.
       const out = (await gh.api('GET', `repos/${ctx.repo}/issues?state=open&labels=${encodeURIComponent(`${def.github.card},${REWORK}`)}&per_page=100`)).filter((i) => i && i.number !== n).length;
       if (out >= settings.max_workers) { say(`#${n}: goes back to a worker later, ${out} cards wait for their rework already (max_workers is ${settings.max_workers}): ${got.why}`); return false; }
       say(`#${n}: ${ctx.dryRun ? 'would go' : 'goes'} back to a worker: ${got.why}`);
@@ -6665,7 +6679,7 @@ async function one(ctx, n) {
     }
     return true;
   }
-  say(`#${n}: ${base} moved ${MOVES} times while the check ran; the next look tries again.`);
+  say(`#${n}: ${base} moved ${MOVES} times while the check ran; the next round tries again.`);
   return false;
 }
 
@@ -6687,7 +6701,7 @@ async function look(o) {
       if (!seen.size && !all.length) ctx.say('No blessed output waits for its merge.');
       return out;
     }
-    if (ctx.now() - began > LOOK_MIN * 60000) { ctx.say(`${free.length} more wait for the next look.`); return out; }
+    if (ctx.now() - began > LOOK_MIN * 60000) { ctx.say(`${free.length} more wait for the next round.`); return out; }
     const urgent = (i) => labels(i).includes(def.marks.urgent.label);
     // The card that most others wait for comes first.
     const opens = (i) => (i.issue_dependencies_summary || {}).blocking || 0;
@@ -6700,7 +6714,30 @@ async function look(o) {
   }
 }
 
-module.exports = { look, candidates, isDone };
+const HOUR = 3600000;
+const at = (x) => Date.parse(x.created_at || '') || 0;
+// The round of the integrator starts the merge, and nothing else does: where an output may be merged: not while one is on its way, and not again within the hour where no such
+// card has changed since the last one.
+async function start({ gh, repo, ref, settings, say, dryRun }, now) {
+  if (settings.merge !== 'on') return;
+  const cards = await candidates(gh, repo);
+  if (!cards.length) return;
+  const all = cards.map((i) => `#${i.number}`).join(', ');
+  try {
+    const runs = await gh.runs(WORKFLOWS.merge.file, 5);
+    // GitHub ends a job after six hours: one that has waited longer is lost, and holds up nothing.
+    if (runs.some((r) => r.status !== 'completed' && at(r) > now - 7 * HOUR)) { say(`${WORKFLOWS.merge.name} is on its way for ${all}.`); return; }
+    const last = Math.max(0, ...runs.map(at));
+    if (!cards.some((i) => Date.parse(i.updated_at) > last) && (last > now - HOUR || !cards.some(isDone))) { say(`${WORKFLOWS.merge.name} has looked at ${all}, and nothing has changed since.`); return; }
+    if (!dryRun) await gh.dispatch(WORKFLOWS.merge.file, ref);
+    say(`${dryRun ? 'A real round would start' : 'Started'} ${WORKFLOWS.merge.name} for ${all}.`);
+  } catch (e) {
+    if (![403, 404].includes(e.status)) throw e;
+    say(`${all} wait for a merge, and ${WORKFLOWS.merge.name} cannot start (${e.message}); expected ${WORKFLOWS.merge.file} in the project; remedy: node flow.html setup --write`);
+  }
+}
+
+module.exports = { look, start, candidates, isDone };
 
 },
 "./node/runner/money.js": function (module, exports, require) {
@@ -6711,16 +6748,13 @@ const def = require('../../definition.js');
 const DAY = 24 * 3600000;
 // The last one of a comment: the words of the agent stand before the tool's own.
 const COST = /Cost: \$(\d+(?:\.\d+)?) of API credits/g;
-// How the comment starts that says the day is full.
-const FULL = 'Nothing starts by itself now';
 
 const usd = (x) => `$${x.toFixed(2)}`;
 const clock = (t) => `${new Date(t).toISOString().slice(0, 16).replace('T', ' ')} UTC`;
 
-// The last 24 hours: { spent, left, opens, told }. `opens`: when enough of it is a day old, or null. `told`: whether the
-// tool has said so on a card since.
+// The last 24 hours: { spent, left, opens }. `opens`: when enough of it is a day old, or null.
 async function day(api, repo, limit, now) {
-  if (!limit) return { spent: 0, left: Infinity, opens: null, told: false };
+  if (!limit) return { spent: 0, left: Infinity, opens: null };
   const from = now - DAY;
   const mine = [];
   for (let page = 1; ; page += 1) {
@@ -6732,266 +6766,12 @@ async function day(api, repo, limit, now) {
   const spent = costs.reduce((s, c) => s + c.usd, 0);
   let rest = spent;
   const opens = spent < limit ? null : (costs.find((c) => { rest -= c.usd; return rest < limit; }) || costs[costs.length - 1]).at + DAY;
-  return { spent, left: limit - spent, opens, told: mine.some((c) => String(c.body || '').startsWith(FULL)) };
+  return { spent, left: limit - spent, opens };
 }
 
-const words = (d, limit) => `${FULL}: the runs of the last 24 hours cost ${usd(d.spent)}, and the ceiling is ${usd(limit)} (day_budget_usd). It goes on by itself at ${clock(d.opens)}. To go on sooner, raise day_budget_usd in the project's settings.`;
+const words = (d, limit) => `the runs of the last 24 hours cost ${usd(d.spent)}, and the ceiling is ${usd(limit)} (day_budget_usd); it opens again at ${clock(d.opens)}`;
 
-// Says it once in 24 hours, on the first card that would have started: GitHub tells the person.
-async function tell(api, repo, starts, d, text) {
-  if (d.told) return;
-  const n = starts[0].inputs.card || String(starts[0].inputs.cards).split(' ')[0];
-  await api('POST', `repos/${repo}/issues/${n}/comments`, { body: text });
-}
-
-module.exports = { day, words, tell, usd, FULL };
-
-},
-"./node/runner/next.js": function (module, exports, require) {
-// The runner starts on its own (SPEC R7.g). The workflow flow-next looks for work and starts it: it ends the claims
-// whose owner has ended, asks `propose` what the API box may take now, and starts that. What asks for a look:
-//   - the end of each run of the runner and of the sweep, also of a run that died: the job `next` of their workflows;
-//   - an event of an issue that makes a card ready: `makesWork`, asked by the gate's workflow;
-//   - the integrator's round, and a person by hand. No schedule: nothing looks for work by itself but the dispatcher.
-// It starts a run only where runs_per_hour is above 0; it ends dead claims and starts the merges all the same.
-// The looks run one at a time, and GitHub keeps one waiting: many events ask for one look.
-//
-// The bounds, all read from GitHub's own list of runs and from the cards, so no state is kept anywhere:
-//   - at most runs_per_hour runs of the runner and the sweep in any 60 minutes, whoever started them;
-//   - at most max_workers runs of the runner at once, and one sweep;
-//   - one run per ready card: a card whose run is on its way gets no second one;
-//   - at most day_budget_usd in any 24 hours, by the costs the runs report on the cards (money.js);
-//   - no loop: a card whose run of the last hour brought nothing, one that two runs gave back, and one whose run a
-//     person cancelled, is not started again by itself until it is handed in or a person writes on it (a comment or a
-//     label). The integrator may still start it. A run that died before its claim leaves no comment: GitHub's list of
-//     the last 100 runs of each workflow names it.
-// Where work waits only for time (the hour or the day is full, or the API is closed until it is asked again), the look waits,
-// an hour at most, and then asks for the next one: nothing else would ask again.
-// The look also starts the merge (merge.js) where a blessed output waits for it.
-const pull = require('../../pull.js');
-const engine = require('../../engine.js');
-const def = require('../../definition.js');
-const { WORDS, closes } = require('../../api.js');
-const { trusted, labelsOf } = require('../../card.js');
-const { isClaim, ownerOf, runOf } = require('../../owner.js');
-const github = require('../github.js');
-const { settled } = require('./propose.js');
-const { lookAtClaims } = require('./run.js');
-const { WORKFLOWS } = require('./workflows.js');
-const { cardsOf } = require('./watch.js');
-const merge = require('./merge.js');
-const money = require('./money.js');
-
-const HOUR = 3600000;
-// How many runs may give a card back before the tool leaves it to the integrator, a session or the person.
-const GIVEN_BACK = 2;
-// The ask of a start that nobody asked for: the run's name carries it.
-const ASK = 'by-itself';
-// How the name of a run that writes nothing ends (workflows.js).
-const DRY = / dry run$/;
-
-const state = (id) => def.states.find((s) => s.id === id);
-const at = (x) => Date.parse(x.created_at || '') || 0;
-
-// The comments of a card since it last moved on: since its last hand-in, or the last word or label of a person.
-function since(card) {
-  const list = (card.comments || []).filter(trusted);
-  const i = list.findLastIndex((c) => String(c.body || '').startsWith('Handed in') || !def.github.bots.includes((c.user || {}).login));
-  const moved = Math.max(i < 0 ? 0 : at(list[i]), Date.parse(card.labelledAt || '') || 0);
-  return { moved, after: list.slice(i + 1).filter((c) => at(c) >= moved) };
-}
-
-// The run a comment reports on: a run's own report ends with its address, after any words of the agent, and the look at the
-// claims names the run that ended (deps.js). A comment that names none stands for itself.
-const reportsOn = (body) => ([...body.matchAll(/\bRun: \S*\/runs\/(\d+)/g)].pop() || /\brun (\d+) (?:has ended|is gone)/.exec(body) || [])[1] || body;
-
-const worksOn = (card, runs) => runs.filter((r) => cardsOf(r).includes(card.number));
-const going = (card, runs) => (worksOn(card, runs).some((r) => r.status !== 'completed') ? 'its run is on its way' : '');
-
-// Why the tool does not start this card by itself, or ''. `runs`: the runs GitHub lists.
-function heldBack(card, runs, now) {
-  const { moved, after } = since(card);
-  const tried = worksOn(card, runs).filter((r) => r.status === 'completed' && at(r) > moved && !DRY.test(r.display_title || r.name));
-  if (tried.some((r) => r.conclusion === 'cancelled')) return 'its run was cancelled';
-  if (tried.some((r) => at(r) > now - HOUR)) return 'its run of the last hour brought nothing';
-  // Each try counts once: a run that wrote nothing by its place in the list, any other by the comment that ends its
-  // claim. The sweeps that went on with one batch share one claim. A try that the API took no work of, or that raised
-  // the card's model, gave nothing back.
-  const back = new Set(tried.map((r) => String(r.id)));
-  let claim = null;
-  for (const c of after) {
-    const body = c.body || '';
-    if (isClaim(c)) { claim = c; continue; }
-    const ends = closes(body) || body.startsWith(WORDS.escalated);
-    if (!ends && !body.startsWith(WORDS.released)) continue;
-    // The claim names the run in the tool's own words.
-    const run = (claim && runOf(ownerOf([claim])) || {}).id || reportsOn(body);
-    if (claim) {
-      for (const r of tried) if (at(r) >= at(claim) && at(r) <= at(c)) back.delete(String(r.id));
-    }
-    if (ends) back.delete(run); else back.add(run);
-    claim = null;
-  }
-  return back.size >= GIVEN_BACK ? `${back.size} runs gave it back` : '';
-}
-
-// What the runs of the last hour leave room for: { hour: runs that may still start now, slots: of the runner at once,
-// sweeping, runs: all that GitHub lists, opens: when the hour has room again }.
-async function room(gh, settings, now) {
-  const [runs, sweeps] = await Promise.all([WORKFLOWS.runner, WORKFLOWS.sweep].map((w) => gh.runs(w.file, 100)));
-  const recent = (list) => list.filter((r) => at(r) > now - HOUR);
-  const hour = [...recent(runs), ...recent(sweeps)].map(at).sort((a, b) => a - b);
-  const live = (list) => list.filter((r) => r.status !== 'completed');
-  const over = hour.length - settings.runs_per_hour;
-  return {
-    hour: Math.max(0, -over),
-    slots: Math.max(0, settings.max_workers - live(runs).length),
-    sweeping: live(sweeps).length > 0,
-    runs: [...runs, ...sweeps],
-    opens: over >= 0 && settings.runs_per_hour > 0 ? hour[over] + HOUR : null,
-  };
-}
-
-// What to start now, in the order of `propose`: [{ workflow, inputs, what, runner }], and why a card is left out.
-function pick(proposal, free) {
-  const starts = [];
-  const left = [];
-  const batch = [];
-  for (const x of proposal.cards) {
-    if (x.box === 'session' && !x.left) continue;
-    const why = x.left || going(x, free.runs);
-    if (why) { left.push(`#${x.number}: not started by itself, ${why}`); continue; }
-    if (x.door === 'batch') {
-      if (free.sweeping) { left.push(`#${x.number}: waits for the next sweep, one runs at a time`); continue; }
-      if (!batch.length) starts.push({ workflow: WORKFLOWS.sweep.file, batch });
-      batch.push(x.number);
-    } else starts.push({ workflow: WORKFLOWS.runner.file, runner: true, inputs: { card: String(x.number), ask: ASK }, what: `#${x.number}${x.door === 'probe' ? ', as the probe of the API' : ''}` });
-  }
-  for (const s of starts) if (s.batch) Object.assign(s, { inputs: { cards: batch.join(' ') }, what: `one sweep of ${batch.map((n) => `#${n}`).join(', ')}` });
-  return { starts, left };
-}
-
-// One look. ctx: { repo, ref, gh, deps, settings, signedIn, dryRun, say, read, now, sleep }. Answers the starts it made.
-async function next(ctx) {
-  const { gh, settings, say } = ctx;
-  const now = ctx.now || (() => Date.now());
-  const sleep = ctx.sleep || ((ms) => new Promise((r) => setTimeout(r, ms)));
-  const made = [];
-  for (let waited = false; ; waited = true) {
-    const free = await room(gh, settings, now());
-    if (!waited) await startMerge(ctx, now());
-    if (!free.slots) { say(`${settings.max_workers} runs of the runner are on their way (max_workers): the end of one looks again.`); return made; }
-    await lookAtClaims(ctx.deps, ctx.repo, { dryRun: ctx.dryRun }, say);
-    if (!ctx.signedIn) { say('No sign-in for the Claude API, so nothing starts by itself (node flow.html setup).'); return made; }
-    if (!settings.runs_per_hour) { say('runs_per_hour is 0: nothing starts by itself.'); return made; }
-    const { proposal } = await settled(await ctx.read(), settings, { now: now(), left: (c) => heldBack(c, free.runs, now()) });
-    const { starts, left } = pick(proposal, free);
-    left.forEach((l) => say(l));
-    // The API is closed, and cards wait only for the time it is asked again.
-    const shut = !proposal.api.open && !starts.length && proposal.cards.some((x) => x.closed);
-    if (!starts.length && !shut) { say('Nothing to start: no card waits that the runner may start by itself.'); return made; }
-    const day = shut ? { left: Infinity } : await money.day(gh.api, ctx.repo, settings.day_budget_usd, now());
-    const wait = async (until, why) => {
-      say(`${why} The look waits until ${new Date(Math.min(until, now() + HOUR)).toISOString().slice(11, 16)} UTC, and looks again.`);
-      await sleep(Math.max(0, Math.min(until, now() + HOUR) - now()) + 1000);
-      await gh.dispatch(WORKFLOWS.next.file, ctx.ref);
-    };
-    if (shut || day.left <= 0) {
-      const why = shut ? `${proposal.cards.filter((x) => x.closed).length} card(s) wait: the API takes no work (${proposal.api.why}).` : money.words(day, settings.day_budget_usd);
-      if (!shut && !ctx.dryRun) await money.tell(gh.api, ctx.repo, starts, day, why);
-      if (ctx.dryRun || made.length) say(why);
-      else await wait(shut ? (Date.parse(proposal.api.since || '') || now()) + settings.api_retry_min * 60000 : day.opens, why);
-      return made;
-    }
-    let slots = free.slots;
-    const refused = [];
-    for (const s of starts) {
-      if (free.hour <= 0) break;
-      if (s.runner && slots <= 0) continue;
-      // One start that GitHub refuses (a workflow that is off or missing) holds back no other one.
-      try { if (!ctx.dryRun) await gh.dispatch(s.workflow, ctx.ref, s.inputs); } catch (e) { if (e.passing) throw e; refused.push(`${s.what} did not start: ${e.message}`); continue; }
-      free.hour -= 1;
-      if (s.runner) slots -= 1;
-      made.push(s);
-      say(`${ctx.dryRun ? 'A real look would start' : 'Started'} ${s.what}.`);
-    }
-    if (refused.length) throw new Error(`${refused.join('; ')}; remedy: node flow.html setup says what the project lacks; the next look tries it again`);
-    if (made.length || waited || ctx.dryRun || !free.opens) {
-      if (starts.length > made.length) say(`${starts.length - made.length} more wait: the end of a run looks again.`);
-      return made;
-    }
-    say(`${starts.length} start(s) wait: the last 60 minutes had ${settings.runs_per_hour} runs (runs_per_hour). Room again at ${new Date(free.opens).toISOString().slice(11, 16)} UTC.`);
-    await sleep(Math.max(0, free.opens - now()) + 1000);
-  }
-}
-
-// Starts the merge where an output may be merged: not while one is on its way, and not again within the hour where no such
-// card has changed since the last one.
-async function startMerge({ gh, repo, ref, settings, say, dryRun }, now) {
-  if (settings.merge !== 'on') return;
-  const cards = await merge.candidates(gh, repo);
-  if (!cards.length) return;
-  const all = cards.map((i) => `#${i.number}`).join(', ');
-  try {
-    const runs = await gh.runs(WORKFLOWS.merge.file, 5);
-    // GitHub ends a job after six hours: one that has waited longer is lost, and holds up nothing.
-    if (runs.some((r) => r.status !== 'completed' && at(r) > now - 7 * HOUR)) { say(`${WORKFLOWS.merge.name} is on its way for ${all}.`); return; }
-    const last = Math.max(0, ...runs.map(at));
-    if (!cards.some((i) => Date.parse(i.updated_at) > last) && (last > now - HOUR || !cards.some(merge.isDone))) { say(`${WORKFLOWS.merge.name} has looked at ${all}, and nothing has changed since.`); return; }
-    if (!dryRun) await gh.dispatch(WORKFLOWS.merge.file, ref);
-    say(`${dryRun ? 'A real look would start' : 'Started'} ${WORKFLOWS.merge.name} for ${all}.`);
-  } catch (e) {
-    if (![403, 404].includes(e.status)) throw e;
-    say(`${all} wait for a merge, and ${WORKFLOWS.merge.name} cannot start (${e.message}); expected ${WORKFLOWS.merge.file} in the project; remedy: node flow.html setup --write`);
-  }
-}
-
-// Whether an event of an issue makes work for the runner: a sentence that says how, or ''. A card becomes ready by a
-// label (a bless, a send back, a card set free, a claim of a session that ends) or because its last open blocker closes.
-// Two events make work beside their card: a card that leaves the person's queue frees a place for a new design
-// (review_ceiling), and urgent lets a design and what it waits on pass that mark. It reads that card and what it waits on, not the plan: most events make no work, and the runs of a repository share a small quota.
-const LABELS = {
-  labeled: () => [def.github.card, ...engine.transitions.filter((t) => t.act === 'pull').flatMap((t) => state(t.from).labels)],
-  unlabeled: () => [def.marks.parked.label, def.marks['with-person'].label, ...state('backlog').labels, ...engine.claimedLabels],
-};
-const WAITS = def.states.filter((s) => s.person).flatMap((s) => s.labels);
-// The labels of an answer after which the card itself is no work.
-const PUT_AWAY = ['done', 'backlog'].flatMap((id) => state(id).labels);
-async function makesWork(event, { repo, api, settings }) {
-  const n = event.issue.number;
-  const has = (list) => labelsOf(event.issue).some((l) => list.includes(l));
-  const label = (event.label || {}).name;
-  const left = `#${n} left the person's queue`;
-  if (event.action === 'closed') {
-    const waits = ((await api('GET', `repos/${repo}/issues/${n}/dependencies/blocking?per_page=100`)) || []).filter((i) => i.state === 'open');
-    return waits.length ? `#${n} is closed, and ${waits.map((i) => `#${i.number}`).join(', ')} waited on it` : has(WAITS) ? left : '';
-  }
-  if (event.action === 'unlabeled' && WAITS.includes(label) && has(PUT_AWAY)) return left;
-  if (event.action === 'labeled' && label === def.marks.urgent.label) return `#${n} is urgent now`;
-  if (event.action !== 'reopened' && !(LABELS[event.action] && LABELS[event.action]().includes(label))) return '';
-  let src;
-  try { src = await github.readCard(repo, api, n, { role: 'runner' }); } catch (e) {
-    if (/is no card or milestone/.test(e.message)) return '';
-    throw e;
-  }
-  return pull.held(src.card, { role: 'runner', queue: 'work', plan: src.plan, settings }) ? '' : `#${n} is ready`;
-}
-
-// Asks for a look, for an event that makes work. Answers what it did, for the log. A project whose workflow files are
-// older has no flow-next, or a gate that may not start it: the events go on without it.
-async function ask(event, { repo, api, settings, gh, ref }) {
-  const blessed = settings.merge === 'on' && event.action === 'labeled' && state('done').labels.includes((event.label || {}).name);
-  const work = blessed ? `#${event.issue.number} has its yes` : await makesWork(event, { repo, api, settings });
-  if (!work) return 'The event makes no work for the runner.';
-  const w = blessed ? WORKFLOWS.merge : WORKFLOWS.next;
-  try { await gh.dispatch(w.file, ref); } catch (e) {
-    if (![403, 404].includes(e.status)) throw e;
-    return `${work}, and ${w.name} cannot start (${e.message}); expected ${w.file} in the project; remedy: node flow.html setup --write`;
-  }
-  return `${work}: ${w.name} looks for what to ${blessed ? 'merge' : 'start'}.`;
-}
-
-module.exports = { going, next, pick, room, heldBack, makesWork, ask, ASK, GIVEN_BACK };
+module.exports = { day, words, usd };
 
 },
 "./node/runner/propose.js": function (module, exports, require) {
@@ -7135,6 +6915,13 @@ function door(repo, token, { fetchImpl, wait } = {}) {
     },
     addLabel: (name, color, description) => api('POST', `${r}/labels`, { name, color, description }),
     variables: async () => ((await api('GET', `${r}/actions/variables?per_page=100`)) || {}).variables || [],
+    // Whether the API box has a sign-in: true, false, or null where the token may not read the names.
+    async signedIn() {
+      try {
+        const names = new Set([...(await this.variables()), ...(await this.secrets())].map((x) => x.name));
+        return names.has('ANTHROPIC_API_KEY') || (names.has('ANTHROPIC_FEDERATION_RULE_ID') && names.has('ANTHROPIC_ORGANIZATION_ID'));
+      } catch (e) { if (e.passing) throw e; return null; }
+    },
     secrets: async () => ((await api('GET', `${r}/actions/secrets?per_page=100`)) || {}).secrets || [],
   };
 }
@@ -7198,7 +6985,7 @@ module.exports = { read, stop, COMMITS, FILES };
 },
 "./node/runner/run.js": function (module, exports, require) {
 // One run of the runner (SPEC R7, UC7; PLAN.md "How the work runs", step 4). The integrator or the
-// look for work (next.js) starts a run for one card (the inputs card and ask); the run takes that card or none, and
+// round of the integrator starts a run for one card (the inputs card and ask); the run takes that card or none, and
 // picks no other. It walks flow.json's procedure `runner`: each node is one function in the table `steps`, keyed by the node's id
 // (SPEC R1.c), and each decision answers the label of its edge.
 //
@@ -7373,13 +7160,6 @@ const steps = {
   hand_in: (ctx) => handInCard(ctx),
 };
 
-// The model a run names in its Versions row: the one the agent reported, where it is a model's name; else the one the
-// runner started it on.
-function modelOfRun(result, c) {
-  const said = versions.modelWord(result && result.model);
-  return versions.MODEL.test(said) ? said : versions.modelWord(c.model);
-}
-
 async function claim(ctx, entry) {
   const { card, phase } = entry;
   const c = {
@@ -7499,7 +7279,7 @@ async function handInCard(ctx) {
   if (!ctx.given) pack(ctx);
   else if (!ctx.left && !fs.existsSync(path.join(ctx.result, 'result.json'))) {
     // One rule ends the claim of a run that died (deps.js watchdog): the look that the end of this run asks for.
-    const why = `the job of the agent ended without a result, so the next look ends the claim of #${c.number}`;
+    const why = `the job of the agent ended without a result, so the next round ends the claim of #${c.number}`;
     ctx.say(`Nothing to hand in: ${why}.`);
     sign(ctx, 'released', why);
     return 1;
@@ -7546,15 +7326,15 @@ async function handInCard(ctx) {
   const report = said || ((result || {}).result || '').trim() || 'The agent left no report.';
   const nothing = c.phase === 'build' && !work.committed && checkedAndFound(body);
   const where = pushed ? `Branch \`${c.branch}\` at \`${pushed.slice(0, 7)}\`. ` : nothing ? `Nothing needed changing: no commit; the Implementation chapter says what was checked and found. Branch \`${c.branch}\`. ` : c.phase === 'design' ? '' : 'No commit was pushed. ';
-  const tail = `${where}${costLine(result, c.model)} Run: ${ctx.runUrl}`;
+  const tail = `${where}${costLine(result)} Run: ${ctx.runUrl}`;
   if (how === 'done') {
     try {
       const check = (pushed || nothing) && ctx.gh ? await startCheck(ctx, c.branch) : '';
-      // Every card update names its model (se-flow #27): the runner's row in ## Versions.
+      // The runner's own row in ## Versions.
       const was = ctx.given ? (await ctx.gh.issue(c.number)).body || '' : read(path.join(inOf(ctx), 'card.md'));
-      const stamped = versions.stamp(was, body, { date: new Date().toISOString().slice(0, 10), event: c.phase === 'design' ? 'Design' : 'Build', model: modelOfRun(result, c), what: (report.split('\n').find((l) => l.trim()) || '').slice(0, 160) });
+      const stamped = versions.stamp(was, body, { date: new Date().toISOString().slice(0, 10), event: c.phase === 'design' ? 'Design' : 'Build', by: c.owner || `run ${ctx.runUrl}`, what: (report.split('\n').find((l) => l.trim()) || '').slice(0, 160) });
       await ctx.deps.push(ctx.repo, c.number, stamped, { phase: c.phase, base: c.base, owner: c.owner, bodySha: c.bodySha, branch: pushed || nothing ? c.branch : undefined, note: `${WORDS.handedIn} (${c.phase}).\n\n${report}\n\n${check}${tail}` });
-      ctx.say(`#${c.number} handed in (${c.phase}). ${tail}`);
+      ctx.say(`#${c.number} handed in (${c.phase}) on ${(result || {}).model || c.model}. ${tail}`);
       return outcome(ctx, { number: c.number, outcome: `handed in (${c.phase})`, state: 'done' }, 0);
     } catch (e) {
       if (e.fault) {
@@ -7573,7 +7353,7 @@ async function handInCard(ctx) {
   why = unmarked(why);
   const up = how === 'stopped' && !refusedPush ? higher(c.model) : null;
   if (up) {
-    await giveBack({ addLabels: [modelLabel(up, c)], note: `${WORDS.escalated}: ${why}. The run used \`${c.model}\`; the next run takes the card on \`${TIERS[up]}\` (label \`${modelLabel(up, c)}\`).\n\n${report}\n\n${tail}` });
+    await giveBack({ addLabels: [modelLabel(up, c)], note: `${WORDS.escalated}: ${why}. The next run takes the card on the next stronger model (label \`${modelLabel(up, c)}\`).\n\n${report}\n\n${tail}` });
     ctx.say(`#${c.number} escalated to ${up}: ${why}. ${tail}`);
     return outcome(ctx, { number: c.number, outcome: `escalated to ${up}`, why, state: STATE_OF_KIND[kind] || 'stopped' }, 1);
   }
@@ -8085,8 +7865,8 @@ async function sweep(o) {
         row(item, dryRun ? 'checked' : 'pushed', first, oc);
         if (dryRun) return true;
         try {
-          // Every card update names its model (se-flow #27): the sweep's row in ## Versions.
-          const stamped = versions.stamp(item.card.body, body, { date: new Date().toISOString().slice(0, 10), event: item.phase === 'design' ? 'Design' : 'Build', model: versions.modelWord(settings.batch_model), what: first.slice(0, 160) });
+          // The sweep's own row in ## Versions.
+          const stamped = versions.stamp(item.card.body, body, { date: new Date().toISOString().slice(0, 10), event: item.phase === 'design' ? 'Design' : 'Build', by: cards[number].owner || `run ${runUrl}`, what: first.slice(0, 160) });
           await deps.push(repo, number, stamped, { phase: item.phase, base: settings.runner_base, owner: cards[number].owner, bodySha: sha256(item.card.body || ''), note: `${WORDS.handedIn} (${item.phase}), from one batch.\n\n${item.parsed.report || 'No report.'}\n\n${tail}` });
         } catch (e) {
           if (e.fault) throw e;
@@ -8195,6 +7975,72 @@ function fetchState(repo, id, out, { run = spawnSync, wait } = {}) {
 module.exports = { sweepOn, sweep, fetchState, parse, cardText, SYSTEM };
 
 },
+"./node/runner/tries.js": function (module, exports, require) {
+// What the runs of a card brought, from GitHub's list of runs and the card's comments, so no state is kept (SPEC R7.g). A card
+// whose run is on its way gets no second one. A card whose run of the last hour brought nothing, one that two runs gave back,
+// and one whose run was cancelled, goes to a session until it is handed in or a person writes on it, in a comment or a
+// label. A run that died before its claim leaves no comment: the list of the last 100 runs of each workflow names it.
+const def = require('../../definition.js');
+const { WORDS, closes } = require('../../api.js');
+const { trusted } = require('../../card.js');
+const { isClaim, ownerOf, runOf } = require('../../owner.js');
+const { cardsOf } = require('./watch.js');
+
+const HOUR = 3600000;
+// How many runs may give a card back before the round gives it to a session.
+const GIVEN_BACK = 2;
+// The ask of a start by the round: the run's name carries it.
+const ASK = 'by-round';
+// How the name of a run that writes nothing ends (workflows.js).
+const DRY = / dry run$/;
+
+const at = (x) => Date.parse(x.created_at || '') || 0;
+
+// The comments of a card since it last moved on: since its last hand-in, or the last word or label of a person.
+function since(card) {
+  const list = (card.comments || []).filter(trusted);
+  const i = list.findLastIndex((c) => String(c.body || '').startsWith('Handed in') || !def.github.bots.includes((c.user || {}).login));
+  const moved = Math.max(i < 0 ? 0 : at(list[i]), Date.parse(card.labelledAt || '') || 0);
+  return { moved, after: list.slice(i + 1).filter((c) => at(c) >= moved) };
+}
+
+// The run a comment reports on: a run's own report ends with its address, after any words of the agent, and the look at the
+// claims names the run that ended (deps.js). A comment that names none stands for itself.
+const reportsOn = (body) => ([...body.matchAll(/\bRun: \S*\/runs\/(\d+)/g)].pop() || /\brun (\d+) (?:has ended|is gone)/.exec(body) || [])[1] || body;
+
+const worksOn = (card, runs) => runs.filter((r) => cardsOf(r).includes(card.number));
+const going = (card, runs) => (worksOn(card, runs).some((r) => r.status !== 'completed') ? 'its run is on its way' : '');
+
+// Why the round starts no run for this card, or ''. `runs`: the runs GitHub lists.
+function heldBack(card, runs, now) {
+  const { moved, after } = since(card);
+  const tried = worksOn(card, runs).filter((r) => r.status === 'completed' && at(r) > moved && !DRY.test(r.display_title || r.name));
+  if (tried.some((r) => r.conclusion === 'cancelled')) return 'its run was cancelled';
+  if (tried.some((r) => at(r) > now - HOUR)) return 'its run of the last hour brought nothing';
+  // Each try counts once: a run that wrote nothing by its place in the list, any other by the comment that ends its
+  // claim. The sweeps that went on with one batch share one claim. A try that the API took no work of, or that raised
+  // the card's model, gave nothing back.
+  const back = new Set(tried.map((r) => String(r.id)));
+  let claim = null;
+  for (const c of after) {
+    const body = c.body || '';
+    if (isClaim(c)) { claim = c; continue; }
+    const ends = closes(body) || body.startsWith(WORDS.escalated);
+    if (!ends && !body.startsWith(WORDS.released)) continue;
+    // The claim names the run in the tool's own words.
+    const run = (claim && runOf(ownerOf([claim])) || {}).id || reportsOn(body);
+    if (claim) {
+      for (const r of tried) if (at(r) >= at(claim) && at(r) <= at(c)) back.delete(String(r.id));
+    }
+    if (ends) back.delete(run); else back.add(run);
+    claim = null;
+  }
+  return back.size >= GIVEN_BACK ? `${back.size} runs gave it back` : '';
+}
+
+module.exports = { going, heldBack, ASK };
+
+},
 "./node/runner/verdict.js": function (module, exports, require) {
 // How an agent run ended (SPEC R7.e): `done`; `released`, the platform's fault, with the reason and its kind (nothing
 // the card caused, so a later run takes it again); or `stopped`, the card's fault, with the reason. Only a stop
@@ -8243,9 +8089,9 @@ function verdict(result, problems, budget) {
 }
 
 // The cost line of a report.
-function costLine(result, model) {
+function costLine(result) {
   if (!result || result.cost_usd === undefined || result.cost_usd === null) return 'Cost: not reported.';
-  return `Cost: $${Number(result.cost_usd).toFixed(2)} of API credits, ${result.turns ?? '?'} turns, ${result.minutes ?? '?'} min, model \`${result.model || model}\`.`;
+  return `Cost: $${Number(result.cost_usd).toFixed(2)} of API credits, ${result.turns ?? '?'} turns, ${result.minutes ?? '?'} min.`;
 }
 
 module.exports = { verdict, costLine, apiClosed, PLATFORM, RELEASES };
@@ -8351,7 +8197,7 @@ module.exports = { look, watch, start, find, cardsOf, STATES };
 },
 "./node/runner/workflows.js": function (module, exports, require) {
 // The workflows `setup` writes into a project (SPEC R7, R9.a, R9.d): the runner, the sweep, the events of the issues
-// (card A3's gate), and the look that starts what is ready (next.js). They are thin and stable (the person, 21 Dec: an
+// (card A3's gate), and the merge. They are thin and stable (the person, 21 Dec: an
 // update of se-flow needs no change in the repositories): each takes flow.html from se-flow's dev file and hands its
 // event to `node flow.html run --job <name>` (src/node/runner/event.js), where every rule, step and setting lives.
 // What a file must fix up front lists all the tool wants now: the triggers, the inputs of a run by hand, the
@@ -8370,12 +8216,11 @@ const WORKFLOWS = {
   runner: { file: 'flow-runner.yml', name: 'flow-runner' },
   sweep: { file: 'flow-sweep.yml', name: 'flow-sweep' },
   gate: { file: 'flow-gate.yml', name: 'flow-gate' },
-  next: { file: 'flow-next.yml', name: 'flow-next' },
   merge: { file: 'flow-merge.yml', name: 'flow-merge' },
 };
 
 // The workflows of earlier versions that a project may still hold; setup names them for removal.
-const RETIRED = ['flow-doorbell.yml'];
+const RETIRED = ['flow-doorbell.yml', 'flow-next.yml'];
 
 const HEAD = (what) => `# ${what}
 # Written by \`node flow.html setup\`, the same for every project. It stays as it is: every rule, step and setting lives
@@ -8463,26 +8308,7 @@ const TREE = `      - uses: actions/checkout@v5
           persist-credentials: false
 `;
 
-// The end of a run asks for the next look (next.js): its own job, so a run that dies asks too. GitHub starts a workflow
-// for a dispatch by a workflow's token (platform.js, dispatch-by-token).
-const NEXT = (after) => `  next:
-    needs: ${after}
-    if: \${{ always() && !inputs.dry_run }}
-    permissions:
-      actions: write
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    continue-on-error: true
-    steps:
-      - name: Look for what is next
-        env:
-          GH_TOKEN: \${{ github.token }}
-        run: |
-          curl -fsS --retry 3 -X POST -H "Authorization: Bearer $GH_TOKEN" -d "{\\"ref\\":\\"$GITHUB_REF_NAME\\"}" \\
-            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/workflows/${WORKFLOWS.next.file}/dispatches"
-`;
-
-// A run that writes nothing says so in its name: it counts against no card (next.js).
+// A run that writes nothing says so in its name: it counts against no card (tries.js).
 const DRY = "\${{ inputs.dry_run && ' dry run' || '' }}";
 
 function runner() {
@@ -8590,8 +8416,7 @@ ${CLAIM}      RESULT: ${RESULT}
         with:
           name: ${RESULT}
           path: ${RESULT}
-${TREE}${FETCH}${step('hand-in', `${TOKEN}${VARS}`)}
-${NEXT('hand-in')}`;
+${TREE}${FETCH}${step('hand-in', `${TOKEN}${VARS}`)}`;
 }
 
 function sweep() {
@@ -8655,20 +8480,19 @@ ${TOKEN}${VARS}${signIn()}        run: node "$FLOW" run --job sweep
           name: sweep
           path: \${{ runner.temp }}/sweep
           if-no-files-found: ignore
-${NEXT('sweep')}`;
+`;
 }
 
 function gate() {
-  return `${HEAD('The events of the issues: the gate on card writes from outside, and the look for work a card made ready.')}
+  return `${HEAD('The gate on card writes from outside: it judges a card when it changes, and starts nothing.')}
 # A workflow's own writes start no workflow, so the gate's revert does not loop.
 name: ${WORKFLOWS.gate.name}
 
 on:
   issues:
-    types: [opened, edited, labeled, unlabeled, closed, reopened]
+    types: [opened, edited, labeled]
 
 permissions:
-  actions: write
   contents: read
   issues: write
 
@@ -8696,55 +8520,11 @@ ${TOKEN}${VARS}        run: node "$FLOW" run --job events
 `;
 }
 
-function next() {
-  return `${HEAD('The look of se-flow for what is next (SPEC R7.g): ends the claims of ended runs, and starts what is ready.')}
-# The integrator, a person, the end of each run and the events of the issues start it. It has no schedule, and it starts a run
-# only where the project sets runs_per_hour above 0.
-name: ${WORKFLOWS.next.name}
-
-on:
-  workflow_dispatch:
-    inputs:
-      release:
-        description: "A card (issue number) that a session holds which has ended: its claim ends, and the card goes back"
-        required: false
-        type: string
-
-permissions:
-  actions: write
-  contents: read
-  issues: write
-
-# One look at a time. GitHub keeps one waiting and drops the others: the one that waits sees all they would have seen.
-concurrency:
-  group: ${WORKFLOWS.next.name}
-  cancel-in-progress: false
-
-env:
-  FLOW: ${FLOW}
-  FLOW_PROJECT: .
-
-jobs:
-  next:
-    runs-on: ubuntu-latest
-    # A look waits up to an hour for room (runs_per_hour).
-    timeout-minutes: 90
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          persist-credentials: false
-${FETCH}      # The look asks only whether there is a key.
-      - name: Look
-        env:
-${TOKEN}${VARS}${signIn(" && 'set'")}        run: node "$FLOW" run --job next
-`;
-}
-
 // The one job that writes on the base branch. It has the rights for that and no more, it runs no agent and no code of the
 // project, and no job of an agent has a right it has (SPEC R5.o, R7.h).
 function merge() {
   return `${HEAD('The merge of se-flow (SPEC R5.o): each blessed output goes into the base, once the check is green on the merge.')}
-# A bless and the look for work (flow-next) start it.
+# The round of the integrator starts it, or a person.
 name: ${WORKFLOWS.merge.name}
 
 on:
@@ -8777,11 +8557,10 @@ jobs:
 ${TREE}${FETCH}      - name: Merge
         env:
 ${TOKEN}${VARS}        run: node "$FLOW" run --job merge
-
-${NEXT('merge')}`;
+`;
 }
 
-module.exports = { FILE, WORKFLOWS, RETIRED, RUNNER_STEPS, runner, sweep, gate, next, merge, DEV_URL, FLOW };
+module.exports = { FILE, WORKFLOWS, RETIRED, RUNNER_STEPS, runner, sweep, gate, merge, DEV_URL, FLOW };
 
 },
 "./node/sessions.js": function (module, exports, require) {
@@ -8847,12 +8626,12 @@ I start one agent, the dispatcher. That is the one I talk to, and it always stay
 starts one integrator, as a session of its own, so I see it. The integrator keeps the loop running over its repository.
 The work of the loop is done by worker agents, which the integrator starts.
 
-- The dispatcher, by itself: starts one integrator for each repository with work, wakes it once an hour where
-  there is work, replaces a dead one, puts in the cards I ask for, and tells me what waits for me. It works no card.
-- The integrator, by itself: starts workers for the cards the flow tool names, ends dead claims, and has the tool merge the
+- The dispatcher, by itself: starts one integrator for each repository with work, wakes it where there is work,
+  when the bell rings or I say so, replaces a dead one, puts in the cards I ask for, and tells me what waits for me. It works no card.
+- The integrator, by itself: starts workers and runs for the cards the flow tool names, ends dead claims, and has the tool merge the
   outputs that have my yes, or that the rule accepts, once their checks are green. It sets no wake of its own.
 - A worker, by itself: claims its one card, pushes its branch \`work/<id>\`, hands the card in and opens its pull request.
-- Nothing else runs by itself.
+- Nothing runs by itself but the bell, once an hour, and that only when I asked for it.
 - Only I bless, send back, park, mark urgent, plan a card out of the backlog, and answer the questions on a card. No agent
   does it for me or answers in my place.
 - When a call of an agent is refused, it tells me once, in one sentence, and goes on with the rest.
@@ -12066,11 +11845,11 @@ const MARKUP = `
 
 <h2>5. The dispatcher and the integrators</h2>
 <div class="scroll"><figure><svg id="f-loop" role="img" aria-label="What the dispatcher does: it answers the person, and keeps one living integrator for each repository with work"></svg></figure></div>
-<p class="note">The person starts one agent, the dispatcher, and talks to it. It asks <code>how dispatcher</code> and gets these steps. Each repository with work has one integrator, a session of its own, which keeps the loop and starts the workers (<code>how integrator</code>). No number splits designers from builders: every worker pulls, and the order decides. Builds go first, so blessed designs are built first. Designs run further ahead only while too little waits for the person, who is the bottleneck.</p>
+<p class="note">The person starts one agent, the dispatcher, and talks to it. It asks <code>how dispatcher</code> and gets these steps. Each repository with work has one integrator, a session of its own, which does one round when it is woken: the tool picks the work and decides between a run and a session (<code>how integrator</code>). The bell, one hourly task that the person asks for, is all that rings. No number splits designers from builders: every worker pulls, and the order decides. Builds go first, so blessed designs are built first. Designs run further ahead only while too little waits for the person, who is the bottleneck.</p>
 
 <h2>6. The runner on GitHub</h2>
 <div class="scroll"><figure><svg id="f-runner" role="img" aria-label="How a run of the runner workflow takes the one card it was started for: the claim, the sign-in, the agent's acknowledgement, the work and the hand-in"></svg></figure></div>
-<p class="note">A run works one card. A person starts it. Where a project sets <code>runs_per_hour</code> above 0, the look for work starts at most so many in an hour, asked for by the end of each run and each event that makes a card ready. Each part shows its state as it ends, so the integrator knows within a few minutes that the run works the card, or why not. An API with no credits releases the card, and it is no failure of the card.</p>
+<p class="note">A run works one card. The integrator's round starts it, or a person. Nothing else does. Each part shows its state as it ends, so the integrator knows within a few minutes that the run works the card, or why not. An API with no credits releases the card, and it is no failure of the card.</p>
 
 <h2>7. Where Git comes in</h2>
 <div class="scroll"><figure><svg id="f-git" role="img" aria-label="The transitions that touch Git: the branch at the build claim, the pull request at the build push, the merge at the output bless"></svg></figure></div>
@@ -13875,8 +13654,8 @@ const steps = {
   },
   dispatcher: {
     started: () => `the agent file .claude/agents/dispatcher.md starts you, in Auto mode. ${noShell}`,
-    hourly: () => `${session('list_triggers')}: where none named "flow: hourly look" writes to this session, ${session('create_trigger')} with that name, cron_expression 0 * * * *, this session as its target, and the prompt "Hourly look: do the steps of how dispatcher from the look on."`,
     talk: () => `${tool('new')} puts a card in, ${tool('waiting')} lists what waits for the person; their answers are theirs, in the page`,
+    bell: () => `${session('list_triggers')}: none named "flow bell" writes to this session yet? Then ${session('create_trigger')} with that name, cron_expression 0 * * * *, this session as its target, and the prompt "The bell: look for work, by how dispatcher." Without a bell the person rings by telling you to look`,
     work: () => `"work" in the answer of ${tool('waiting')}: for each repository, the cards an agent may take now and those a worker holds. None: end your turn`,
     wake: () => `${session('list_sessions')}, found by the title integrator <owner>/<name>: it takes no tag. One that is there and is neither archived nor failed lives: ${session('send_message')} "There is work: do a round." Else ${session('create_session')} with that title, source_url https://github.com/<owner>/<name> and no other source (with several, a session reads no project's settings), model opus, permission_mode auto, and the prompt below. One that has not moved since your last message (updated_at in ${session('get_session')}) is dead: start a new one`,
     sleep: () => 'for example: "Started the integrator of <owner>/<name>; the old one did not answer, you can close it." Never wait in a turn for another agent',
@@ -13886,7 +13665,7 @@ const steps = {
     claimed: () => `${tool('claim')}; a worker that loses its claim ends`,
     not_claimed: () => `${session('send_message')} to the integrator's session`,
     sign: () => `${session('send_message')} to the integrator's session: its start check waits for it`,
-    work: () => `${tool('template')} with kind worker says how you work it, and with kind work-item gives the format; ${tool('moves')} says where it stands; ${tool('check')} with the state the push goes to checks your chapters before the push`,
+    work: () => `${tool('template')} with kind worker says how you work it, and with kind work-item gives the format; ${tool('moves')} says where it stands; ${tool('check')} with your file and the card names everything the push would refuse; read the card's comments too: they keep the choices of an earlier hand-in`,
     hand_in: () => `${tool('push')} with the file of the whole text: it checks it, and opens a build's pull request; a stop says why on the card and gives your claim up: ${tool('release')} with why`,
     report: () => `${session('send_message')} to the integrator's session`,
   },
@@ -13898,18 +13677,18 @@ const steps = {
     start: () => `${session('create_session')} with title, model, source_url, permission_mode and prompt of each entry of "start", unchanged`,
     look: () => `${session('get_session')} for each entry of "look". It has ended when it is archived, failed, or says that it stopped; one that works stays`,
     tell: () => `each line of "tell", with ${session('send_message')} to the dispatcher, or here where you have none`,
-    again: () => `${tool('round')} with started and ended, each as <card>=<session id>`,
+    again: () => `${tool('round')} with started and ended, each as <card>=<session id>. A card in "released" was given back for the reason it names: once the dispatcher or the person says that it is repaired, name the card in again`,
     sleep: () => 'for example: "No work waits in <owner>/<name>."',
   },
   runner: {
-    started: () => 'workflow_dispatch of flow-runner.yml with the inputs card and ask (by-itself: the look for work started it); GitHub runs one run per card at a time',
+    started: () => 'workflow_dispatch of flow-runner.yml with the inputs card and ask (by-round: a round started it); GitHub runs one run per card at a time',
     may_take: () => `${flow} pull --as runner --card <n>, at the claim, right before the agent starts`,
     claim_lost: () => 'the step Claim fails, with the state claim-lost and why',
     claim: () => 'the claim ends with this run: any later start of the runner sees that it has ended',
     signed_in: () => 'by the identity or the key; the states api-closed and sign-in-refused end the run here',
     acknowledged: (v) => `within start_check_min (${v.start_check_min} min) of the start: the state started`,
     work: (v) => `work_minutes is ${v.work_minutes}; the log of the step Work shows each step of the agent`,
-    hand_in: () => `${flow} push <card> <file>; the states done, released, api-closed or stopped; a run that dies here or before asks for the next look too, which ends its claim`,
+    hand_in: () => `${flow} push <card> <file>; the states done, released, api-closed or stopped; the claim of a run that dies here or before ends at the next round`,
   },
 };
 
@@ -13933,10 +13712,10 @@ const STOPS = {
   dispatcher: [
     ['starting the integrator (create_session)', 'tell the person: they can start it themselves in the Claude app, with the repository and the agent integrator'],
     ['a message to an integrator (send_message)', 'tell the person what it should know; the integrator sees the cards at its next look anyway'],
-    ['the hourly look (create_trigger)', 'tell the person that nothing looks for work by itself, and that you look when they ask'],
+    ['the bell (create_trigger)', 'tell the person that nothing rings, and that you look when they ask'],
   ],
   integrator: [
-    ['starting a worker (create_session)', 'tell the dispatcher which cards wait for a session; nothing else starts them'],
+    ['starting a worker (create_session)', 'tell the dispatcher which cards wait for a session; the runs go on'],
     ['the round (round)', 'tell the dispatcher that no worker starts'],
     ['a message (send_message)', 'say it in your own session; what matters for a card stands on the card'],
   ],
@@ -14046,12 +13825,11 @@ const RUNNER = [
   { id: 'work_minutes', value: 300, does: "The agent's time limit, in minutes: the tool stops the agent when it passes. (The workflow files fix the job's limit, 360 minutes.)" },
   { id: 'start_check_min', value: 3, does: 'Minutes within which the integrator knows that a worker it started runs, or what is wrong: the worker signs in, claims, and acknowledges (watch).' },
   { id: 'api_retry_min', value: 60, does: 'Minutes after the API took no work (api-closed) before propose lets one card through to it again, as a probe.' },
-  { id: 'runs_per_hour', value: 0, does: 'The most runs of the runner and the sweep in any 60 minutes, whoever started them, before the tool starts no more by itself (flow-next). 0, the default: no run starts by itself, and the round gives each card to a session; a person still starts a run by hand.' },
   { id: 'merge', value: 'on', does: 'on: the tool merges each blessed output by itself, once runner_check is green on it with the newest base (flow-merge). off: somebody merges by hand.' },
   { id: 'bless_frees', value: 'on', does: 'on: where the person blesses a design that says implementation_api: true, its mark with-person was of the design, and the runner may build it. off: the build waits for a session until somebody takes the mark off.' },
   { id: 'visible', value: '', does: 'What a person sees: paths separated by spaces, with * and **; ! before one names what nobody sees, and the last that fits counts. An output with green checks that changes none of it, and no text in the code, is accepted without a yes. Empty: every output waits for one.' },
   { id: 'after_merge', value: '', does: 'Workflows the tool starts on the base after each merge, separated by spaces, like pages.yml: a push by the tool starts none by itself. Empty: none.' },
-  { id: 'day_budget_usd', value: 50, does: 'The most the runs may cost in any 24 hours, in US dollars, before the tool starts no more by itself; it says so on a card, and goes on when the oldest cost is a day old. A run it starts gets at most what is left. A run by hand is not held back. 0: no ceiling.' },
+  { id: 'day_budget_usd', value: 50, does: 'The most the runs may cost in any 24 hours, in US dollars, before the round starts no more: sessions take the cards then, until the oldest cost is a day old. A run it starts gets at most what is left. A run by hand is not held back. 0: no ceiling.' },
   { id: 'batch_rounds', value: 3, does: 'Rounds per batch request: the first round and the retry rounds of the refused answers.' },
   { id: 'batch_poll_s', value: 60, does: 'Seconds between two polls of a batch.' },
   { id: 'batch_wait_min', value: 330, does: 'Minutes a job waits for its batch; then it keeps the state file, and the next sweep goes on.' },
@@ -14119,7 +13897,7 @@ function check(id, value, dflt) {
 // The settings, from the project's section (a map, or null for none). `from` names where the section is.
 // Settings the tool read once and reads no more (the integrator starts each run; a claim ends with its owner): a project's section may
 // still hold them; they are left out, and setup names them for removal.
-const RETIRED = ['integrator_check_min', 'lease', 'runner_switch', 'box_preference', 'fallback_start', 'failed_in_a_row', 'runner_runs', 'loop_free_workers', 'integrator_fire_url', 'ring_cooldown_s', 'heartbeat_s'];
+const RETIRED = ['runs_per_hour', 'integrator_check_min', 'lease', 'runner_switch', 'box_preference', 'fallback_start', 'failed_in_a_row', 'runner_runs', 'loop_free_workers', 'integrator_fire_url', 'ring_cooldown_s', 'heartbeat_s'];
 
 // Answers { values, source: { id: 'default' | from }, retired: [ids the section names and the tool reads no more] }.
 function resolve(section, from) {
@@ -14233,7 +14011,7 @@ function stands(card, settings, now = Date.now()) {
     const late = settings.merge === 'on' && Date.parse(card.updatedAt) < now - LATE_H * 3600000;
     return settings.merge !== 'on' ? 'It has its yes; merge its pull request (the setting merge is off).' : late ? `It has had its yes for more than ${LATE_H} hours, and is not merged: the last run of the workflow flow-merge says why.` : '';
   }
-  if (engine.claimedStates.has(card.state)) return card.labels.includes(def.github.claim) ? '' : `A session holds it, and the tool cannot see whether that session still lives. If it has ended, start the workflow flow-next by hand with release ${card.number}.`;
+  if (engine.claimedStates.has(card.state)) return card.labels.includes(def.github.claim) ? '' : `A session holds it, and the tool cannot see whether that session still lives. If it has ended, tell the integrator, or run node flow.html release ${card.number} --owner with the owner its claim names.`;
   const to = card.state === 'sent-back' ? engine.reworkPhase(card) : { ready: 'design', 'input-blessed': 'build' }[card.state];
   const why = to && pull.forSession(card, to, settings);
   return why ? `No run takes its ${to} by itself: ${why.split(/[:;] a session/)[0]}. ${byHand}` : '';
@@ -14553,7 +14331,7 @@ function whyNotProblems(p, w) {
 }
 const TRUE = (v) => String(v).trim().toLowerCase() === 'true';
 const FACET_REMEDY = 'else add one to the verification column of the trace the project keeps';
-const O2_UNTIED = 'row O2: tie each test to a 6.5 unit of a facet in serves (such as F56.c), not a sentence on the card; ' + FACET_REMEDY;
+const O2_UNTIED = 'row O2: tie each test to a requirement the card serves (such as F56.c or R4.a), not a sentence on the card; ' + FACET_REMEDY;
 // The trace (SE's TR1): `serves` names facets with a sentence in the trace; O2 names only their units. trace is
 // { facets: { <unit>: <sentence> } }, given by the project (SE: ch6/i2/trace65.json). With no trace, nothing is judged.
 function traceProblems(body, trace) {
@@ -14614,7 +14392,7 @@ function workItemProblems(body, st) {
           else if (q.flag && w.front[q.flag] != null && w.front[q.flag] !== '' && (r.met === 'yes') !== TRUE(w.front[q.flag])) out.push('row ' + r.id + ' says ' + r.met + ', but the front matter has ' + q.flag + ': ' + w.front[q.flag] + '; make them agree');
         }
         // O2 holds for every card, version 1 too (21 Dec): the exemption hid 133 untied rows from the person.
-        if (r.id === 'O2' && r.met !== 'n/a' && r.evidence.trim() && (!UNIT.test(r.evidence) || NEW_SENTENCE.test(r.evidence))) out.push(O2_UNTIED);
+        if (r.id === 'O2' && r.met !== 'n/a' && r.evidence.trim() && (!(UNIT.test(r.evidence) || listOf(w.front.serves).some((u) => r.evidence.includes(u))) || NEW_SENTENCE.test(r.evidence))) out.push(O2_UNTIED);
       } else if (!r.evidence.trim()) out.push('row ' + r.id + ' has no answer');
     }
     const lists = def.points || [];
@@ -14778,6 +14556,8 @@ function skeleton(kind) {
   const out = ['---', `template: ${t.name}`, `template_version: ${t.version}`];
   for (const f of t.metadata) if (f.key !== 'template_version') out.push(f.required ? `${f.key}: <${f.label}>` : `${f.key}:`);
   out.push('---', '# <id> <title>', '');
+  // Every update adds a row; push fills By (src/template/versions.js).
+  if ((t.other || []).includes('Versions')) out.push('## Versions', '', ...table(require('./versions.js').HEAD, [['v1', '<YYYY-MM-DD>', 'Card', '', '<what this version is>']]), '');
   for (const ch of t.chapters) {
     out.push(`## ${ch.name}`, '');
     if (ch === t.chapters[0]) out.push('Outcome: <what works when it is done>', '');
@@ -14944,7 +14724,7 @@ module.exports = {
   met: [],
   needs: [],
   metadata: [
-    { key: 'blocked_by', label: 'Depends on', required: true },
+    { key: 'blocked_by', label: 'Depends on', required: false },
     { key: 'template_version', label: 'Template version', required: false },
   ],
   chapters: [],
@@ -14954,26 +14734,22 @@ module.exports = {
 
 },
 "./template/versions.js": function (module, exports, require) {
-// The Versions of a card (the person's decision of 21 Dec, se-flow #27): every card update names its model, so the
-// send-back rate per model can be measured. The section `## Versions` holds one table:
-//   | Version | Date | Event | Model | What changed |
-// A row's Model is the tier (haiku, sonnet, opus), a model id (claude-...), or person. `push` fills an empty Model cell
-// of the new row with the tier of the card's phase, so no agent writes a model name; it refuses an update whose newest
-// row is not new. The runner and the sweep stamp their own row. Shared: no node built-ins.
+// The Versions of a card: each update of its text adds a row that says when, by whom and what changed. The section
+// `## Versions` holds one table:
+//   | Version | Date | Event | By | What changed |
+// By is the owner of the work, as its claim names it (session:<id>, run:<id>), or person. `push` fills an empty one, so an
+// agent writes none. No row asks for a model: a cloud session may not write one into a repository. The runner and the sweep
+// stamp their own row. An older table with a Model column keeps it, and new rows leave it empty. Shared: no node built-ins.
 'use strict';
 const B = require('../body.js');
 
-const HEAD = ['Version', 'Date', 'Event', 'Model', 'What changed'];
-const MODEL = /^(haiku|sonnet|opus|person|claude-[\w.-]+)$/;
-const ROW_FORM = `| v<n> | <YYYY-MM-DD> | <event> | <model> | <what changed> |`;
-
-// The word a row names for a model id: its tier (claude-sonnet-… is sonnet), or the id itself.
-const modelWord = (model) => { const m = /^claude-(haiku|sonnet|opus)(-|$)/.exec(String(model || '')); return m ? m[1] : String(model || ''); };
+const HEAD = ['Version', 'Date', 'Event', 'By', 'What changed'];
+const ROW_FORM = '| v<n> | <YYYY-MM-DD> | <event> | | <what changed> |';
 
 const lineOf = (cells) => `| ${cells.map((c) => c.replace(/\|/g, '\\|')).join(' | ')} |`;
 const clean = (t) => String(t == null ? '' : t).replace(/\|/g, '/').replace(/\s+/g, ' ').trim();
 
-// The section's table: { lines, at: index of its first line in the body's lines, head, model: column or -1,
+// The section's table: { lines, at: index of its first line in the body's lines, head, by: column or -1,
 // rows: [{ v, cells, i }] }, or null where the body has none.
 function parse(body) {
   const all = B.lines(body);
@@ -14983,7 +14759,7 @@ function parse(body) {
   let end = all.findIndex((l, i) => i > h && (l.level === 1 || l.level === 2));
   if (end < 0) end = lines.length;
   const first = all.findIndex((l, i) => i > h && i < end && l.row);
-  if (first < 0) return { lines, section: h, at: -1, head: [], model: -1, rows: [] };
+  if (first < 0) return { lines, section: h, at: -1, head: [], by: -1, rows: [] };
   let last = first;
   while (last + 1 < end && all[last + 1].row) last++;
   const head = B.cells(lines[first]);
@@ -14994,41 +14770,38 @@ function parse(body) {
     const m = /^v(\d+)$/i.exec(cells[0] || '');
     if (m) rows.push({ v: Number(m[1]), cells, i });
   }
-  return { lines, section: h, at: first, last, head, model: head.map((x) => x.toLowerCase()).indexOf('model'), rows };
+  return { lines, section: h, at: first, last, head, by: head.map((x) => x.toLowerCase()).indexOf('by'), rows };
 }
 
 const newest = (t) => (t && t.rows.length ? t.rows.reduce((a, b) => (b.v > a.v ? b : a)) : null);
 const top = (body) => { const r = newest(parse(body)); return r ? r.v : 0; };
 
-// The problems of an update from `before` to `after`: its newest Versions row is new and names its model.
+// The problems of an update from `before` to `after`: its newest Versions row is new and says what changed.
 function check(before, after) {
   const t = parse(after);
-  if (!t || t.at < 0) return [`the body has no "## Versions" table; every card update adds a row that names its model: ${lineOf(HEAD)}, then ${ROW_FORM}`];
-  if (t.model < 0) return [`the Versions table has no Model column; expected the header ${lineOf(HEAD)}`];
+  if (!t || t.at < 0) return [`the body has no "## Versions" table; every update of a card adds a row: ${lineOf(HEAD)}, then ${ROW_FORM}; leave By empty, push fills it`];
   const row = newest(t);
   const was = top(before);
-  if (!row || row.v <= was) return [`the newest Versions row is v${row ? row.v : 0}, as before the update; add v${was + 1}: ${ROW_FORM}`];
-  const model = row.cells[t.model] || '';
-  if (!MODEL.test(model)) return [`Versions row v${row.v} names no model ("${model}"); expected haiku, sonnet, opus, a claude- model id, or person`];
+  if (!row || row.v <= was) return [`the newest Versions row is v${row ? row.v : 0}, as before the update; add v${was + 1}: ${ROW_FORM}; leave By empty, push fills it`];
   return [];
 }
 
-// The body with a Model column (an older table gets one, empty in its old rows).
-function withModel(t) {
-  if (t.model >= 0) return t;
+// The body with a By column (an older table gets one, empty in its old rows).
+function withBy(t) {
+  if (t.by >= 0) return t;
   const lines = t.lines.slice();
   const at = Math.min(3, t.head.length);
   for (let i = t.at; i <= t.last; i++) {
     const cells = B.cells(lines[i]);
     const sep = B.isRule(lines[i]);
-    cells.splice(at, 0, i === t.at ? 'Model' : sep ? '---' : '');
+    cells.splice(at, 0, i === t.at ? 'By' : sep ? '---' : '');
     lines[i] = lineOf(cells);
   }
   return parse(lines.join('\n'));
 }
 
-// The body after an update from `before`, with its newest row new and naming `row.model`: the writer's own new row
-// gets the model; without one, a row is added. row: { date, event, model, what }.
+// The body after an update from `before`, with its newest row new and naming `row.by`: the writer's own new row
+// gets it; without one, a row is added. row: { date, event, by, what }.
 function stamp(before, after, row) {
   let t = parse(after);
   if (!t || t.at < 0) {
@@ -15041,13 +14814,13 @@ function stamp(before, after, row) {
     lines.splice(t.section + 1, 0, '', lineOf(HEAD), '|---|---|---|---|---|');
     return stamp(before, lines.join('\n'), row);
   }
-  t = withModel(t);
+  t = withBy(t);
   const lines = t.lines.slice();
   const last = newest(t);
   const was = top(before);
   if (last && last.v > was) {
     const cells = last.cells.slice();
-    cells[t.model] = row.model;
+    cells[t.by] = row.by;
     lines[last.i] = lineOf(cells);
   } else {
     const cells = new Array(t.head.length).fill('');
@@ -15055,24 +14828,24 @@ function stamp(before, after, row) {
     const put = (name, v) => { const i = t.head.map((x) => x.toLowerCase()).indexOf(name); if (i >= 0) cells[i] = clean(v); };
     put('date', row.date);
     put('event', row.event);
-    put('model', row.model);
+    put('by', row.by);
     put('what changed', row.what);
     lines.splice(t.last + 1, 0, lineOf(cells));
   }
   return lines.join('\n');
 }
 
-// The body with `model` in the Model cell of its new newest row, where that cell is empty or the table has no Model
-// column; any other body as it is.
-function fill(before, after, model) {
+// The body with `by` in the By cell of its new newest row, where that cell is empty or the table has no such column; any
+// other body as it is.
+function fill(before, after, by) {
   const t = parse(after);
   const row = t && t.at >= 0 ? newest(t) : null;
   if (!row || row.v <= top(before)) return after;
-  if (t.model >= 0 && String(row.cells[t.model] || '').trim()) return after;
-  return stamp(before, after, { model });
+  if (t.by >= 0 && String(row.cells[t.by] || '').trim()) return after;
+  return stamp(before, after, { by });
 }
 
-module.exports = { HEAD, MODEL, parse, check, stamp, fill, newest, modelWord };
+module.exports = { HEAD, parse, check, stamp, fill, newest, lineOf };
 
 },
 "./template/work-item.js": function (module, exports, require) {
@@ -15243,7 +15016,10 @@ which guidance you follow (\`guidance\`).
 3. Answer every question row of the chapter. Every Met but \`yes\` needs its explanation. A row answered \`partly\`
    says \`Met: <item>; <item>. Missing: <item>; <item>.\`
 4. End each chapter with its line \`Bottom line: <one sentence>\`.
-5. Hand in: \`node flow.html push <number> <file>\` with the whole new body. The push checks the chapters of the next
+5. Add a row to \`## Versions\`: the next number, the date, \`Design\`, \`Build\` or \`Rework\`, By empty, and what changed. Write
+   no model name anywhere on the card: a session may not.
+6. Check first: \`node flow.html check <file> --card <number>\` names everything the push would refuse.
+7. Hand in: \`node flow.html push <number> <file>\` with the whole new body. The push checks the chapters of the next
    state and refuses with every gap at once: fix each, and push again. A build's push opens its pull request.
 
 ## What the person decides
@@ -15414,10 +15190,10 @@ module.exports = {
   "roles": {
     "person": "a person, in the page or with node",
     "agent": "a worker: an agent in a session the integrator starts, given one card; it claims it, works it, hands it in and reports to the integrator; it clones, branches and opens the pull request in the card's repository",
-    "dispatcher": "the one agent the person starts and talks to, always free for them: once an hour it looks which repositories have work, starts or wakes their integrators, each a session of its own that the person sees, and works no card itself",
+    "dispatcher": "the one agent the person starts and talks to, always free for them: when the bell rings, once an hour, it looks which repositories have work, and starts or wakes their integrators, each a session of its own that the person sees; it works no card itself",
     "loop-runner": "the older name of the dispatcher",
-    "integrator": "one session per repository, in the cloud, on opus, titled integrator <owner>/<name>: the dispatcher starts it, wakes it where there is work, and replaces a dead one; it does one round when it is woken, starts the workers, and works no card itself",
-    "runner": "the runner workflow on GitHub Actions: the integrator, or the look for work, starts it for one card of the repository it runs in",
+    "integrator": "one session per repository, in the cloud, on opus, titled integrator <owner>/<name>: the dispatcher starts it, wakes it where there is work, and replaces a dead one; it does one round when it is woken: the round picks the work and decides the box of each card, a run or a session; it works no card itself",
+    "runner": "the runner workflow on GitHub Actions: the integrator's round, or a person, starts it for one card of the repository it runs in",
     "tool": "the flow tool itself"
   },
   "states": [
@@ -16013,7 +15789,7 @@ module.exports = {
     {
       "id": "max_workers",
       "value": 3,
-      "does": "How many worker sessions the integrator keeps going at once, and how many runs of the runner the tool starts by itself beside each other.",
+      "does": "How many worker sessions the integrator keeps going at once, and how many runs of the runner beside them.",
       "new": true
     },
     {
@@ -16150,18 +15926,18 @@ module.exports = {
           "new": true
         },
         {
-          "id": "hourly",
-          "label": "Make the hourly look, once: one scheduled task that writes to this session every hour. It is the only thing that starts by itself",
-          "new": true
-        },
-        {
           "id": "talk",
           "label": "The person comes first: answer them, put what they want done in as a card, tell them what waits for them. Work no card, claim none, merge none",
           "new": true
         },
         {
+          "id": "bell",
+          "label": "Only when the person asks for the bell: make it, one scheduled task that writes to this session every hour. Nothing else starts by itself",
+          "new": true
+        },
+        {
           "id": "work",
-          "label": "At the hourly look: which repositories have work for an agent?",
+          "label": "The bell rings, or the person says look: which repositories have work for an agent?",
           "new": true
         },
         {
@@ -16178,14 +15954,14 @@ module.exports = {
       "edges": [
         [
           "started",
-          "hourly"
-        ],
-        [
-          "hourly",
           "talk"
         ],
         [
           "talk",
+          "bell"
+        ],
+        [
+          "bell",
           "work"
         ],
         [
@@ -16223,7 +15999,7 @@ module.exports = {
         },
         {
           "id": "sign",
-          "label": "Message the integrator at once: claimed, and your model",
+          "label": "Message the integrator at once: claimed",
           "new": true
         },
         {
@@ -16373,7 +16149,7 @@ module.exports = {
       "nodes": [
         {
           "id": "started",
-          "label": "Started for one card, by the integrator or by the look for work (flow-next): the inputs card and ask (the run's name carries ask). It first ends the claims whose owner has ended",
+          "label": "Started for one card, by the integrator's round or by a person: the inputs card and ask (the run's name carries ask). It first ends the claims whose owner has ended",
           "kind": "end",
           "new": true
         },
@@ -16412,7 +16188,7 @@ module.exports = {
         },
         {
           "id": "hand_in",
-          "label": "Hand in: push, or stop on the card; or release it with the kind (api-closed, sign-in, setup, platform), never a failure of the card. The end of the run asks for the next look. The integrator reads the outcome (watch) and the card's comment",
+          "label": "Hand in: push, or stop on the card; or release it with the kind (api-closed, sign-in, setup, platform), never a failure of the card. The integrator reads the outcome (watch) and the card's comment",
           "new": true
         }
       ],
@@ -16518,7 +16294,7 @@ module.exports = {
     {
       "cmd": "round",
       "who": "integrator",
-      "says": "One round of the integrator: ends the claims of runs and sessions that have ended, asks flow-next to start the runs and the merges, and answers with what only a session can do: the workers to start, the sessions to look at, and what to tell the person.",
+      "says": "One round of the integrator: ends the claims of runs and sessions that have ended, starts the merge of blessed outputs, decides for each ready card between a run, the batch and a session, starts the runs, and answers with what only a session can do: the workers to start, the sessions to look at, and what to tell the person.",
       "json": true,
       "new": true
     },
