@@ -382,15 +382,43 @@ Files changed, test results and findings for later items.
 body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
 header { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--bg); z-index: 2; }
 header h1 { font-size: 17px; margin: 0; }
-header .where { color: var(--muted); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 header .spacer { flex: 1; }
 header .version { color: var(--muted); font-size: 14px; text-decoration: none; white-space: nowrap; }
 header .version[data-newer] { color: var(--accent); text-decoration: underline; cursor: pointer; }
-.conn { display: inline-flex; align-items: center; gap: 5px; margin-right: 10px; }
-.conn::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
-.conn[data-state="ok"]::before { background: var(--ok); }
-.conn[data-state="error"]::before { background: var(--bad); }
-.conn[data-state="empty"]::before, .conn[data-state="warn"]::before { background: var(--warn); }
+#where { font-size: 14px; margin-right: auto; }
+#where > summary { list-style: none; cursor: pointer; display: flex; gap: 8px; align-items: center; min-height: 40px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; white-space: nowrap; }
+#where > summary::-webkit-details-marker { display: none; }
+#where > summary::after { content: '\25BE' / ''; color: var(--muted); }
+.light { color: var(--muted); white-space: nowrap; }
+.light[data-dot="ok"] { color: var(--ok); }
+.light[data-dot="warn"] { color: var(--warn); }
+.light[data-dot="error"] { color: var(--bad); }
+.where-body { position: absolute; left: 8px; top: 100%; width: min(460px, calc(100vw - 16px)); max-height: 75vh; overflow-y: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 4px 12px 12px; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+.conns { list-style: none; margin: 0; padding: 0; }
+.conn { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.conn .why { display: block; color: var(--muted); }
+.where-body button { font: inherit; min-height: 40px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); cursor: pointer; }
+.where-body .conn a { display: inline-block; padding: 8px 0; color: var(--accent); }
+.where-body .said { margin: 10px 0; color: var(--muted); }
+.where-body .said:empty { display: none; }
+.conns + .said:empty + button { margin-top: 12px; }
+#lost ul { margin: 0; padding: 0; list-style: none; }
+#lost pre { white-space: pre-wrap; margin: 4px 0 8px; font: inherit; color: var(--muted); }
+#lost > button { min-height: 40px; }
+#a-steps { list-style: none; margin: 0; padding: 0; }
+#a-steps details { border-top: 1px solid var(--line); }
+#a-steps summary { cursor: pointer; min-height: 44px; display: flex; gap: 8px; align-items: center; font-weight: 600; list-style: none; }
+#a-steps summary::-webkit-details-marker { display: none; }
+#a-steps .sign { width: 1.2em; text-align: center; color: var(--muted); }
+#a-steps .word { margin-left: auto; font-weight: 400; color: var(--muted); }
+#a-steps [data-done="true"] .sign { color: var(--ok); }
+#a-steps [data-done="false"] .sign { color: var(--warn); }
+#a-steps details > div { padding: 0 0 12px; overflow-wrap: anywhere; }
+#a-steps p { margin: 0 0 8px; }
+#a-steps a { display: inline-block; padding: 8px 16px 8px 0; color: var(--accent); }
+#a-steps pre { white-space: pre-wrap; max-height: 12em; overflow-y: auto; margin: 4px 0 8px; padding: 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); font-size: 14px; }
+#a-steps button, #adding .row button { min-height: 40px; }
+#a-steps input { margin: 4px 0 8px; }
 #menu { position: relative; }
 #menu > summary { list-style: none; cursor: pointer; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; }
 #menu > summary::-webkit-details-marker { display: none; }
@@ -474,7 +502,7 @@ code { font-size: 14px; overflow-wrap: anywhere; background: var(--panel); paddi
 #tabs { display: flex; gap: 4px; max-width: 980px; margin: 0 auto; padding: 8px 16px 0; border-bottom: 1px solid var(--line); }
 #tabs button { font: inherit; background: none; border: 0; border-bottom: 3px solid transparent; color: var(--muted); padding: 6px 12px; cursor: pointer; }
 #tabs button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); font-weight: 600; }
-#banner button { font: inherit; background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; }
+#banner button, .repo-error button, #sw-needs button { font: inherit; background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; }
 #plan-filters { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 14px 0 10px; }
 #plan-filters label { display: inline-flex; gap: 4px; align-items: center; }
 .plan-list { border: 1px solid var(--line); border-radius: 8px; }
@@ -489,7 +517,6 @@ code { font-size: 14px; overflow-wrap: anywhere; background: var(--panel); paddi
 .plan-row[data-cat="problem"] .state { color: var(--bad); }
 details.item .repo { color: var(--muted); font-size: 14px; white-space: nowrap; }
 .repo-error { margin: 8px 0; padding: 8px 12px; border: 1px solid var(--bad); border-radius: 6px; }
-.repo-error button { font: inherit; background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; }
 details.plan-repo > summary { cursor: pointer; margin: 16px 0 6px; padding: 0 10px; }
 details.plan-repo > summary h3 { display: inline; font-size: 16px; margin: 0; overflow-wrap: anywhere; }
 #agents-text { white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--panel); padding: 10px; border-radius: 6px; }
@@ -629,6 +656,8 @@ details.item .title, details.item .tag { overflow-wrap: anywhere; }
 .sw-last button { font: inherit; min-height: 40px; padding: 4px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); }
 .sw-top { margin: 0 0 6px; color: var(--muted); }
 .sw-top b { color: var(--fg); }
+#sw-needs { margin: 8px 0 0; }
+#sw-needs button { min-height: 40px; }
 #sw-acts { display: flex; flex-wrap: wrap; justify-content: flex-start; }
 .sw-card { position: relative; }
 .sw-card[hidden] { display: none; }
@@ -644,7 +673,7 @@ details.item .title, details.item .tag { overflow-wrap: anywhere; }
   #tabs { gap: 0; padding: 6px 4px 0; }
   #tabs button { flex: 1 1 auto; min-width: 0; padding: 8px 2px; font-size: clamp(14px, 4vw, 16px); overflow: hidden; text-overflow: clip; }
   header { gap: 8px; padding: 6px 12px; }
-  header .where { flex: 1 1 auto; min-width: 0; white-space: normal; }
+  #where > summary { padding: 4px 8px; }
   header .spacer { display: none; }
   main { padding: 8px 12px 32px; }
   details.item > summary { flex-wrap: wrap; }
@@ -661,14 +690,21 @@ details.item .title, details.item .tag { overflow-wrap: anywhere; }
   #menu .menu-body { min-width: 0; width: min(300px, calc(100vw - 24px)); }
 }
 </style>
-<meta name="flow-built" content="2026-12-22T11:58:26Z">
+<meta name="flow-built" content="2026-12-22T12:18:38Z">
 <script type="application/json" id="flow-manifest">{"name":"se-flow","version":"0.1.0","loader":1,"serve":{"run":["node","\u003cfile>","serve"],"protocol":"json-lines","request":{"id":"any","cmd":"string","args":["string"],"stdin":"string, optional"},"answer":{"id":"the request's","ok":"boolean","exit":"number","answer":"the --json answer","text":"the text answer","error":"the refusal"}},"commands":[{"name":"how","usage":"how \u003crole>","who":"everyone","says":"The role's steps, from this definition: what the dispatcher, the integrator, a worker or the person does.","json":true},{"name":"template","usage":"template \u003ckind>","who":"person, agent","says":"The template to fill, before any writing.","json":true},{"name":"new","usage":"new \u003ckind> \u003cfile>","who":"person, agent","says":"Checks it like the page form; refused with every missing field at once.","json":true},{"name":"pull","usage":"pull --as \u003crole>","who":"person, agent, runner","says":"The next card for that role and the chapters to deliver, or why there is none. For a review: its questions to the person first, then the choices the worker made.","json":true},{"name":"waiting","usage":"waiting","who":"person, dispatcher, integrator","says":"What waits for the person, most valuable first: each card's questions, then the choices the worker made. It only lists; the answers are the person's.","json":true},{"name":"claim","usage":"claim \u003ccard>","who":"agent","says":"A worker session claims its card once it runs: the act pull, as the runner's claim makes it. One that loses its claim ends.","json":true},{"name":"release","usage":"release \u003ccard>","who":"agent, integrator, person","says":"Ends a claim the tool cannot judge: your own when you stop, or with --owner that of a session you know has ended. A claim of a run that lives stays.","json":true},{"name":"end-dead-claims","usage":"end-dead-claims","who":"integrator, person","says":"One look at the claims: ends those of runs that GitHub says have ended, so their cards go back to the queue, and names those it cannot judge, such as a session's.","json":true},{"name":"round","usage":"round","who":"integrator","says":"One round of the integrator: ends the claims of runs and sessions that have ended, starts the merge of blessed outputs, decides for each ready card between a run, the batch and a session, starts the runs, and answers with what only a session can do: the workers to start, the sessions to look at, and what to tell the person.","json":true},{"name":"propose","usage":"propose","who":"integrator","says":"What to start now: for each card a worker may pull, a session (it may need a person), the batch (a design that is not urgent) or either box, and the starts that follow. Above review_ceiling it holds the new designs back, says so in review.why, and names what to do instead; --lift leaves the mark out for one run, when the person asks for it.","json":true},{"name":"start","usage":"start","who":"integrator","says":"Start the runner for one card with an ask, and watch it until it runs or start_check_min passes: started, or why not.","json":true},{"name":"watch","usage":"watch","who":"integrator","says":"The state of a run of the runner, by its id or its ask: queued, starting, started, or how it ended (claim-lost, api-closed, sign-in-refused, budget-out, released, stopped, done).","json":true},{"name":"push","usage":"push \u003ccard> \u003cfile>","who":"person, agent, runner","says":"Checks the chapters of the target state; refused with every gap, and with every point of a refused hand-in or of the card before that is gone without an answer. A refused push leaves its points on the card.","json":true},{"name":"bless","usage":"bless \u003ccard>","who":"person","says":"Blesses what waits for the person; with --text, with changes. The comment is the record.","json":true},{"name":"send-back","usage":"send-back \u003ccard>","who":"person","says":"Sends back what waits for the person, with --text and the reason.","json":true},{"name":"park","usage":"park \u003ccard>","who":"person","says":"Parks a card that waits for the person, or unparks it with --off.","json":true},{"name":"urgent","usage":"urgent \u003ccard>","who":"person","says":"Marks a card urgent, or takes the mark off with --off.","json":true},{"name":"gate","usage":"gate --event \u003cfile>","who":"tool","says":"The gate on writes from outside: undoes a card write that fails its template, and says why.","json":false},{"name":"moves","usage":"moves \u003ccard>","who":"everyone","says":"Where the card stands, the moves open from there, and who may make each.","json":true},{"name":"why","usage":"why \u003ccard>","who":"everyone","says":"Which filter or key keeps the card from being pulled now.","json":true},{"name":"settings","usage":"settings","who":"everyone","says":"The settings and where each value comes from: the default or the project's own section.","json":true},{"name":"check","usage":"check \u003cfile>","who":"person, agent, runner","says":"The page's own checks on a card, before anyone writes it; every problem at once.","json":true},{"name":"flow","usage":"flow","who":"everyone","says":"This definition, as JSON.","json":true},{"name":"run","usage":"run","who":"runner","says":"One run of the runner for one card (--card): the claim, the sign-in, the agent's acknowledgement, the work, the hand-in. --dry-run says whether it would take the card and writes nothing. --stage watchdog ends the claims whose owner has ended, and names the ones it cannot judge.","json":true},{"name":"sweep","usage":"sweep","who":"runner","says":"The cards that are not urgent, in one batch at half the price; each answer is checked, and pushed as soon as it passes. --resume goes on with a sweep that ended before its cards did.","json":true},{"name":"setup","usage":"setup","who":"person","says":"Walks you through putting the runner into a project: the workflows, the labels, the Claude sign-in, the switch. --write writes what it names.","json":true},{"name":"platform","usage":"platform","who":"everyone","says":"Looks at each assumption about Claude Code, the Claude API and GitHub: holds, broken or not probed, with what to do. No session, no model call. It ends with an error when one is broken; --strict also when a probe could not run.","json":true},{"name":"manifest","usage":"manifest","who":"tool","says":"The file's manifest, as the loader contract asks: its name, version, commands and the serve protocol.","json":true},{"name":"serve","usage":"serve","who":"tool","says":"Answers requests as JSON lines on standard input and output, one request per line, with the same answers as --json. A project's loader runs it.","json":false},{"name":"mcp","usage":"mcp","who":"tool","says":"The tool as an MCP server on standard input and output: a project's .mcp.json names it, and its agents call the commands as tools. The person's acts are no tools there.","json":false}]}</script>
 <script>document.addEventListener('DOMContentLoaded',function(){var s='*'+'/';var c=[].slice.call(document.childNodes).reverse().filter(function(n){return n.nodeType===8&&n.data.indexOf(s)===0;})[0];if(c)(new Function(c.data.slice(2)))();});</script>
 </head>
 <body data-conn="idle" data-polls="0">
 <header>
   <a id="version" class="version"></a>
-  <span class="where" id="where"></span>
+  <details id="where">
+    <summary>Repos</summary>
+    <div class="where-body">
+      <ul class="conns"></ul>
+      <p class="said" role="status"></p>
+      <button type="button" data-act="add"><b aria-hidden="true">+</b> Add a repository</button>
+    </div>
+  </details>
   <span class="spacer"></span>
   <details id="menu">
     <summary>Menu</summary>
@@ -689,6 +725,7 @@ details.item .title, details.item .tag { overflow-wrap: anywhere; }
 </nav>
 <main>
   <div id="banner" role="status"></div>
+  <div id="lost" class="repo-error" role="alert" hidden><ul></ul><button type="button">Reload</button></div>
   <div id="repo-errors"></div>
   <p id="not-shown" class="repo-error" role="status" hidden></p>
   <div id="view-queues">
@@ -702,6 +739,7 @@ details.item .title, details.item .tag { overflow-wrap: anywhere; }
   </div>
   <div id="swipe" hidden>
     <p id="sw-last" class="sw-last" role="status" hidden><span></span><button type="button" data-act="undo">Undo</button></p>
+    <p id="sw-needs" class="sw-top" hidden><button type="button"></button></p>
     <div id="sw-bar" class="sw-bar">
       <p id="sw-front" class="sw-top"></p>
       <p class="sw-top"><b id="sw-part"></b> <span id="sw-prog"></span></p>
@@ -843,15 +881,16 @@ details.item .title, details.item .tag { overflow-wrap: anywhere; }
   <section data-chapter-body="queues" hidden>
     <h3>4. The queues, the plan and the buttons</h3>
     <ul>
-      <li><b>The lights at the top:</b> one light per repository and chapter, and no other. Green: GitHub
-          answered. Grey: the page asks. Red: an error. Yellow: the repository has no SE packages, or GitHub asked
-          the page to wait, or the page cannot reach GitHub. Point at a light to read why. On a reload, the saved
-          state shows at once; the lights stay grey until GitHub has confirmed it.
+      <li><b>The repositories at the top:</b> how many there are, and a light. Click it: each has a row with its light,
+          one sentence that says why, and what repairs it. Green (●): all in place. Yellow (▲): it works, and something
+          is missing or stands still. Red (■): the page cannot read or write it, or GitHub does not answer. Grey (○): not
+          asked yet; on a reload, the saved state shows at once, and the lights stay grey until GitHub has confirmed it.
+          <b>Remove</b> takes a repository off the list and keeps its token. <b>+</b> adds one.
           Then the queues fill one item at a time: first "Waiting for you", then "Being worked on", then the
           Buffer. An empty queue shows its count 0 and nothing else.</li>
       <li><b>The head of a queue:</b> its count and one time pill, for example "12 · 3 h 20 min". The time is in
           minutes, hours and minutes, or days and hours.</li>
-      <li><b>The version</b> at the left of the lights: the version of this file. An asterisk (*) means a newer se-flow is
+      <li><b>The version</b> at the left of the repositories: the version of this file. An asterisk (*) means a newer se-flow is
           released; click the version to open its release, then take the new file. A question mark (?) means the page could not
           compare itself with Git; point at it for the reason.</li>
       <li><b>An error part-way:</b> what has loaded stays, the error shows at the top, and the bottom line says
@@ -894,7 +933,8 @@ details.item .title, details.item .tag { overflow-wrap: anywhere; }
           days and hours, so the sum can differ from the rows by under an hour. The factor comes from the file
           <code>.se/calibration.yaml</code> in Git, so every device shows the same times.</li>
       <li><b>Plan</b> (the tab at the top): every open package of the iteration that is not done, in plan order, with its state.
-          Tick the states you want to see.</li>
+          Tick the states you want to see. A dropped card stands there as <b>backlog</b>: <b>Plan it again</b>
+          makes it ready, and a worker designs it again.</li>
     </ul>
     <p>Each row under "Waiting for you" has four buttons at the end of its line, also when the row is folded.
        Open the row to read its summary ("For the person") and the link to the full text on GitHub. Then click:</p>
@@ -940,7 +980,8 @@ details.item .title, details.item .tag { overflow-wrap: anywhere; }
        A card with no question says so, and names the sentence to check first: a guess from the card's own words.
        Say <b>Yes</b> or <b>No</b> to each question; Bless waits for a yes to each question,
        not for the choices. A note goes with Bless or Send back.
-       <b>Later</b> parks the card. <b>Drop</b> puts a design into the backlog, where no worker starts it.
+       <b>Later</b> parks the card. <b>Drop</b> puts a design into the backlog, where no worker starts it;
+       <b>Plan it again</b> in <b>Plan</b> brings it back.
        <b>Full text</b> opens the whole card in its place. The button after the last card blesses the cards it names, one
        record per card. Untick a card to take it out. A card whose question waits is never in it. If a card changed
        after you read it, nothing is written for it, and its new text shows. The line at the top counts the cards that
@@ -965,8 +1006,8 @@ details.item .title, details.item .tag { overflow-wrap: anywhere; }
           token does not cover it. Only that repository stops; the others still work (chapter 6).</li>
       <li><b>owner/name: GitHub refused the access (403):</b> the token covers the repository, but without
           "Issues: Read and write". Only that repository stops.</li>
-      <li><b>A yellow light, "No SE packages in owner/name":</b> the repository has no issue with the label
-          <code>se:package</code>. Most often the repository setting is wrong. Open <b>Settings</b> in the menu.</li>
+      <li><b>A yellow light, "It has no card of the flow":</b> the repository has no issue with the label
+          <code>se:package</code>. Most often the name is wrong: remove it from the list at the top, and add the right one.</li>
       <li><b>The API address was refused:</b> the page address had a test setting. Open the plain file.</li>
       <li><b>Problems</b> (the folded list below the queues; click its heading to open it) names the issue and what is wrong:
         <ul>
@@ -988,11 +1029,11 @@ details.item .title, details.item .tag { overflow-wrap: anywhere; }
     <p>Each work item lives in the repository it belongs to. The cockpit reads a list of repositories and shows
        their items in one set of queues. Each item names its repository; the Plan tab has one group per repository.</p>
     <ul>
-      <li>Give the repositories one per line, as <code>owner/name</code>: in the first-use form, or in
-          <b>Settings</b> in the menu.</li>
-      <li>Or let the link name them: <code>…/dev/#repos=owner/name,owner/name</code>. The part after <code>#</code>
-          never leaves the browser. Such a link shows those repositories and leaves your stored list as it is; a
-          link without it shows your stored list.</li>
+      <li>The list is at the top of the page: <b>+</b> adds a repository, and shows what the flow needs there, step by step, with a link for each;
+          <b>Remove</b> takes one off. It stays on this
+          device.</li>
+      <li>A link can add some: <code>…/dev/#repos=owner/name,owner/name</code>. The part after <code>#</code>
+          never leaves the browser. The link does not bring back one that you removed; <b>+</b> does.</li>
       <li>One token covers all of them: in chapter 1, choose <b>All repositories</b>, or select each repository.
           Each needs <b>Issues: Read and write</b>.</li>
       <li>The page asks each repository with its own ETag, every 10 seconds (a setting). With several
@@ -1049,13 +1090,20 @@ details.item .title, details.item .tag { overflow-wrap: anywhere; }
   <div class="row"><button type="button" id="r-help">More help</button><button type="button" id="r-save">Go on</button></div>
 </dialog>
 
+<dialog id="adding" aria-labelledby="adding-title">
+  <h2 id="adding-title">Add a repository</h2>
+  <label for="a-repo">Repository</label>
+  <input id="a-repo" data-dictate="off" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="owner/name">
+  <p class="err" id="a-err" role="alert"></p>
+  <div class="row"><button type="button" id="a-add">Add</button></div>
+  <p id="a-said" role="status"></p>
+  <ol id="a-steps" hidden></ol>
+  <div class="row"><button type="button" id="a-again">Look again</button><button type="button" data-action="close">Close</button></div>
+</dialog>
+
 <dialog id="settings" aria-labelledby="settings-title">
   <h2 id="settings-title">Settings</h2>
   <p class="meta">Kept in this browser's local storage. The token is set in the help.</p>
-  <label for="s-repo">Repositories (one owner/name per line)</label>
-  <textarea id="s-repo" data-dictate="off" rows="4" autocomplete="off" spellcheck="false"></textarea>
-  <p class="meta" id="s-repo-link" hidden>The link names these repositories (#repos=). Open the page without it to use your stored list.</p>
-  <p class="err" id="s-err"></p>
   <h3>Tokens</h3>
   <p class="meta">Each token by its last four characters, with the repositories it serves. The page finds that itself. Add a token in the help.</p>
   <div id="s-tokens"></div>
@@ -2636,7 +2684,7 @@ module.exports = {
     const owner = c.owner || 'none';
     if (!c.held) throw new Error(`#${n} is claimed by nobody; expected a claimed card; remedy: node flow.html moves ${n} says where it stands`);
     if (named !== owner) throw new Error(`#${n} is held by ${owner}, not by ${named}; expected the owner that has ended; remedy: look whether ${owner} has ended, then release ${n} --owner ${owner}`);
-    const e = owner === own ? { ended: true } : await deps.ended(repo, owner);
+    const e = owner === own ? { ended: true } : await deps.ended(repo, owner, { card: n });
     if (e.ended === false) throw new Error(`#${n} is held by ${owner}, and ${e.why}; expected an owner that has ended; remedy: wait for it, or cancel the run`);
     const why = a.why || (owner === own ? 'its owner gave it up' : 'its owner has ended');
     const out = { number: n, owner, why, dry: !!a['dry-run'] };
@@ -2883,12 +2931,12 @@ async function runnerPart(v, inputs) {
   return print(ctx, v, failed ? 1 : 0);
 }
 
-// The sweep's job: the run to resume comes from its artifact; a batch still out goes on in the next sweep.
+// The sweep's job: the run to resume comes from its artifact; a batch still out goes on in the sweep that the next round starts.
 async function sweepJob(v, inputs, signed) {
   const env = process.env;
   const out = path.join(env.RUNNER_TEMP || require('os').tmpdir(), 'sweep');
   const resume = String(inputs.resume || '').trim();
-  if (resume && !/^\d+$/.test(resume)) throw new Error(`the input resume is "${resume}"; expected a run id; remedy: give the id of the sweep whose batch is out`);
+  if (resume && !/^\d+( \d+)*$/.test(resume)) throw new Error(`the input resume is "${resume}"; expected a run id; remedy: give the id of the sweep whose batch is out, or several with a space between them, the newest first`);
   const sweeps = require('../node/runner/sweep.js');
   if (resume) await sweeps.fetchState(v.repo, resume, out);
   const numbers = String(inputs.cards || '').split(/[\s,]+/).filter(Boolean).map((n) => {
@@ -2900,14 +2948,12 @@ async function sweepJob(v, inputs, signed) {
   const token = env.GH_TOKEN || '';
   const gh = token && v.repo ? rest.door(v.repo, token) : null;
   const dryRun = signed.way === 'none' || ticked(inputs.dry_run);
-  // The workflow asks for its cards at every start; a sweep that resumes reads them from the artifact.
-  const next = async (cards) => gh && gh.dispatch(WORKFLOWS.sweep.file, v.ref || 'main', { cards: cards.join(' '), resume: String(env.GITHUB_RUN_ID || ''), door, ...(dryRun ? { dry_run: 'true' } : {}) });
   const settings = settingsOf.load(env, deps.settings());
   // A new batch gets at most what the day has left.
   if (!resume && gh) settings.batch_budget_usd = Math.min(settings.batch_budget_usd, Math.max(0, (await money.day(gh.api, v.repo, settings.day_budget_usd, Date.now())).left));
   const r = await sweeps.sweepOn({
     repo: v.repo, deps, settings, out, door, resume: !!resume, numbers, runUrl: v['run-url'], gh, dryRun, lift: ticked(inputs.lift),
-  }, next);
+  });
   if (env.GITHUB_STEP_SUMMARY) fs.appendFileSync(env.GITHUB_STEP_SUMMARY, r.report);
   console.log(r.report);
   return 0;
@@ -5207,9 +5253,10 @@ const github = require('./github.js');
 const { trusted } = require('../card.js');
 const roles = require('../roles.js');
 const { TIERS, higher } = require('../model.js');
+const { runOf } = require('../owner.js');
 const { stands } = require('../stands.js');
 const { settled } = require('./runner/propose.js');
-const { going, heldBack, ASK } = require('./runner/tries.js');
+const { going, heldBack, batchOf, ASK } = require('./runner/tries.js');
 const money = require('./runner/money.js');
 const merge = require('./runner/merge.js');
 const { judge } = require('../merge.js');
@@ -5280,9 +5327,16 @@ async function round({ repo, ref = 'main', deps, gh, store, me, settings, lift =
   // The sessions: those that hold a card, and those that are on their way to one.
   const look = [];
   let held = 0;
+  const out = new Map();
   for (const c of cards.filter((x) => engine.held(x))) {
     const { owner } = await deps.claimOf(repo, c.number);
     delete st.sessions[c.number];
+    if (runOf(owner)) {
+      const { id } = runOf(owner);
+      const { resume } = batchOf(lists[1] || [], id, c.number);
+      const b = out.get(id) || { cards: [], resume: [] };
+      if (resume) out.set(id, { cards: [...b.cards, c.number], resume: resume.length > b.resume.length ? resume : b.resume });
+    }
     if (!owner.startsWith(SESSION)) continue;
     held += 1;
     const silent = now() - (Date.parse(c.updatedAt) || 0);
@@ -5297,6 +5351,10 @@ async function round({ repo, ref = 'main', deps, gh, store, me, settings, lift =
 
   if (lists[0]) await merge.start({ gh, repo, ref, settings, say: (l) => did.push(l) }, now());
 
+  // A batch that is out: its answers are paid for, so a sweep that only goes on with it starts first.
+  // Without a sign-in it would only fail, so it waits, and the person hears it.
+  const unsigned = out.size > 0 && (await gh.signedIn()) === false;
+  const starts = unsigned ? [] : [...out].map(([id, { cards, resume }]) => ({ w: WORKFLOWS.sweep, inputs: { cards: cards.join(' '), resume: resume.join(' ') }, what: `a sweep that fetches the answers of the batch of run ${id} for ${cards.map((n) => `#${n}`).join(', ')}, which are paid for` }));
   // The boxes. The API box takes nothing without its workflows, without a sign-in, or once the day's money is spent: then its
   // cards go to sessions, as `propose` does while the API is closed.
   const open = ready.filter((x) => !st.sessions[x.number] && !going(x, runs));
@@ -5315,11 +5373,11 @@ async function round({ repo, ref = 'main', deps, gh, store, me, settings, lift =
     shut = !lists[0] || !lists[1] ? 'the project has no workflows for it' : (await gh.signedIn()) === false ? 'it has no sign-in (node flow.html setup)' : day.left <= 0 ? money.words(day, settings.day_budget_usd) : '';
   }
   const free = { runs: shut ? 0 : Math.max(0, settings.max_workers - live(lists[0] || [])), sessions: Math.max(0, settings.max_workers - held) };
-  const [chosen, batch, starts] = [[], [], []];
+  const [chosen, batch] = [[], []];
   let more = 0;
   for (const x of want) {
     const api = x.box !== 'session' && !shut;
-    if (api && x.door === 'batch') { if (live(lists[1])) more += 1; else batch.push(x.number); continue; }
+    if (api && x.door === 'batch') { if (live(lists[1]) || out.size) more += 1; else batch.push(x.number); continue; }
     // A card of either box goes where fewer work; the probe of a closed API is a run.
     const run = api && free.runs > 0 && (x.door === 'probe' || free.runs >= free.sessions);
     if (run) { free.runs -= 1; starts.push({ w: WORKFLOWS.runner, inputs: { card: String(x.number), ask: ASK }, what: `a run for #${x.number}${x.door === 'probe' ? ', as the probe of the API' : ''}` }); } else if (free.sessions > 0 && x.door !== 'probe') { free.sessions -= 1; chosen.push(x); } else more += 1;
@@ -5347,6 +5405,7 @@ async function round({ repo, ref = 'main', deps, gh, store, me, settings, lift =
     reworks ? `Up to ${reworks} output(s) with a check that is not green go back to a worker, at most ${settings.max_workers} (max_workers) at once.` : '',
     proposal.api.open ? '' : `The API takes no work now: ${proposal.api.why}.`,
     ...released.map((r) => `A worker gave #${r.card} back: ${r.why}. It starts again once that is repaired.`),
+    unsigned ? 'The answers of a batch are paid for and wait: the API has no sign-in; remedy: node flow.html setup says how to give it one.' : '',
     shut ? `The API box is closed, and sessions take its cards: ${shut}.` : '',
     proposal.review.why ? `${proposal.review.held} design(s) held back: ${proposal.review.why}.` : '',
     ...cards.filter((c) => ['wait-output', 'done'].includes(c.state)).map((c) => { const t = stands(c, settings, now()); return t && `#${c.number}: ${t}`; }),
@@ -5941,6 +6000,7 @@ function need(mods, name, file, card) {
 
 const { WORKFLOWS } = require('./workflows.js');
 const { pool } = require('../github.js');
+const { batchOf } = require('./tries.js');
 
 const TARGET = { design: 'wait-input', build: 'wait-output' };
 
@@ -6049,12 +6109,11 @@ function make({ mods = modules(), request = null, env = process.env } = {}) {
     },
 
     // Whether the owner of a claim has ended: { ended: true | false | null, why, sweep }. A run: GitHub knows. A batch
-    // outlives the run that sent it: while another sweep waits or runs, it may be the one that goes on with it. Null:
+    // outlives the run that sent it: the claims stay until a sweep that a round starts has fetched the answers. Null:
     // the tool cannot know (a session, a person, a GitHub that gives no answer).
-    async ended(repo, owner, me = act().ownerHere(env)) {
+    async ended(repo, owner, { card, rq = door(repo).request, me = act().ownerHere(env) } = {}) {
       const run = claimOwner.runOf(owner);
       if (!run) return { ended: null, why: owner ? 'the tool cannot ask a session' : 'its claim names no owner' };
-      const { request: rq } = door(repo);
       let r;
       try { r = await rq('GET', `actions/runs/${run.id}`); } catch (e) {
         return e.status === 404 ? { ended: true, why: `run ${run.id} is gone` } : { ended: null, why: e.message };
@@ -6063,10 +6122,11 @@ function make({ mods = modules(), request = null, env = process.env } = {}) {
       if (r.status !== 'completed') return { ended: false, why: `run ${run.id} is ${r.status}` };
       const sweep = String(r.path || '').includes(WORKFLOWS.sweep.file);
       if (sweep) {
+        const all = ((await rq('GET', `actions/workflows/${WORKFLOWS.sweep.file}/runs?per_page=100`)) || {}).workflow_runs || [];
         const mine = (claimOwner.runOf(me) || {}).id;
-        const going = ((await rq('GET', `actions/workflows/${WORKFLOWS.sweep.file}/runs?per_page=20`)) || {}).workflow_runs || [];
-        const next = going.find((x) => x.status !== 'completed' && String(x.id) !== mine);
-        if (next) return { ended: false, why: `the sweep ${next.id} may go on with its batch`, sweep };
+        const { live, resume } = batchOf(all.some((x) => String(x.id) === run.id) ? all : [...all, { ...r, id: run.id }], run.id, card);
+        if (live && String(live) !== mine) return { ended: false, why: `the sweep ${live} goes on with its batch`, sweep };
+        if (resume) return { ended: false, why: `its batch is out, and a round goes on with run ${resume[0]}`, sweep };
       }
       return { ended: true, why: `run ${run.id} has ended (${r.conclusion})`, sweep };
     },
@@ -6083,12 +6143,13 @@ function make({ mods = modules(), request = null, env = process.env } = {}) {
       let ended = false;
       const cards = got.cards.filter((c) => engine.held(c) && !keep.includes(c.number) && (!c.repo || c.repo === repo.toLowerCase()));
       const notes = await pool(cards, 8, (c) => act().comments(rq, c.number));
-      const known = new Map();
+      // Each run is asked for once, however many cards it holds.
+      const asked = new Map();
+      const once = (m, p) => { if (!asked.has(p)) asked.set(p, rq(m, p)); return asked.get(p); };
       const lines = [];
       for (const [i, c] of cards.entries()) {
         const owner = claimOwner.ownerOf(notes[i]);
-        if (!known.has(owner)) known.set(owner, await self.ended(repo, owner).catch((e) => ({ ended: null, why: e.message })));
-        const { ended: over, why, sweep } = known.get(owner);
+        const { ended: over, why, sweep } = await self.ended(repo, owner, { card: c.number, rq: once }).catch((e) => ({ ended: null, why: e.message }));
         const name = owner || 'none';
         if (over === false) { lines.push(`#${c.number}: held by ${name}; ${why}`); continue; }
         if (over === null) { lines.push(`#${c.number}: held by ${name}; ${why}. When it has ended: node flow.html release ${c.number} --owner ${name}`); continue; }
@@ -7477,7 +7538,7 @@ module.exports = { DECIDED, TIERS, PRICE, BATCH_FACTOR, MAX_TOKENS, load, envNam
 // checks each step and writes nothing without saying what: without `write` it only says what it would write.
 const fs = require('fs');
 const path = require('path');
-const def = require('../../definition.js');
+const parts = require('../../parts.js');
 const workflows = require('./workflows.js');
 const project = require('../project.js');
 const runnerSettings = require('./settings.js');
@@ -7488,21 +7549,6 @@ const yaml = require('../../yaml.js');
 // The workflows of SE's runner before se-flow: with them, two runners would work the same cards. Setup names them;
 // it never deletes a file of the project.
 const OLD_WORKFLOWS = ['card-runner.yml', 'card-gate.yml', 'card-sweep.yml'].concat(workflows.RETIRED);
-
-// The labels of the flow, from flow.json (card A2): each state's labels, each mark's label, and the card, milestone,
-// claim and suspect labels of its github section.
-function labelsOf(d = def) {
-  const out = new Map();
-  const add = (name, description) => { if (name && !out.has(name)) out.set(name, { name, description }); };
-  for (const s of d.states || []) for (const l of s.labels || []) add(l, `state: ${s.label || s.id}`);
-  for (const [id, m] of Object.entries(d.marks || {})) add(m.label, `mark: ${id}`);
-  const g = d.github || {};
-  add(g.card, 'a card of the flow');
-  add(g.milestone, 'a milestone of the flow');
-  add(g.claim, 'claimed by the runner');
-  add(g.suspect, 'of an earlier version: it asks nothing now');
-  return [...out.values()];
-}
 
 // The values the workflows are written with: the defaults and the project's section (no repository variable: those
 // count while a job runs).
@@ -7606,7 +7652,7 @@ async function walk({ root, repo, gh, write = false, tool = null }) {
   Object.assign(step('work-model', 'Who works here, in your words'), sessions.lookAtModel({ root, write }));
 
   const labels = step('labels', 'The labels');
-  const wanted = labelsOf();
+  const wanted = parts.labelsOf();
   if (!wanted.length) labels.says.push('flow.json names no labels yet (card A2 adds them); nothing to make.');
   else if (!gh) { labels.status = 'unknown'; labels.says.push(`Without a token setup cannot read the labels. Remedy: set GH_TOKEN and pass --repo; it makes ${wanted.length} labels.`); }
   else try {
@@ -7614,7 +7660,7 @@ async function walk({ root, repo, gh, write = false, tool = null }) {
     const missing = wanted.filter((l) => !have.has(l.name));
     if (!missing.length) labels.says.push(`All ${wanted.length} labels are there.`);
     for (const l of missing) {
-      if (write) { await gh.addLabel(l.name, l.color || 'ededed', l.description || ''); labels.status = 'wrote'; labels.says.push(`${l.name}: made.`); }
+      if (write) { await gh.addLabel(l.name, l.color || parts.LABEL_COLOR, l.description || ''); labels.status = 'wrote'; labels.says.push(`${l.name}: made.`); }
       else { labels.status = 'todo'; labels.says.push(`${l.name}: missing; setup --write makes it.`); }
     }
   } catch (e) { labels.status = 'todo'; labels.says.push(`GitHub did not answer for the labels: ${e.message}. Remedy: run setup again later; the files above are done.`); }
@@ -7625,30 +7671,30 @@ async function walk({ root, repo, gh, write = false, tool = null }) {
     try { names = new Set([...(await gh.variables()), ...(await gh.secrets())].map((x) => x.name)); } catch (e) { names = null; }
   }
   const how = [
-    'In claude.ai, open Settings, Billing, "API credits", and link the plan to a Console organization.',
+    parts.CREDITS,
     'Either way works; the first one set is used:',
     '- No stored key: in the Console, "Get API key", "CI pipeline", GitHub Actions. Allow the event workflow_dispatch. Add the repository variables ANTHROPIC_FEDERATION_RULE_ID and ANTHROPIC_ORGANIZATION_ID, and ANTHROPIC_SERVICE_ACCOUNT_ID and ANTHROPIC_WORKSPACE_ID where the Console names them.',
     '  The agent\'s job can ask GitHub for the identity of this repository. Another service that trusts it (a cloud, a package registry) must ask for more than the repository\'s name: the workflow or the environment too.',
-    '- A key: the repository secret ANTHROPIC_API_KEY. The batch sweep (half the price) signs in either way.',
+    `- A key: the repository secret ${parts.SECRET}. The batch sweep (half the price) signs in either way.`,
     'Without a sign-in every run is a dry run: it names the card it would claim and writes nothing.',
   ];
   if (names === null) { signIn.status = 'unknown'; signIn.says.push('Setup cannot read the repository variables and secrets (a token with admin rights reads them); check them by hand.', ...how); }
   else {
     const identity = names.has('ANTHROPIC_FEDERATION_RULE_ID') && names.has('ANTHROPIC_ORGANIZATION_ID');
-    const key = names.has('ANTHROPIC_API_KEY');
-    if (identity || key) signIn.says.push(`Signed in with ${[identity && "GitHub's identity token", key && 'the key ANTHROPIC_API_KEY'].filter(Boolean).join(' and ')}.`);
+    const key = names.has(parts.SECRET);
+    if (identity || key) signIn.says.push(`Signed in with ${[identity && "GitHub's identity token", key && `the key ${parts.SECRET}`].filter(Boolean).join(' and ')}.`);
     else { signIn.status = 'todo'; signIn.says.push(...how); }
   }
 
   const prs = step('pull-requests', 'Pull requests by Actions');
   prs.status = 'unknown';
-  prs.says.push('In the repository, open Settings, Actions, General. Under "Workflow permissions", tick "Allow GitHub Actions to create and approve pull requests". Without it a build is handed in without its pull request.');
+  prs.says.push(parts.PULLS);
 
   const merges = step('merge', 'The merge of blessed outputs');
   if (values.merge !== 'on') merges.says.push('The setting merge is off: somebody merges each blessed output by hand.');
   else {
     merges.status = 'unknown';
-    merges.says.push(`${workflows.WORKFLOWS.merge.name} merges the pull request of a blessed card once ${values.runner_check || 'runner_check'} is green with the newest ${values.runner_base} in it. A rule of ${values.runner_base} (Settings, Rules) may ask for a pull request, for the jobs of that workflow as required checks, and for branches that are up to date: the tool meets these three, and needs no place in the list of who may pass the rule by. It cannot meet a required approval, or a check of another workflow: then each blessed card waits for you, and says so.`);
+    merges.says.push(`${workflows.WORKFLOWS.merge.name} merges the pull request of a blessed card once ${values.runner_check || 'runner_check'} is green with the newest ${values.runner_base} in it. ${parts.rule(values.runner_base)}`);
     if (!values.visible) merges.says.push('The setting visible is empty, so every output waits for your yes. Name in it the paths a person sees, and the tool accepts an output with green checks that changes none of them.');
     if (!values.after_merge) merges.says.push('A push by the tool starts no workflow. Where one runs on each push to the base (Pages, a deploy), give it workflow_dispatch and name it in the setting after_merge.');
   }
@@ -7665,7 +7711,7 @@ function text(steps) {
   return steps.map((s, i) => [`${i + 1}. ${s.title}: ${mark[s.status]}`, ...s.says.map((l) => `   ${l}`)].join('\n')).join('\n');
 }
 
-module.exports = { walk, text, files, labelsOf, OLD_WORKFLOWS };
+module.exports = { walk, text, files, OLD_WORKFLOWS };
 
 },
 "./node/runner/sweep.js": function (module, exports, require) {
@@ -7753,16 +7799,18 @@ function report(rows, dryRun, door) {
 // the cards (the person, 21 Dec). A sign-in the API refuses does the same, with the kind sign-in, while no batch is out.
 // `fault`: why a sweep that waits did not finish, where the cause is no batch that has not ended.
 async function sweep(o) {
-  const { repo, deps, settings, out, door = 'batch', dryRun = false, runUrl = '', gh = null, owner = ownerHere() } = o;
+  const { repo, deps, settings, out, dryRun = false, runUrl = '', gh = null, owner = ownerHere() } = o;
   const began = Date.now();
   fs.mkdirSync(out, { recursive: true });
   const statePath = path.join(out, 'batch.json');
   const state = o.resume ? engine.loadState(statePath) : null;
   if (o.resume && !state) throw new Error(`sweep: there is no ${statePath} to resume; expected the artifact of the earlier sweep; remedy: give its run id as resume, or start a new sweep`);
   if (!state && !(o.numbers || []).length) throw new Error('sweep: no cards are named; expected the cards of the batch; remedy: give them (node flow.html propose --json names them in start.sweep)');
+  // A batch goes on through the door it was sent by.
+  const door = (state && state.door) || o.door || 'batch';
   // The cards this sweep holds, { number: { phase, chapters, owner } }: in the state until they are pushed or released.
   const cards = (state && state.cards) || {};
-  if (!state) engine.saveState(statePath, { batches: [], cards });
+  if (!state) engine.saveState(statePath, { batches: [], cards, door });
   const save = () => engine.saveState(statePath, { ...engine.loadState(statePath), cards });
   const mine = Object.keys(cards).map(Number);
   await lookAtClaims(deps, repo, { dryRun, keep: mine }, (l) => console.error(`claims: ${l}`));
@@ -7898,7 +7946,7 @@ async function sweep(o) {
   try {
     // batch_wait_min counts from the start of the sweep: its claims take their time too, and the job has one limit.
     const timed = { ...settings, batch_wait_min: settings.batch_wait_min - (Date.now() - began) / 60000 };
-    const outcomes = await engine.run(requests, check, doors(door, out, timed, { clientImpl: o.clientImpl, sleep: o.sleep }), { rounds: settings.batch_rounds, statePath, state, meta: { cards }, done });
+    const outcomes = await engine.run(requests, check, doors(door, out, timed, { clientImpl: o.clientImpl, sleep: o.sleep }), { rounds: settings.batch_rounds, statePath, state, meta: { cards, door }, done });
     for (const oc of outcomes) if (oc.error.startsWith('waiting')) { waiting = true; fault = ''; row(byRid[oc.id], 'waiting', oc.error, oc); }
   } catch (e) {
     end = apiClosed(e.message, e.status);
@@ -7924,51 +7972,38 @@ async function sweep(o) {
   if (left.length) text += `\n${left.length} card${left.length === 1 ? '' : 's'} wait for the next sweep (${left.map((n) => '#' + n).join(', ')}): with ${left.length === 1 ? 'it' : 'them'} the batch's estimate would pass batch_budget_usd ($${Number(settings.batch_budget_usd).toFixed(2)}).\n`;
   fs.writeFileSync(path.join(out, 'report.md'), text);
   const closed = list.find((r) => r.result === API_CLOSED);
-  return { rows: list, waiting, fault, left, report: text, kind: closed ? API_CLOSED : '', why: closed ? closed.note : '' };
+  return { rows: list, door, waiting, fault, left, report: text, kind: closed ? API_CLOSED : '', why: closed ? closed.note : '' };
 }
 
-// A sweep and the start of the one that goes on: `next(numbers)` starts it for the cards that wait. For a batch that has
-// not ended it starts each time: the API ends a batch within a day. After a fault it starts once, and the state says so
-// (`again`); where that one ends on a fault too, somebody has to look at the cause.
-// The list door waits for a session, not for a batch: no sweep starts by itself.
-async function sweepOn(o, next) {
-  const file = path.join(o.out, 'batch.json');
-  const byHand = 'start flow-sweep with resume set to the id of this run';
-  const names = (cards) => cards.map((n) => `#${n}`).join(', ');
-  // Whether the sweep that goes on after a fault is started.
-  const once = async (cards) => {
-    const state = engine.loadState(file);
-    if (state.again) return false;
-    engine.saveState(file, { ...state, again: true });
-    return next(cards).then(() => true, () => false);
-  };
-  const failed = (why, cards, started, cause) => new Error(`${why}; the answers of ${names(cards)} are kept in the artifact of this run; ${started ? 'the sweep that goes on with them is started' : `remedy: end the cause, then ${byHand}`}`, { cause });
+// A sweep as a run makes it. What waits stays claimed, and its state is in the artifact of the run: the next round of the
+// integrator starts a sweep that goes on with it (tries.js batchOf). After a fault the run ends red, so the round sees it.
+async function sweepOn(o) {
+  const kept = (why, cards, cause) => new Error(`${why}; the answers of ${cards.map((n) => `#${n}`).join(', ')} are kept in the artifact of this run; a round goes on with them, once after a fault; remedy: end the cause, or start flow-sweep with resume set to the id of this run`, { cause });
   let r;
   try {
     r = await sweep(o);
   } catch (e) {
-    const cards = Object.keys((engine.loadState(file) || {}).cards || {}).map(Number);
-    if (!cards.length) throw e;
-    throw failed(e.message, cards, await once(cards), e);
+    const cards = Object.keys((engine.loadState(path.join(o.out, 'batch.json')) || {}).cards || {}).map(Number);
+    throw cards.length ? kept(e.message, cards, e) : e;
   }
-  if (!r.waiting || o.door === 'list') return r;
-  const waiting = r.rows.filter((x) => x.result === 'waiting').map((x) => x.number);
-  if (r.fault) {
-    if (!(await once(waiting))) throw failed(r.fault, waiting, false);
-    return r;
-  }
-  try { await next(waiting); } catch (e) {
-    throw new Error(`the sweep that goes on with ${names(waiting)} did not start (${e.message}); their answers are kept in the artifact of this run; remedy: ${byHand}`, { cause: e });
-  }
+  if (r.waiting && r.fault && r.door !== 'list') throw kept(r.fault, r.rows.filter((x) => x.result === 'waiting').map((x) => x.number));
   return r;
 }
 
-// The state of the sweep to resume: the artifact of its run, into `out`.
-function fetchState(repo, id, out, { run = spawnSync, wait } = {}) {
+// The state of the sweep to resume, into `out`: the artifact of its run. A run that failed before it had the state left none, so
+// `ids` names the runs before it too, the newest first, and the first artifact counts.
+function fetchState(repo, ids, out, { run = spawnSync, wait } = {}) {
   return again(async () => {
-    fs.rmSync(out, { recursive: true, force: true });
-    const r = run('gh', ['run', 'download', id, '--repo', repo, '--name', 'sweep', '--dir', out], { stdio: 'inherit', timeout: 600000 });
-    if (r.status !== 0) throw Object.assign(new Error(`the artifact of run ${id} could not be read (${r.error ? r.error.message : `exit ${r.status}`}); expected the artifact sweep; remedy: start flow-sweep with resume ${id} again; where that run has no artifact, start a new sweep`), { fault: 'platform', passing: true });
+    let why = '';
+    for (const id of ids.split(' ')) {
+      fs.rmSync(out, { recursive: true, force: true });
+      const r = run('gh', ['run', 'download', id, '--repo', repo, '--name', 'sweep', '--dir', out], { stdio: ['ignore', 'inherit', 'pipe'], encoding: 'utf8', timeout: 600000 });
+      if (r.status === 0) return;
+      why = why || `the artifact of run ${id} could not be read (${r.error ? r.error.message : String(r.stderr || '').trim() || `exit ${r.status}`})`;
+      // Any other fault may pass, and an older state lacks what the newest has.
+      if (!/no (valid|artifact)/i.test(r.stderr || '')) break;
+    }
+    throw Object.assign(new Error(`${why}; expected the artifact sweep; remedy: start flow-sweep with resume ${ids} again; where no run has an artifact, start a new sweep`), { fault: 'platform', passing: true });
   }, { wait });
 }
 
@@ -7993,6 +8028,8 @@ const GIVEN_BACK = 2;
 const ASK = 'by-round';
 // How the name of a run that writes nothing ends (workflows.js).
 const DRY = / dry run$/;
+// The same for a sweep whose list waits for a session.
+const LIST = / list$/;
 
 const at = (x) => Date.parse(x.created_at || '') || 0;
 
@@ -8038,7 +8075,25 @@ function heldBack(card, runs, now) {
   return back.size >= GIVEN_BACK ? `${back.size} runs gave it back` : '';
 }
 
-module.exports = { going, heldBack, ASK };
+// Where the batch stands that the sweep `id` claimed this card for: { live: the sweep that works on it now, resume: the ids of
+// the runs whose artifact may hold its state, the newest first }; neither: it is over. A card stays claimed until its answer is
+// on it, so each later sweep that names it went on with the same batch. It is over when two sweeps failed one after the other,
+// when a person cancelled one, or when many brought nothing: somebody has to look at the cause. A list waits for a session, and
+// a dry run holds no card.
+const MOST = 20;
+function batchOf(sweeps, id, card) {
+  const real = sweeps.filter((r) => !DRY.test(r.display_title || r.name) && !LIST.test(r.display_title || r.name) && cardsOf(r).includes(card));
+  const first = real.find((r) => String(r.id) === String(id));
+  if (!first) return {};
+  const chain = real.filter((r) => at(r) >= at(first)).sort((a, b) => at(b) - at(a) || b.id - a.id);
+  const on = chain.find((r) => r.status !== 'completed');
+  if (on) return { live: on.id };
+  const bad = (r) => r && r.conclusion !== 'success';
+  if (chain[0].conclusion === 'cancelled' || (bad(chain[0]) && bad(chain[1])) || chain.length > MOST) return {};
+  return { resume: chain.map((r) => r.id) };
+}
+
+module.exports = { going, heldBack, batchOf, ASK };
 
 },
 "./node/runner/verdict.js": function (module, exports, require) {
@@ -8209,15 +8264,8 @@ const { FILES, COMMITS } = require('./result.js');
 const { IDENTITY } = require('./event.js');
 
 // se-flow's dev file (PLAN.md "Hosting"), and where a job keeps it: outside the project's checkout.
-const DEV_URL = 'https://mb-89.github.io/se-flow/dev/';
+const { DEV_URL, WORKFLOWS } = require('../../parts.js');
 const FLOW = '.flow-tool/flow.html';
-
-const WORKFLOWS = {
-  runner: { file: 'flow-runner.yml', name: 'flow-runner' },
-  sweep: { file: 'flow-sweep.yml', name: 'flow-sweep' },
-  gate: { file: 'flow-gate.yml', name: 'flow-gate' },
-  merge: { file: 'flow-merge.yml', name: 'flow-merge' },
-};
 
 // The workflows of earlier versions that a project may still hold; setup names them for removal.
 const RETIRED = ['flow-doorbell.yml', 'flow-next.yml'];
@@ -8422,7 +8470,7 @@ ${TREE}${FETCH}${step('hand-in', `${TOKEN}${VARS}`)}`;
 function sweep() {
   return `${HEAD('The batch sweep of se-flow (SPEC R7.d): the cards that are not urgent, in one batch at half the price.')}
 name: ${WORKFLOWS.sweep.name}
-run-name: "${WORKFLOWS.sweep.name} \${{ inputs.cards }}${DRY}"
+run-name: "${WORKFLOWS.sweep.name} \${{ inputs.cards }}\${{ inputs.door == 'list' && ' list' || '' }}${DRY}"
 
 on:
   workflow_dispatch:
@@ -8438,7 +8486,7 @@ on:
         type: choice
         options: [batch, standard, list]
       resume:
-        description: "The id of the run whose batch is still out (its artifact holds batch.json); empty: a new sweep"
+        description: "The id of the run whose batch is still out (its artifact holds batch.json), or several, the newest first; empty: a new sweep"
         required: false
         type: string
       dry_run:
@@ -8448,7 +8496,7 @@ on:
         type: boolean
 ${LIFT}
 permissions:
-  actions: write
+  actions: read
   contents: read
   issues: write
   id-token: write
@@ -8962,11 +9010,11 @@ module.exports = { boot };
 // The page (SPEC R5.d): SE's cockpit, moved into flow.html. It shows the person's queues from the GitHub issues of one
 // or more repositories and writes the person's answers back. The markup and the styles are in src/page/index.html.
 // Its parts: the checks (src/template/checks.js, on labels: page-checks.js), the order (order.js), the writes
-// (write.js), the saved cards (store.js) and the dictation (dictate.js). The rest is here, as one closure, as it was.
+// (outbox.js), the saved cards (store.js) and the dictation (dictate.js). The rest is here, as one closure, as it was.
 'use strict';
 const SEChecks = require('./page-checks.js');
 const ORDER = require('./order.js');
-const WRITE = require('./write.js');
+const ACTS = require('../acts.js');
 const VERSIONS = require('../template/versions.js');
 const STORE = require('./store.js');
 const ANSWERS = require('../answers.js');
@@ -8975,6 +9023,9 @@ const OUTBOX = require('./outbox.js');
 const sha256 = require('../sha256.js');
 const SETTINGS = require('../settings.js');
 const { groupView } = require('./group-view.js');
+const { repoList, parseRepos, repoName, REPO_RE } = require('./repo-list.js');
+const SETUP = require('./repo-setup.js');
+const { LABEL_COLOR } = require('../parts.js');
 const { stands } = require('../stands.js');
 const CARD = require('../card.js');
 const VERSION = require('../version.js');
@@ -8982,7 +9033,7 @@ const { LABEL, PACKAGE, PARKED, ITER, WITH_PERSON } = require('./labels.js');
 
 function startCockpit() {
   // ---------- Settings and storage ----------
-  const KEY = { tokens: 'se-flow.tokens', tokenFor: 'se-flow.token-for', token: 'se-flow.token', repos: 'se-flow.repos', oldRepo: 'se-flow.repo', iter: 'se-flow.iter', interval: 'se-flow.interval', workers: 'se-flow.workers', mvps: 'se-flow.mvps', pace: 'se-flow.pace', writes: 'se-flow.writes', outbox: 'se-flow.outbox', typed: 'se-flow.typed' };
+  const KEY = { tokens: 'se-flow.tokens', tokenFor: 'se-flow.token-for', token: 'se-flow.token', repos: 'se-flow.repos', removed: 'se-flow.repos-removed', setup: 'se-flow.setup', oldRepo: 'se-flow.repo', iter: 'se-flow.iter', interval: 'se-flow.interval', workers: 'se-flow.workers', mvps: 'se-flow.mvps', pace: 'se-flow.pace', outbox: 'se-flow.outbox', typed: 'se-flow.typed' };
   // The page keeps its own store. Only the token of SE's cockpit is taken over, once, so it is asked only once.
   const OLD_TOKEN = 'se-cockpit.token';
   // The tokens (PLAN.md "Hosting"): a list the person pastes into, in order, never saying which repository a token is
@@ -9026,16 +9077,18 @@ function startCockpit() {
   const setTokenMap = (m) => store(KEY.tokenFor, Object.keys(m).length ? JSON.stringify(m) : null);
   // The last four characters, the only part of a token the page shows.
   const tail = (t) => '…' + String(t).slice(-4);
-  const REPO_RE = /^[\w.-]+\/[\w.-]+$/;
-  // The repositories, one owner/name per line. An older single setting is still read.
-  function parseRepos(text) {
-    const out = [];
-    for (const line of String(text || '').split(/[\n,]+/)) { const r = line.trim(); if (r && !out.includes(r)) out.push(r); }
-    return out;
+  // The repositories the page shows (SPEC R5.q): one list on this device. A link's #repos=owner/name,owner/name adds to
+  // it, but not one that the person removed. An older single setting is still read.
+  let listed = null;               // for a browser that keeps nothing
+  function repos() { const t = load(KEY.repos); return t == null && listed ? listed : parseRepos(t || load(KEY.oldRepo)).filter((r) => REPO_RE.test(r)); }
+  const sameRepo = (a, b) => a.toLowerCase() === b.toLowerCase();
+  function setRepos(list) {
+    const off = parseRepos(load(KEY.removed)).concat(repos()).filter((r, i, all) => all.indexOf(r) === i && !list.some((x) => sameRepo(x, r)));
+    listed = list;
+    store(KEY.removed, off.join('\n'));
+    store(KEY.repos, list.join('\n'));
+    store(KEY.oldRepo, null);
   }
-  // The repositories the page shows (PLAN.md "Hosting"): those the link names with #repos=owner/name,owner/name, else
-  // the stored list. A link's list is never stored: another link, or none, shows another list.
-  function repos() { return LINK_REPOS || parseRepos(load(KEY.repos) || load(KEY.oldRepo)).filter((r) => REPO_RE.test(r)); }
 
   const DEFAULT_API = 'https://api.github.com';
   // Each repository is asked every 10 s by default; with several, the asks are spread evenly over that time.
@@ -9045,10 +9098,13 @@ function startCockpit() {
                   output: { 'bless': LABEL['done'], 'bless-with-changes': LABEL['done'], 'send-back': LABEL['sent-back'] } };
 
   const hash = new URLSearchParams(location.hash.replace(/^#/, ''));
-  // #repos=: the link's repositories, each checked as owner/name; null without one.
+  // #repos=: what the link names; null without one.
   const LINK_LIST = hash.has('repos') ? parseRepos(hash.get('repos')) : null;
-  const LINK_REPOS = LINK_LIST && LINK_LIST.filter((r) => REPO_RE.test(r));
-  const LINK_BAD = LINK_LIST ? LINK_LIST.filter((r) => !REPO_RE.test(r)) : [];
+  const LINK_BAD = (LINK_LIST || []).filter((r) => !REPO_RE.test(r));
+  {
+    const old = repos(), more = (LINK_LIST || []).filter((r) => REPO_RE.test(r) && !old.concat(parseRepos(load(KEY.removed))).some((x) => sameRepo(x, r)));
+    if (more.length) setRepos(old.concat(more));
+  }
   const linkNote = () => (LINK_BAD.length ? 'The link names ' + LINK_BAD.join(', ') + ', which is no owner/name; it is left out. Fix the link: #repos=owner/name,owner/name.' : '');
   // The view to open: MVP, unless the address names another (#view=groups, #view=queues or #view=plan).
   const START_VIEW = ['mvp', 'groups', 'queues', 'plan'].includes(hash.get('view')) ? hash.get('view') : 'mvp';
@@ -9082,6 +9138,8 @@ function startCockpit() {
   const statusEl = document.body;
   function setConn(state) { if (statusEl.dataset.conn === state) return; statusEl.dataset.conn = state; drawWhere(); }
   let emptyRepos = [];
+  const stillIn = new Map();       // repo -> how many of its cards stand still without the person
+  const standStill = (n) => (n === 1 ? '1 card stands still without you' : n + ' cards stand still without you');
   const banner = $('#banner');
   // Three collapsible queues, each in parts. A part with a heading hides while it is empty. classify() names the part.
   // The head of a queue: its name, its count and one time pill (DEC-U69).
@@ -9140,7 +9198,7 @@ function startCockpit() {
   // (401, 403) is dropped for that repository, and the others are tried. GitHub answers 404 for a private repository
   // a token cannot see, so while searching, a 404 tries the next token too. No token fits: the last refusal, with
   // noToken set. A call outside a repository (/user) takes the first token GitHub lets in. A file of a repository
-  // (/contents/) needs a permission the cockpit's token need not have: it is read with the repository's token (or
+  // (/contents/, or with `once`) needs a permission the cockpit's token need not have: it is read with the repository's token (or
   // the first one) alone, and its refusal never changes which token serves the repository.
   const refused = new Set();       // the tokens GitHub knows no more (401)
   async function gh(path, o = {}) {
@@ -9151,7 +9209,7 @@ function startCockpit() {
     const repo = m ? decodeURIComponent(m[1]) : null;
     const map = tokenMap();
     const known = repo && list.includes(map[repo]) ? map[repo] : null;
-    if (repo && /^\/repos\/[^/]+\/[^/]+\/contents\//.test(path)) return ghWith(path, o, known || list[0] || null);
+    if (repo && (o.once || /^\/repos\/[^/]+\/[^/]+\/contents\//.test(path))) return ghWith(path, o, known || list[0] || null);
     if (known) {
       try { return await ghWith(path, o, known); } catch (e) {
         if (!(e.status === 401 || e.status === 403) || rateLimited(e)) throw e;
@@ -9307,6 +9365,8 @@ function startCockpit() {
 
   // ---------- Reading and polling (D4) ----------
   function merge(repo, list) {
+    // A read that was under way when the person removed the repository.
+    if (!repos().includes(repo)) return;
     const st = rs(repo);
     for (const i of list) {
       if (i.pull_request) continue;
@@ -9315,8 +9375,7 @@ function startCockpit() {
       issues.set(i._key, i);
       // Fresh data after the write ends the local move: GitHub's labels rule from now on, even if an agent has
       // already moved the item on.
-      const o = overrides.get(i._key);
-      if (o && o.done) overrides.delete(i._key);
+      if (overrides.has(i._key) && !outbox.find(i._key)) overrides.delete(i._key);
     }
   }
   const HEAD = (repo) => repoPath(repo) + '/issues?labels=' + encodeURIComponent(PACKAGE) + '&state=all&sort=updated&direction=desc&per_page=1';
@@ -9485,9 +9544,6 @@ function startCockpit() {
     if (Date.now() < pausedUntil) return schedule(pausedUntil - Date.now());
     running = true;
     try {
-      // A label step that still fails stops no read: the page says so after it.
-      const late = await retryLabels().then(() => null, (e) => e);
-      if (late && rateLimited(late)) throw late;
       let changed = false;
       let last = 304;
       // One repository per tick, in turn; the ticks spread the repositories evenly over the poll interval.
@@ -9510,7 +9566,8 @@ function startCockpit() {
       statusEl.dataset.polls = String(polls);
       statusEl.dataset.lastStatus = String(last);
       if (changed || partial) { await fillDetails(false); partial = false; render(); saveSoon(); }
-      if (late) handleError(late); else setLive();
+      setLive();
+      lookAround();
       outbox.pump();
     } catch (e) { partial = true; handleError(e); }
     finally { running = false; }
@@ -9617,6 +9674,7 @@ function startCockpit() {
     const buckets = { waiting: [], working: [], buffer: [] };
     let pending = 0;
     const problems = [], blockedList = [], outside = [], still = [];
+    stillIn.clear();
     const waits = (i) => stateOf(i).some((l) => l === LABEL['wait-input'] || l === LABEL['wait-output']);
     const iters = new Map(list.map((repo) => [repo, currentIter(repo)]));
     // One queue over all repositories, in plan order: the order of the setting, then group and package id.
@@ -9627,7 +9685,7 @@ function startCockpit() {
       const c = classify(i);
       if (!['blocked', 'pending', 'problem'].includes(c.q)) {
         const text = stands(CARD.fromIssue(i, { comments: (ccache.get(i._key) || {}).comments }), (traces.get(i._repo) || {}).values || SETTINGS.defaults());
-        if (text) still.push([i, text]);
+        if (text) { still.push([i, text]); stillIn.set(i._repo, (stillIn.get(i._repo) || 0) + 1); }
       }
       if (c.q === 'done') continue;
       if (c.q === 'blocked') blockedList.push(i);
@@ -9717,6 +9775,8 @@ function startCockpit() {
     // What stands still until the person does something (SPEC R5.p): first on the screen, and gone when there is none.
     $('#needs-list').hidden = !still.length;
     $('#needs-list .count').textContent = String(still.length);
+    $('#sw-needs').hidden = !still.length;
+    $('#sw-needs button').textContent = standStill(still.length);
     $('#needs').replaceChildren(...still.map(([iss, text]) => el('li', { 'data-needs-item': String(iss.number), 'data-key': iss._key }, link(iss), ' ' + iss.title + ': ' + text)));
     $('#problems-list .count').textContent = String(problems.length);
     const pl = $('#problems');
@@ -9736,7 +9796,8 @@ function startCockpit() {
       if (t && t.why) errs.append(el('p', { class: 'repo-error', 'data-trace': repo }, el('b', { text: repo }), ': the cards are not checked against the trace. ' + t.why));
     }
     // A repository without SE packages turns its light yellow (CP1.6); no banner.
-    if (empty.join('\n') !== emptyRepos.join('\n')) { emptyRepos = empty; drawWhere(); }
+    emptyRepos = empty;
+    drawWhere();
     // "Ready": the full read of this start is drawn. While it runs, the queues fill item by item.
     if (!loading && !partial) document.body.dataset.ready = '1';
     drawSwipe();
@@ -9769,25 +9830,54 @@ function startCockpit() {
   function renderSoon() { if (!renderTimer) renderTimer = setTimeout(() => { renderTimer = null; render(); }, 0); }
   // The connection mark: green when GitHub answered with the token, before any queue is read.
   function connected() { if (statusEl.dataset.conn === 'idle') setConn('live'); }
-  // One light per repository and chapter, and no other (CP1.6): grey while asked, green when GitHub answered, red on
-  // an error of that repository or of the whole page, yellow when GitHub asks the page to wait, cannot be reached, or
-  // the repository has no SE packages.
-  function drawWhere() {
-    const list = repos();
-    const w = $('#where');
-    if (!w) return;
-    w.textContent = '';
-    const page = statusEl.dataset.conn;
-    for (const repo of list) {
-      const st = rs(repo);
-      const it = list.length === 1 ? currentIter(repo) : undefined;
-      const empty = !st.error && emptyRepos.includes(repo);
-      const state = st.error || page === 'error' ? 'error' : page === 'paused' || page === 'offline' ? 'warn' : empty ? 'empty' : st.conn || 'checking';
-      const title = st.error ? repo + ': ' + st.error : page === 'paused' ? repo + ': GitHub asked the page to wait.'
-        : page === 'offline' ? repo + ': no connection to GitHub.' : empty ? 'No SE packages in ' + repo + '. Is this the right repository?' : repo;
-      w.append(el('span', { class: 'conn', 'data-repo': repo, 'data-state': state, title, 'aria-label': title },
-        repo + (it === undefined ? '' : it != null ? ' · iteration ' + it : ' · all iterations')));
+  // The light of a repository (SPEC R5.q), one sentence why, and what repairs it. Red: the page cannot read or write it.
+  // Yellow: it works, and something is missing or stands still. Grey: not asked yet. The page has no other light (CP1.6).
+  function repoStatus(repo) {
+    const st = rs(repo), page = statusEl.dataset.conn, trace = traces.get(repo) || {};
+    const yours = { text: 'Your tokens on GitHub', href: SETUP.TOKENS_URL };
+    if (page === 'offline') return { state: 'error', why: 'GitHub does not answer. The page tries again by itself.' };
+    if (st.error) return { state: 'error', why: st.error[0].toUpperCase() + st.error.split(' Remedy:')[0].slice(1), fix: yours };
+    if (st.noWrite) return { state: 'error', why: 'The token may read it, not write. It needs "Issues: Read and write".', fix: yours };
+    if (page === 'error') return { state: 'error', why: refused.size ? 'GitHub refused the token.' : 'GitHub answered with an error.', fix: refused.size ? yours : { text: 'What each message means', run: () => showHelp('', 'problems') } };
+    if (page === 'paused') return { state: 'warn', why: 'GitHub asked the page to wait. It goes on by itself.' };
+    if (st.conn !== 'ok') return { state: 'checking', why: 'The page asks GitHub.' };
+    const lacks = setupOf(repo).missing || [];
+    if (lacks.length) return { state: 'warn', why: 'Its setup lacks ' + lacks.join(', ') + '.', fix: { text: 'Finish the setup', run: () => showAdd(repo) } };
+    if (emptyRepos.includes(repo)) return { state: 'warn', why: 'It has no card of the flow. Is this the right repository?' };
+    if (trace.why) return { state: 'warn', why: 'Its cards are not checked against the trace. ' + trace.why };
+    if (stillIn.get(repo)) return { state: 'warn', why: standStill(stillIn.get(repo)) + '.', fix: { text: 'Show them', run: showNeeds } };
+    return { state: 'ok', why: 'All in place.' };
+  }
+  const where = repoList({ $, el, repos, status: repoStatus, remove: removeRepo, add: () => showAdd(), opened: () => lookAround(true),
+    label: (repo) => { const it = currentIter(repo); return repo + (it != null ? ' · iteration ' + it : ' · all iterations'); } });
+  function drawWhere() { where.draw(); }
+  // What the page saw of the setup of each repository (src/page/repo-setup.js), kept on the device: it looks once a day,
+  // and again when the person opens the list and something is missing.
+  const setupOf = (repo) => loadJson(KEY.setup, {})[repo] || {};
+  const setSetup = (repo, more) => store(KEY.setup, JSON.stringify(Object.assign(loadJson(KEY.setup, {}), { [repo]: Object.assign(setupOf(repo), more) })));
+  async function lookAt(repo) {
+    rs(repo).looked = Date.now();
+    const f = await SETUP.look(async (path) => (await gh(repoPath(repo) + path, { once: !!path })).data);
+    setSetup(repo, { at: Date.now(), missing: SETUP.missing(f) });
+    drawWhere();
+    return f;
+  }
+  function lookAround(opened) {
+    for (const repo of repos()) {
+      const st = rs(repo), had = setupOf(repo), age = Date.now() - (had.at || 0);
+      if (!st.read || st.error || Date.now() - (st.looked || 0) < 60000 || age < (opened && had.missing && had.missing.length ? 60000 : 86400000)) continue;
+      lookAt(repo).catch(() => {}); // no network, or a wait: the next look tells
     }
+  }
+  // Off the list, with its cards; its token stays.
+  function removeRepo(repo) {
+    setRepos(repos().filter((r) => r !== repo));
+    for (const m of [issues, proof, notes, opened]) for (const k of [...m.keys()]) if (k.startsWith(repo + '#')) m.delete(k);
+    for (const m of [repoState, calFiles, traces]) m.delete(repo);
+    computeFlow();
+    calibrate();
+    render();
+    saveSoon();
   }
   function fillInfo(i, d) {
     const p = $('.panel', d);
@@ -9875,6 +9965,14 @@ function startCockpit() {
         el('span', { class: 'pid', text: id || '#' + i.number }),
         el('a', { href: i.html_url, target: '_blank', rel: 'noopener noreferrer', text: '#' + i.number + ' ' + i.title }),
         el('span', { class: 'state', text: word }), fillFlow(el('span', { class: 'flow' }), i));
+      // A dropped card comes back with one tap (SPEC R2.b), and for a moment the tap can be undone.
+      const act = (name, text, f) => {
+        const b = el('button', { type: 'button', 'data-act': name, text });
+        b.addEventListener('click', f);
+        row.append(el('div', { class: 'buttons' }, b));
+      };
+      if (canUndo(i._key) && outbox.find(i._key).act === 'plan') act('undo', 'Undo', () => undo(i._key));
+      else if (word === 'backlog') act('plan', 'Plan it again', () => planAgain(i));
       row.hidden = !show.has(cat);
       if (!row.hidden) shown += 1;
       list.append(row);
@@ -10894,10 +10992,6 @@ function startCockpit() {
     const d = itemEls.get(k);
     if (d) d.open = true;
   }
-  // D9: the comment is the record; labels follow and are retried. All writes go through write(plan): src/page/write.js.
-  const writer = WRITE.makeWriter(gh, { load: () => loadJson(KEY.writes, []), save: (list) => store(KEY.writes, list.length ? JSON.stringify(list) : null) });
-  const write = writer.write;
-  const retryLabels = writer.retry;
   // Park and Unpark (CP1.3): one label, se:parked, so phone and desktop agree. No comment: the agents see no change.
   // The row moves at once; a failed write puts it back with the reason.
   async function parkItem(k, on, msg, buttons) {
@@ -11139,64 +11233,80 @@ function startCockpit() {
       'send-back': () => ({ act: 'send back', opts, from: wait, ov: answered(LABEL['sent-back']) }),
       later: () => ({ act: 'park', opts: {}, from: wait, ov: { remove: [], add: [PARKED] } }),
       drop: () => ({ act: 'backlog', opts: { text: e.text }, from: wait, ov: answered(LABEL['backlog']) }),
+      // Ready has no label of its own, so this only takes one away.
+      plan: () => ({ act: 'plan', opts: {}, from: LABEL['backlog'], ov: { remove: [LABEL['backlog']], add: [] } }),
       unpark: () => ({ act: 'park', opts: { off: true }, from: wait, ov: { remove: [PARKED], add: [] } }),
     }[e.act]();
   }
   function move(e) {
-    overrides.set(e.k, Object.assign({ done: false }, planOf(e).ov));
+    overrides.set(e.k, planOf(e).ov);
     if (e.act === 'bless' || e.act === 'send-back') proof.set(e.k, { ok: true, by: me, via: null, updated: null });
   }
+  // The acts that write a label and no record.
+  const NO_RECORD = ['later', 'unpark', 'plan'];
   let memory = [];
   const earlier = new Set();       // the answers an earlier visit left: no card on screen says why one was not written
   const outbox = OUTBOX.makeOutbox({
     read: () => loadJson(KEY.outbox, memory),
-    write: (l) => { memory = l; store(KEY.outbox, l.length ? JSON.stringify(l) : null); },
+    // An empty list stays stored: with no list there, a tab falls back on its own memory, for a browser that keeps nothing.
+    write: (l) => { memory = l; store(KEY.outbox, JSON.stringify(l)); },
     hold: HOLD_MS, now: () => Date.now(), later: (f, ms) => setTimeout(f, ms), send: (e) => sendAnswer(e),
     changed: () => { if (banner.dataset.kind === 'offline') setBanner(offlineText(), 'offline'); renderSoon(); },
   });
+  // An answer that is thrown away, with its words, so the person can copy them. It stays until the page is loaded again.
+  const CHANGED = 'This card changed somewhere else, your answer was not sent. Reload.';
+  const ACT_WORD = { bless: 'Bless', 'send-back': 'Send back', later: 'Later', drop: 'Drop', plan: 'Plan it again', unpark: 'Unpark' };
+  function sayLost(e) {
+    const lines = Object.keys(Object.assign({}, e.lines, e.notes)).map((id) => id + ': ' + [ACT_WORD[(e.lines || {})[id]], (e.notes || {})[id]].filter(Boolean).join(', '));
+    $('#lost').hidden = false;
+    $('#lost > ul').append(el('li', {}, el('b', { text: e.title }), ' ' + CHANGED, el('pre', { text: [ACT_WORD[e.act], e.text].concat(lines).filter(Boolean).join('\n') })));
+  }
+  $('#lost > button').addEventListener('click', () => location.reload());
+  // What a write told of the token; the steps of the setup say it.
+  function mayWrite(repo, yes) { rs(repo).noWrite = !yes; if (setupOf(repo).wrote !== yes) setSetup(repo, { wrote: yes }); }
+  // One answer. Right before it writes, it reads the card: with another state or text than the answer was given on, nothing
+  // is written, and no label is ever put back. `sent` on the entry: its record stands, and only labels may be left.
   async function sendAnswer(e) {
-    const p = planOf(e), k = e.k;
+    const p = planOf(e), k = e.k, path = repoPath(e.repo) + '/issues/' + e.number;
     if (Date.now() < pausedUntil) return { wait: true };
     // Drawn at once: the view finds the card in the deck again, with its new text beside the old one.
-    const back = (note, more) => { overrides.delete(k); proof.delete(k); if (earlier.has(e.id)) setBanner(e.title + ': ' + note, 'error'); render(); return Object.assign({ ok: false, note }, more); };
-    const rp = repoPath(e.repo);
+    const back = (note, more) => { overrides.delete(k); proof.delete(k); if (earlier.has(e.id) && note !== CHANGED) setBanner(e.title + ': ' + note, 'error'); render(); return Object.assign({ ok: false, note }, more); };
     try {
-      const read = await gh(rp + '/issues/' + e.number, { media: 'application/vnd.github.full+json' });
-      const now = read.data;
-      const st = SEChecks.canon(now.labels.map((l) => l.name)).filter((l) => STATES.includes(l));
-      const to = p.ov.add.find((l) => STATES.includes(l));
-      let comments = null, issue = now;
-      if (e.tried) comments = await commentsOf(Object.assign({}, now, { _key: k, _repo: e.repo }), true);
-      // A try before this one was cut short after its record: only the labels are missing, or not even they.
-      const ours = e.tried ? comments.filter((c) => { const r = ANSWERS.parse(c); return r && !r.bad && r.body_sha256 === sha256(now.body) && r.act.startsWith(e.act) && c.created_at >= e.tried; }).pop() : null;
-      // A newer record from another device wins over it.
-      const over = !!ours && ANSWERS.records(comments).pop().c !== ours, recorded = !!ours && !over;
-      // The act reads the comments as they were before its own record.
-      if (recorded) comments = comments.filter((c) => c !== ours);
-      if (recorded && st.join() === to) return done();
-      if (recorded) issue = Object.assign({}, now, { labels: now.labels.filter((l) => !STATES.includes(SEChecks.canon([l.name])[0])).concat({ name: p.from }) });
-      else if (over || now.state !== 'open' || (e.act !== 'unpark' && sha256(now.body) !== e.sha) || st.join() !== p.from) {
+      const read = await gh(path, { media: 'application/vnd.github.full+json' });
+      const now = read.data, canon = (l) => SEChecks.canon([l.name])[0];
+      const st = now.labels.map(canon).filter((l) => STATES.includes(l)), to = p.ov.add.find((l) => STATES.includes(l));
+      const here = now.state === 'open' && st.includes(p.from) && st.every((l) => l === p.from || (e.sent && l === to));
+      if (!here || (!['unpark', 'plan'].includes(e.act) && sha256(now.body) !== e.sha)) {
         overrides.delete(k);
         merge(e.repo, [now]);
-        const gone = over || now.state !== 'open' || st.join() !== p.from;
-        return back(gone ? 'It had moved on, so nothing was written.' : 'The card changed after you read it. Nothing was written. Read the new text, then answer again.', { gone, fresh: { etag: read.etag, issue: now, repo: e.repo } });
+        if (e.sent) return done();
+        sayLost(e);
+        return back(CHANGED, { gone: !here, fresh: { etag: read.etag, issue: now, repo: e.repo } });
       }
-      // GitHub's own clock: a record from this time on is this answer's.
-      if (!e.tried) outbox.note(e, { tried: now.updated_at });
-      await write({ rp, issue, act: p.act, opts: Object.assign({ comments }, p.opts), retry: e.act !== 'later' && e.act !== 'unpark', recorded });
+      outbox.note(e, { tried: true });
+      const issue = Object.assign({}, now, { labels: now.labels.filter((l) => canon(l) !== to) });
+      for (const s of ACTS.steps(ACTS.cardOf(issue), p.act, Object.assign({ role: 'person' }, p.opts)).steps) {
+        const record = s.path.endsWith('/comments');
+        if (record && e.sent) continue;
+        if (!record) outbox.note(e, { sent: true });
+        await ACTS.perform([s], async (method, to, body) => (await gh(repoPath(e.repo) + '/' + to, { method, body })).data);
+      }
+      mayWrite(e.repo, true);
       return done();
     } catch (x) {
-      handleError(x);
+      if (x.status === 403 && !rateLimited(x)) mayWrite(e.repo, false);
       // No network, a token that has run out, or a wait that GitHub asks for: the answer stays, and goes out later.
-      // The outbox alone holds it then; with any other refusal of a label, the writer alone does (write.js).
-      if (x.status === -1 || x.status === 401 || rateLimited(x)) { writer.forget(rp, e.number); return { wait: true }; }
-      return back(x.recordWritten ? 'Your answer was written, but the label change failed: ' + x.message + '. The page tries again at the next poll.' : 'Not written: ' + x.message + '.');
+      if (x.status === -1 || x.status === 401 || rateLimited(x)) { handleError(x); return { wait: true }; }
+      if (e.sent && !NO_RECORD.includes(e.act)) {
+        setBanner(e.title + ': your answer is written, but the label change failed: ' + x.message + '. The page tries again.', 'error');
+        return { later: true };
+      }
+      handleError(x);
+      return back('Not written: ' + x.message + '.');
     }
     function done() {
-      if (e.act !== 'later' && e.act !== 'unpark') lineState.delete(k);
+      if (!NO_RECORD.includes(e.act)) lineState.delete(k);
       opened.delete(k);
-      const ov = overrides.get(k);
-      if (ov) ov.done = true;
       return { ok: true };
     }
   }
@@ -11210,6 +11320,11 @@ function startCockpit() {
     const la = act === 'later' || act === 'drop' ? { waits: [] } : lineOpts(k, shown, act);
     if (la.waits.length) return Promise.resolve({ ok: false, note: 'Waits for ' + la.waits.join(', ') + '.' });
     return enqueue({ k, repo: shown._repo, number: shown.number, act, text, lines: la.lines, notes: la.notes, tab, sha: sha256(shown.body) }, shown.title);
+  }
+  // A dropped card goes back to ready, and a worker designs it again.
+  async function planAgain(i) {
+    const r = await enqueue({ k: i._key, repo: i._repo, number: i.number, act: 'plan', tab: 'input' }, i.title);
+    if (!r.ok && !r.undone) setBanner(i.title + ': ' + r.note, 'error');
   }
   // Undo, for a wrong tap: only while the answer has not left the device.
   const canUndo = (k) => { const e = outbox.find(k); return !!e && !e.tried && e.act !== 'unpark'; };
@@ -11276,6 +11391,8 @@ function startCockpit() {
   });
 
   // The views: MVP (the one card that matters now), Groups, Queues and Plan.
+  function showNeeds() { showView('queues'); $('#needs-list').open = true; $('#needs-list').scrollIntoView(); }
+  $('#sw-needs button').addEventListener('click', showNeeds);
   function showView(name) {
     view = name;
     for (const x of $('#tabs').children) x.setAttribute('aria-selected', String(x.dataset.tab === name));
@@ -11306,27 +11423,99 @@ function startCockpit() {
   help.querySelector('nav.chapters').addEventListener('click', (ev) => { const b = ev.target.closest('[data-chapter]'); if (b) showChapter(b.dataset.chapter); });
   function showHelp(err, chapter) {
     showChapter(chapter || 'token');
-    $('#help-err').textContent = err || '';
-    $('#help-err').textContent = err || linkNote() || (LINK_REPOS && !LINK_REPOS.length ? 'The link names no repository as owner/name. Fix the link: #repos=owner/name,owner/name.' : '');
+    $('#help-err').textContent = err || linkNote();
     $('#f-repo').value = repos().join('\n');
-    // The link names the repositories: the field shows them and is not stored.
-    $('#f-repo').readOnly = !!LINK_REPOS;
     $('#f-token').value = '';
     if (!help.open) help.showModal();
   }
-  for (const dlg of [help, settings]) dlg.querySelector('[data-action="close"]').addEventListener('click', () => dlg.close());
+  for (const dlg of [help, settings, $('#adding')]) dlg.querySelector('[data-action="close"]').addEventListener('click', () => dlg.close());
   $('#f-save').addEventListener('click', async () => {
     const list = parseRepos($('#f-repo').value);
     const tok = $('#f-token').value.trim();
     const bad = list.filter((r) => !REPO_RE.test(r));
     if (!list.length || bad.length) { $('#help-err').textContent = 'Give each repository as owner/name, one per line' + (bad.length ? ' (not: ' + bad.join(', ') + ')' : '') + '.'; return; }
     if (!tok && !tokens().length) { $('#help-err').textContent = 'Paste the token.'; return; }
-    if (!LINK_REPOS) { store(KEY.repos, list.join('\n')); store(KEY.oldRepo, null); }
-    // Pasted tokens join the list, each once; they never say which repository they are for.
-    if (tok) setTokens(tokens().concat(tok.split(/\s+/).filter((t) => t && !tokens().includes(t))));
+    setRepos(list);
+    addTokens(tok);
     help.close();
     await start();
   });
+  // Pasted tokens join the list, each once; they never say which repository they are for.
+  function addTokens(text) { const more = text.split(/\s+/).filter((t) => t && !tokens().includes(t)); if (more.length) setTokens(tokens().concat(more)); }
+  // One more repository: the page reads it at once, leaves the others as they are, and shows what the flow needs there.
+  let adding = '';                 // the repository whose steps show
+  function showAdd(repo) {
+    adding = '';
+    $('#a-repo').value = repo || ''; $('#a-err').textContent = ''; $('#a-steps').replaceChildren(); $('#a-steps').hidden = true;
+    if (!$('#adding').open) $('#adding').showModal();
+    if (repo) showSteps(repo);
+  }
+  function addRepo() {
+    const typed = repoName($('#a-repo').value), old = repos().find((r) => sameRepo(r, typed)), repo = old || typed;
+    $('#a-err').textContent = repo ? '' : 'Give the repository as owner/name, or the address of its page on GitHub.';
+    if (!repo) return;
+    $('#a-repo').value = repo;
+    if (!old) { setRepos(repos().concat(repo)); readNow(repo); }
+    showSteps(repo);
+  }
+  function readNow(repo) {
+    if (!tokens().length) return;
+    if (!document.body.dataset.ready) { start(); return; }
+    rs(repo).error = null;
+    render();
+    rr = repos().indexOf(repo);    // the next one the poll asks
+    schedule(0);
+  }
+  async function showSteps(repo) {
+    adding = repo;
+    const said = $('#a-said');
+    said.textContent = 'The page looks at ' + repo + '…';
+    try {
+      const f = await lookAt(repo);
+      if (adding !== repo) return;
+      drawSteps(repo, SETUP.steps(repo, f, { token: tail(tokenMap()[repo] || ''), wrote: setupOf(repo).wrote === true, refused: setupOf(repo).wrote === false }));
+      said.textContent = repo + ' is on your list. What the flow needs there, in order:';
+    } catch (e) { if (adding === repo) said.textContent = repo + ' is on your list. GitHub does not answer now (' + e.message + '); look again later.'; }
+  }
+  const DONE = { true: ['✓', 'done'], false: ['○', 'to do'], null: ['?', 'look yourself'] };
+  function drawSteps(repo, list) {
+    const button = (id, text, f) => { const b = el('button', { type: 'button', 'data-act': id, text }); b.addEventListener('click', () => f(b)); return b; };
+    $('#a-steps').hidden = false;
+    $('#a-steps').replaceChildren(...list.map((x) => {
+      const [sign, word] = DONE[x.done];
+      const body = el('div', {}, ...x.says.map((t) => el('p', { text: t })),
+        ...x.links.map((l) => el('a', { href: l.href, target: '_blank', rel: 'noopener noreferrer', text: l.text })));
+      if (x.copy) body.append(el('pre', { text: x.copy }), button('copy', 'Copy the text', async (b) => {
+        try { await navigator.clipboard.writeText(x.copy); b.textContent = 'Copied'; } catch (e) { getSelection().selectAllChildren(b.previousSibling); b.textContent = 'Marked: copy it now'; }
+      }));
+      if (x.act === 'labels') body.append(button('labels', 'Make the labels', async (b) => { b.disabled = true; await makeLabels(repo); }));
+      if (x.act === 'token') {
+        const t = el('input', { type: 'password', autocomplete: 'off', spellcheck: 'false', placeholder: 'github_pat_...', 'aria-label': 'A new token', 'data-token-for': repo });
+        body.append(t, button('token', 'Keep the token', () => { if (!t.value.trim()) return; addTokens(t.value); setSetup(repo, { wrote: undefined }); rs(repo).noWrite = false; readNow(repo); showSteps(repo); }));
+      }
+      const d = el('details', { 'data-step': x.id, 'data-done': String(x.done) }, el('summary', {}, el('span', { class: 'sign', role: 'img', 'aria-label': word, text: sign }), ' ' + x.title, el('span', { class: 'word', text: word })), body);
+      return el('li', {}, d);
+    }));
+    // The first step that is left stands open.
+    const next = $('#a-steps details[data-done="false"]') || $('#a-steps details[data-done="null"]');
+    if (next) next.open = true;
+  }
+  async function makeLabels(repo) {
+    try {
+      const f = await lookAt(repo);
+      for (const l of f.labels || []) {
+        try { await gh(repoPath(repo) + '/labels', { method: 'POST', body: { name: l.name, color: LABEL_COLOR, description: l.description } }); } catch (e) { if (e.status !== 422) throw e; } // it is there by now
+      }
+      mayWrite(repo, true);
+    } catch (e) {
+      if (e.status === 403 && !rateLimited(e)) mayWrite(repo, false);
+      else { $('#a-err').textContent = 'The labels are not all made: ' + e.message + '. Try again.'; return; }
+    }
+    await showSteps(repo);
+  }
+  $('#a-add').addEventListener('click', addRepo);
+  $('#a-again').addEventListener('click', () => { if (adding) showSteps(adding); });
+  $('#a-repo').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); addRepo(); } });
   // A token that has run out: a new one takes its place, and the page goes on with what it holds.
   $('#r-save').addEventListener('click', async () => {
     const tok = $('#r-token').value.trim();
@@ -11343,9 +11532,6 @@ function startCockpit() {
   });
   $('#r-help').addEventListener('click', () => { $('#renew').close(); showHelp('', 'token'); });
   function showSettings() {
-    $('#s-repo').value = repos().join('\n');
-    $('#s-repo').readOnly = !!LINK_REPOS;
-    $('#s-repo-link').hidden = !LINK_REPOS;
     drawTokens();
     $('#s-interval').value = String(Number(load(KEY.interval)) || DEFAULT_POLL_S);
     $('#s-workers').value = String(maxWorkers());
@@ -11377,18 +11563,12 @@ function startCockpit() {
     await start();
   });
   $('#s-save').addEventListener('click', async () => {
-    const list = parseRepos($('#s-repo').value);
-    const bad = list.filter((r) => !REPO_RE.test(r));
-    if (bad.length) { $('#s-err').textContent = 'Give each repository as owner/name, one per line (not: ' + bad.join(', ') + ').'; return; }
-    $('#s-err').textContent = '';
-    const changed = !LINK_REPOS && list.join('\n') !== repos().join('\n');
-    if (!LINK_REPOS) { store(KEY.repos, list.join('\n')); store(KEY.oldRepo, null); }
     store(KEY.iter, $('#s-iter').value);
     store(KEY.interval, String(Math.max(2, Number($('#s-interval').value) || DEFAULT_POLL_S)));
     store(KEY.workers, String(Math.max(1, Math.floor(Number($('#s-workers').value)) || DEFAULT_WORKERS)));
     { const n = Math.floor(Number($('#s-mvps').value)); store(KEY.mvps, $('#s-mvps').value !== '' && n >= 0 ? String(n) : String(DEFAULT_MVPS)); }
     settings.close();
-    if (changed || tokensChanged) { tokensChanged = false; await start(); } else { render(); for (const n of opened.keys()) drawPanel(n); schedule(); }
+    if (tokensChanged) { tokensChanged = false; await start(); } else { render(); for (const n of opened.keys()) drawPanel(n); schedule(); }
   });
   $('#menu').addEventListener('click', (ev) => {
     const b = ev.target.closest('button[data-action]');
@@ -11483,8 +11663,6 @@ function startCockpit() {
     if (linkNote()) setBanner(linkNote(), 'error');
     checkSource();
     try {
-      // An answer the page before this one did not finish. One that still fails is tried again at each poll.
-      if (writer.pending.length) await retryLabels().catch(() => {});
       // From the cache first, if it fits this page version, these repositories and this token.
       const tag = (await sha256Hex(tokens().join('\n'))).slice(0, 12);
       const snap = await loadSnap();
@@ -11494,6 +11672,7 @@ function startCockpit() {
         render();
         await revalidate();
         setLive();
+        lookAround();
         outbox.pump();
         schedule();
         return;
@@ -11503,6 +11682,7 @@ function startCockpit() {
       render();
       saveSoon();
       setLive();
+      lookAround();
       outbox.pump();
     } catch (e) {
       // What has loaded stays on the page, with the error; never an empty page that looks like "nothing to do".
@@ -11514,8 +11694,7 @@ function startCockpit() {
     schedule();
   }
   // Answers of an earlier visit that are not out yet: their cards stand where the answers put them.
-  // An answer both memories hold is the outbox's.
-  for (const e of outbox.list()) { earlier.add(e.id); move(e); writer.forget(repoPath(e.repo), e.number); }
+  for (const e of outbox.list()) { earlier.add(e.id); move(e); }
   start();
 }
 
@@ -12831,16 +13010,15 @@ module.exports = { packageId, natural, planCmp, behind, front, mvpOrder, reviewO
 //
 //   makeOutbox({ read, write, hold, now, later, send, changed })
 //     read() -> [entries], write(entries): the storage; hold: the moment in ms; later(f, ms): a timer
-//     send(entry) -> { ok: true } | { wait: true }: not now, keep it | anything else: the answer is over, and add's
-//     promise gives it
+//     send(entry) -> { ok: true } | { wait: true }: nothing can go out now | { later: true }: this one is not over, and holds
+//     back no other | anything else: the answer is over, and add's promise gives it
 //   add(entry) -> a promise of what became of it; an entry is plain data with `k`, the card's key
-//   note(entry, more): keeps more data with an entry on its way
+//   note(entry, more): keeps more data with an entry on its way; one with `tried` is not taken back any more
 'use strict';
 
 function makeOutbox(o) {
   const waiting = new Map();       // id -> the function that settles add's promise
   let going = null, busy = null, timer = 0;
-  const has = (id) => o.read().some((e) => e.id === id);
   const remove = (id, r) => {
     o.write(o.read().filter((e) => e.id !== id));
     const f = waiting.get(id);
@@ -12863,8 +13041,9 @@ function makeOutbox(o) {
     return going;
   }
   async function run(all) {
+    const kept = new Set();
     for (;;) {
-      const e = o.read()[0];
+      const e = o.read().find((x) => !kept.has(x.id));
       if (!e) return;
       const wait = e.at + (e.act === 'unpark' ? 0 : o.hold) - o.now();
       if (!all && wait > 0) { wake(wait); return; }
@@ -12872,10 +13051,13 @@ function makeOutbox(o) {
       const r = await o.send(e);
       busy = null;
       if (r.wait) return;
-      if (has(e.id) || waiting.has(e.id)) remove(e.id, r);
+      if (r.later) kept.add(e.id); else remove(e.id, r);
     }
   }
-  function note(e, more) { Object.assign(e, more); o.write(o.read().map((x) => (x.id === e.id ? Object.assign({}, x, more) : x))); }
+  function note(e, more) {
+    Object.assign(e, more);
+    o.write(o.read().map((x) => (x.id === e.id ? Object.assign({}, x, more) : x)));
+  }
   const find = (k) => o.read().filter((e) => e.k === k).pop() || null;
   // Takes an answer back before it went out; false when it is out, or on its way.
   function cancel(k) {
@@ -12974,6 +13156,161 @@ function speaks(c) {
 module.exports = { speaks, partOf, words };
 
 },
+"./page/repo-list.js": function (module, exports, require) {
+// The repositories at the top of the page (SPEC R5.q), as one drop-down. Closed: how many there are, and a light. Open:
+// a row for each with its light, one sentence that says why it is not green, what repairs it, and Remove.
+// The list itself and what a light means come from the cockpit; this file draws them.
+'use strict';
+
+const REPO_RE = /^[\w.-]+\/[\w.-]+$/;
+// The colour is never alone: each light has a shape and a word of its own.
+const LIGHT = { ok: ['●', 'green'], warn: ['▲', 'yellow'], error: ['■', 'red'], checking: ['○', 'not asked yet'] };
+
+// One owner/name for each line or comma, each once.
+function parseRepos(text) {
+  const out = [];
+  for (const line of String(text || '').split(/[\n,]+/)) { const r = line.trim(); if (r && !out.includes(r)) out.push(r); }
+  return out;
+}
+// What a person types or pastes: owner/name, or an address on GitHub. '' when it is neither.
+function repoName(text) {
+  const m = /^(?:(?:https?:\/\/)?(?:www\.)?github\.com\/)?([\w.-]+\/[\w.-]+?)(?:\.git)?(?:[/?#].*)?$/.exec(String(text || '').trim());
+  return m && REPO_RE.test(m[1]) ? m[1] : '';
+}
+
+// p: { $, el, repos(), status(repo) -> { state, why, fix: { text, href } or { text, run } }, label(repo), remove(repo), add(), opened() }
+function repoList(p) {
+  const { $, el } = p;
+  const box = $('#where'), rows = $('#where .conns'), head = box.querySelector('summary');
+  let drawn = '';
+  const button = (attrs, f) => { const b = el('button', Object.assign({ type: 'button' }, attrs)); b.addEventListener('click', f); return b; };
+  function draw() {
+    const all = p.repos().map((repo) => Object.assign({ repo, label: p.label(repo) }, p.status(repo)));
+    // Drawn again only on a change: a button under the finger stays.
+    const now = JSON.stringify(all);
+    if (now === drawn) return;
+    drawn = now;
+    const count = (s) => all.filter((x) => x.state === s).length;
+    const states = Object.keys(LIGHT).filter(count);
+    const loud = states.length > 1 ? states.filter((s) => s !== 'ok') : states;
+    const n = (one, many) => all.length + ' ' + (all.length === 1 ? one : many);
+    head.replaceChildren(n('repo', 'repos'), ...loud.map((s) => el('span', { class: 'light', 'data-dot': s, text: LIGHT[s][0] + (s === 'ok' ? '' : ' ' + count(s)) })));
+    head.setAttribute('aria-label', n('repository', 'repositories') + (states.length ? ': ' + states.map((s) => count(s) + ' ' + LIGHT[s][1]).join(', ') : ''));
+    rows.replaceChildren(...all.map(({ repo, label, state, why, fix }) => el('li', { class: 'conn', 'data-repo': repo, 'data-state': state },
+      el('span', { class: 'light', 'data-dot': state, role: 'img', 'aria-label': LIGHT[state][1], text: LIGHT[state][0] }),
+      el('div', {}, el('b', { text: label }), el('span', { class: 'why', text: why }),
+        !fix ? null : fix.href ? el('a', { href: fix.href, target: '_blank', rel: 'noopener noreferrer', text: fix.text })
+          : button({ 'data-act': 'fix', text: fix.text }, () => { box.open = false; fix.run(); })),
+      button({ 'data-remove': repo, 'aria-label': 'Remove ' + repo + ' from the list', text: 'Remove' }, () => {
+        p.remove(repo);
+        say(repo + ' is off the list. Its token stays, so adding it again needs none.');
+      }))));
+  }
+  const say = (text) => { $('#where .said').textContent = text; };
+  $('#where [data-act="add"]').addEventListener('click', () => { box.open = false; p.add(); });
+  box.addEventListener('toggle', () => { if (box.open) p.opened(); else say(''); });
+  document.addEventListener('click', (ev) => { if (box.open && !ev.composedPath().includes(box)) box.open = false; });
+  return { draw };
+}
+
+module.exports = { repoList, parseRepos, repoName, REPO_RE };
+
+},
+"./page/repo-setup.js": function (module, exports, require) {
+// What a repository needs before the flow runs in it (SPEC R5.r): the page looks at what a token may see on GitHub, and
+// names the steps in their order, each with its link. What the project needs itself stands in src/parts.js, as for
+// `setup`. Pure: look() gets the function that asks GitHub; the cockpit draws the steps.
+'use strict';
+const parts = require('../parts.js');
+const { FILE } = require('../manifest.js');
+
+const FILES = Object.values(parts.WORKFLOWS).map((w) => w.file);
+const TOKENS_URL = 'https://github.com/settings/personal-access-tokens';
+
+// ask(path below the repository) -> data, or an error with `status`. A list is null where the token may not see it.
+async function look(ask) {
+  const list = async (path) => { try { return await ask(path); } catch (e) { if (e.status === 404) return []; if (e.status === 403) return null; throw e; } };
+  // Page by page: a project may have more than a hundred labels.
+  const all = async (path, n = 1) => { const l = await list(path + (n > 1 ? '&page=' + n : '')); return l && l.length === 100 ? l.concat(await all(path, n + 1) || []) : l; };
+  let repo;
+  try { repo = await ask(''); } catch (e) { if (![401, 403, 404].includes(e.status)) throw e; return { found: false }; }
+  const [flows, tool, labels, rules] = await Promise.all([list('/contents/.github/workflows'), list('/contents/' + FILE.split('/')[0]),
+    all('/labels?per_page=100'), list('/rules/branches/' + encodeURIComponent(repo.default_branch))]);
+  const names = (l) => l && l.map((x) => String(x.name).toLowerCase());
+  const have = names(labels);
+  return {
+    found: true, hidden: !!repo.private, issues: repo.has_issues !== false, base: repo.default_branch,
+    files: flows && FILES.filter((f) => !names(flows).includes(f)),
+    tool: tool && names(tool).includes(FILE.split('/')[1]),
+    labels: have && parts.labelsOf().filter((l) => !have.includes(l.name.toLowerCase())),
+    rules: rules && rules.map((r) => r.type),
+  };
+}
+
+// What is not there, in words, for the light of the repository.
+function missing(f) {
+  if (!f.found) return [];
+  const labels = (f.labels || []).length;
+  return [!f.issues && 'the issues, which are off', !f.files && 'a right of the token to read its files',
+    f.files && f.files.length && f.files.length + ' of ' + FILES.length + ' workflows', f.tool === false && 'the file ' + FILE,
+    labels && labels + (labels === 1 ? ' label' : ' labels')].filter(Boolean);
+}
+
+// GitHub's page for a new token, filled in (docs.github.com, "Pre-filling fine-grained personal access token details").
+// The choice of the repository has no parameter: the person makes it there.
+function tokenUrl(repo, hidden) {
+  const q = new URLSearchParams({ name: ('se-flow ' + repo.split('/')[1]).slice(0, 40), description: 'The cockpit of se-flow: it reads the cards and writes the answers.', target_name: repo.split('/')[0], expires_in: '90', issues: 'write' });
+  if (hidden) q.set('contents', 'read');
+  return TOKENS_URL + '/new?' + q;
+}
+
+const forAgent = (repo) => `Set up se-flow in the repository ${repo}, in one pull request.
+1. Take the tool, outside the project: curl -fsSL -o /tmp/flow.html ${parts.DEV_URL}
+2. In a checkout of ${repo}, run: node /tmp/flow.html setup --write --repo ${repo}
+   It writes the workflows ${FILES.join(', ')}, the tool at ${FILE}, and the files of the sessions: .mcp.json, .claude/agents, the rules in .claude/settings.json, and a draft of my work model. Name the rules in the pull request.
+3. Run setup again without --write. Do each step it still names that a file of the project settles.
+4. Open the pull request. Tell me what is left that only I can do: secrets and settings of the repository, and the work model, which I read and correct myself.
+Never ask me for a secret, and write none into a file.`;
+
+// The steps: { id, title, done: true | false | null (the page cannot see it), says: [text], links: [{ text, href }],
+// copy: a text to copy, act: what the page can do itself }. know.token: the tail of the token that serves the repository;
+// know.wrote: the page has written there; know.refused: a write was refused.
+function steps(repo, f, know = {}) {
+  const at = 'https://github.com/' + repo, on = f.found;
+  const open = (l) => (!on || !l ? null : l.length === 0);
+  const right = '"Issues: Read and write"' + (on && !f.hidden ? '' : ', and "Contents: Read-only" for a private repository');
+  const reached = on && !know.refused && (f.hidden || know.wrote);
+  const rule = open(f.rules && ['pull_request', 'required_status_checks'].filter((t) => !f.rules.includes(t)));
+  return [
+    { id: 'name', title: 'The repository', done: on && f.issues,
+      says: [!on ? 'GitHub shows no ' + repo + '. The name is wrong, or it is private and no token reaches it yet.' : f.issues ? 'It is there, and it is ' + (f.hidden ? 'private.' : 'public.') : 'Its issues are off, and a card is an issue. Tick "Issues" under Features.'],
+      links: on && !f.issues ? [{ text: 'Settings of ' + repo, href: at + '/settings' }] : on ? [] : [{ text: 'Look at it on GitHub', href: at }] },
+    { id: 'token', title: 'A GitHub token', done: !on || know.refused ? false : reached ? true : null,
+      says: reached ? ['Your token ' + (know.token || '') + ' reaches it. You need no new one.'] : [
+        !on ? 'No token you gave reaches it.' : know.refused ? 'Your token may read it, not write.' : 'It is public, so each token can read it. Whether yours may write there, the page learns when it writes: with the labels below, or with your first answer.',
+        'If you have a token for ' + repo.split('/')[0] + ', open it on GitHub, choose Edit, and add the repository to it. The token stays the same, so you paste nothing.',
+        'Else make a new one. Its page opens filled in. Choose "Only select repositories" and ' + repo + '; the rights are ' + right + '. Then paste it here.'],
+      links: reached ? [] : [{ text: 'Your tokens', href: TOKENS_URL }, { text: 'A new token, filled in', href: tokenUrl(repo, on ? f.hidden : true) }], act: reached ? null : 'token' },
+    { id: 'files', title: 'The files of the flow', done: !on || !f.files || f.tool === null ? null : !f.files.length && f.tool,
+      says: [on && f.files && (f.files.length || !f.tool) ? 'Missing: ' + f.files.concat(f.tool ? [] : FILE).join(', ') + '.' : on && f.files ? 'The ' + FILES.length + ' workflows and ' + FILE + ' are there.' : 'The page cannot see them' + (on ? ': the token may not read the files.' : '.'),
+        'An agent does this step. Copy the text and give it to a session with this repository.'],
+      links: [{ text: 'Its workflows', href: at + '/actions' }], copy: forAgent(repo) },
+    { id: 'labels', title: 'The labels', done: open(f.labels), act: on && f.labels && f.labels.length ? 'labels' : null,
+      says: [on && f.labels ? (f.labels.length ? 'Missing: ' + f.labels.map((l) => l.name).join(', ') + '. The page makes them for you.' : 'All ' + parts.labelsOf().length + ' are there.') : 'The page cannot see them yet.'],
+      links: [{ text: 'Its labels', href: at + '/labels' }] },
+    { id: 'actions', title: 'What its workflows may do', done: null, says: [parts.PULLS], links: [{ text: 'Actions settings', href: at + '/settings/actions' }] },
+    { id: 'secret', title: 'The Claude sign-in', done: null,
+      says: [parts.CREDITS, 'Then make an API key in the Console, and paste it on the page below as the secret ' + parts.SECRET + '. Never paste it here. Without it every run is a dry run.'],
+      links: [{ text: 'Add the secret ' + parts.SECRET, href: at + '/settings/secrets/actions/new' }, { text: 'Keys in the Console', href: 'https://console.anthropic.com/settings/keys' }] },
+    { id: 'rule', title: 'A rule for ' + (f.base || 'the base branch'), done: rule,
+      says: [rule === null ? 'The page cannot see it.' : rule ? 'A rule asks for a pull request and for checks.' : 'No rule asks for both a pull request and checks. You can leave this out.', 'It is about the workflow that runs your checks. ' + parts.rule(f.base || 'the base branch')],
+      links: [{ text: 'Its rules', href: at + '/settings/rules' }] },
+  ];
+}
+
+module.exports = { look, missing, steps, tokenUrl, TOKENS_URL };
+
+},
 "./page/store.js": function (module, exports, require) {
 // The page's own store (SE cockpit CP1.17): one IndexedDB database with one object store, "state". The page keeps its
 // last read there, each card whole, so a start draws at once and asks GitHub only with ETags (SPEC R5.d).
@@ -13006,114 +13343,46 @@ function open(name) {
 module.exports = { open };
 
 },
-"./page/write.js": function (module, exports, require) {
-// The page's writes: one function, write(plan). What to write for an act comes from src/acts.js (card A3), the same
-// list node writes; this function carries it out with the page's own requests. The comment is the record and is
-// written once; the label steps follow (SE cockpit D9).
-//
-// plan: { rp: '/repos/owner/name', issue: the issue as GitHub sent it, act: an act of src/acts.js ('bless',
-//         'send back', 'park'), opts: the act's options, retry: true, recorded: its comment is written already }
-// With retry, label steps that fail stay queued, each card on its own, and retry() runs them again at the next poll. A new
-// answer on a card takes the place of the queued one; the same answer again only runs it again. A failure after the
-// comment throws an Error with recordWritten: true. `keep` { load(), save(list) } holds the queue outside the page: a phone
-// may end the page between two steps, and the page that opens next goes on, on a card that is as it was. A refusal of acts.steps throws before anything is written.
+"./parts.js": function (module, exports, require) {
+// What a project needs for se-flow (SPEC R9.d), held once: `setup` writes and checks it in a checkout
+// (src/node/runner/setup.js), and the page checks what it can see on GitHub and says the rest (src/page/repo-setup.js).
+// Shared: runs in node and in the browser.
 'use strict';
-const ACTS = require('../acts.js');
-const ANSWERS = require('../answers.js');
-const def = require('../definition.js');
-const { labelsOf } = require('../card.js');
-const sha256 = require('../sha256.js');
+const def = require('./definition.js');
 
-const STATE_LABELS = def.states.flatMap((s) => s.labels);
+// se-flow's dev file (PLAN.md "Hosting").
+const DEV_URL = 'https://mb-89.github.io/se-flow/dev/';
 
-const isRecord = (s) => !!s && s.method === 'POST' && /(^|\/)comments$/.test(s.path);
+const WORKFLOWS = {
+  runner: { file: 'flow-runner.yml', name: 'flow-runner' },
+  sweep: { file: 'flow-sweep.yml', name: 'flow-sweep' },
+  gate: { file: 'flow-gate.yml', name: 'flow-gate' },
+  merge: { file: 'flow-merge.yml', name: 'flow-merge' },
+};
 
-function makeWriter(gh, keep = { load: () => [], save: () => {} }) {
-  // { rp, n, steps: those not done yet, record: its comment, adds: the labels it sets, from: the label of the state it
-  // answers, sha: of the text it answers, late: a try before this one failed, or an earlier page left it; error }
-  const pending = keep.load().map((x) => ({ ...x, late: true }));
-  const save = () => keep.save(pending.map(({ rp, n, steps, record, adds, from, sha }) => ({ rp, n, steps, record, adds, from, sha })));
-  const same = (a, b) => String(a || '').replace(/\r\n/g, '\n').trim() === String(b || '').replace(/\r\n/g, '\n').trim();
-  // The newest record on a card, read from the last page of its comments back.
-  async function lastRecord(x, count) {
-    for (let p = Math.max(1, Math.ceil(count / 100)); p > 0; p--) {
-      const r = ANSWERS.records((await gh(x.rp + '/issues/' + x.n + '/comments?per_page=100&page=' + p, { method: 'GET' })).data).pop();
-      if (r) return r.c.body;
-    }
-    return '';
-  }
-  // Whether the card is still where the answer left it, with the same text, and no newer record stands on it: another
-  // device may have answered since.
-  async function stands(x) {
-    const i = (await gh(x.rp + '/issues/' + x.n, { method: 'GET' })).data;
-    const at = labelsOf(i).filter((l) => STATE_LABELS.includes(l));
-    return i.state === 'open' && at.includes(x.from) && at.every((l) => l === x.from || x.adds.includes(l)) && sha256(i.body || '') === x.sha
-      && (!x.record || same(await lastRecord(x, i.comments), x.record));
-  }
-  // acts' request: a path below repos/<owner>/<name>/, through the page's gh().
-  const requestFor = (rp) => async (method, path, body) => (await gh(rp + '/' + path, { method, body })).data;
-  // One run at a time: a poll may ask while an answer is still written, and two runs would skip each other's steps.
-  let running = null;
-  function retry() {
-    if (!running) running = run().finally(() => { running = null; });
-    return running;
-  }
-  // Every entry gets its try; the first failure is the run's.
-  async function run() {
-    let failed = null;
-    for (const x of pending.slice()) {
-      try {
-        if (x.late && !(await stands(x))) { drop(x); continue; }
-        x.late = false;
-        while (x.steps.length && pending.includes(x)) {
-          await ACTS.perform([x.steps[0]], requestFor(x.rp));
-          x.steps.shift();
-          save();
-        }
-        drop(x);
-      } catch (e) { x.error = e; x.late = true; failed = failed || e; }
-    }
-    if (failed) throw failed;
-  }
-  const drop = (x) => { if (pending.includes(x)) { pending.splice(pending.indexOf(x), 1); save(); } };
-  // Leaves an answer to another part of the page (the outbox): this one tries it no more.
-  const forget = (rp, n) => { for (const x of pending.filter((y) => y.rp === rp && y.n === n)) drop(x); };
-  // Runs the queue until x is done or has failed.
-  async function finish(x) {
-    x.error = null;
-    while (pending.includes(x)) { await retry().catch(() => {}); if (x.error) throw x.error; }
-  }
-  async function write(plan) {
-    const r = ACTS.steps(ACTS.cardOf(plan.issue), plan.act, Object.assign({ role: 'person' }, plan.opts));
-    const record = isRecord(r.steps[0]) ? r.steps[0].body.body : '';
-    let rest = record ? r.steps.slice(1) : r.steps;
-    const n = plan.issue.number;
-    const old = pending.find((x) => x.rp === plan.rp && x.n === n);
-    const again = !!old && !!record && old.record === record;
-    if (record && !again && !plan.recorded) await ACTS.perform([r.steps[0]], requestFor(plan.rp));
-    try {
-      const adds = rest.flatMap((s) => (s.body && s.body.labels) || []);
-      if (old && !again) {
-        drop(old);
-        if (running) await running.catch(() => {});
-        rest = old.adds.filter((l) => !adds.includes(l)).map((l) => ACTS.unlabel(n, l)).concat(rest);
-      }
-      if (plan.retry === false) await ACTS.perform(rest, requestFor(plan.rp));
-      else {
-        const x = again ? old : { rp: plan.rp, n, steps: rest.slice(), record, adds, from: ACTS.labelOf(r.from), sha: sha256(plan.issue.body || '') };
-        if (!again) { pending.push(x); save(); }
-        await finish(x);
-      }
-    } catch (e) {
-      if (record) e.recordWritten = true;
-      throw e;
-    }
-    return r;
-  }
-  return { write, retry, forget, pending };
+// The labels of the flow, from flow.json (card A2): each state's labels, each mark's label, and the card, milestone,
+// claim and suspect labels of its github section.
+function labelsOf(d = def) {
+  const out = new Map();
+  const add = (name, description) => { if (name && !out.has(name)) out.set(name, { name, description }); };
+  for (const s of d.states || []) for (const l of s.labels || []) add(l, `state: ${s.label || s.id}`);
+  for (const [id, m] of Object.entries(d.marks || {})) add(m.label, `mark: ${id}`);
+  const g = d.github || {};
+  add(g.card, 'a card of the flow');
+  add(g.milestone, 'a milestone of the flow');
+  add(g.claim, 'claimed by the runner');
+  add(g.suspect, 'of an earlier version: it asks nothing now');
+  return [...out.values()];
 }
+const LABEL_COLOR = 'ededed';
 
-module.exports = { makeWriter };
+// The repository secret with the key of the Claude sign-in.
+const SECRET = 'ANTHROPIC_API_KEY';
+const CREDITS = 'In claude.ai, open Settings, Billing, "API credits", and link the plan to a Console organization.';
+const PULLS = 'In the repository, open Settings, Actions, General. Under "Workflow permissions", tick "Allow GitHub Actions to create and approve pull requests". Without it a build is handed in without its pull request.';
+const rule = (base) => `A rule of ${base} (Settings, Rules) may ask for a pull request, for the jobs of that workflow as required checks, and for branches that are up to date: the tool meets these three, and needs no place in the list of who may pass the rule by. It cannot meet a required approval, or a check of another workflow: then each blessed card waits for you, and says so.`;
+
+module.exports = { DEV_URL, WORKFLOWS, labelsOf, LABEL_COLOR, SECRET, CREDITS, PULLS, rule };
 
 },
 "./plan.js": function (module, exports, require) {
