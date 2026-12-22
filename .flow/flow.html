@@ -635,7 +635,7 @@ details.item .title, details.item .tag { overflow-wrap: anywhere; }
   #menu .menu-body { min-width: 0; width: min(300px, calc(100vw - 24px)); }
 }
 </style>
-<meta name="flow-built" content="2026-12-22T14:40:06Z">
+<meta name="flow-built" content="2026-12-22T15:08:11Z">
 <script type="application/json" id="flow-manifest">{"name":"se-flow","version":"0.1.0","loader":1,"serve":{"run":["node","\u003cfile>","serve"],"protocol":"json-lines","request":{"id":"any","cmd":"string","args":["string"],"stdin":"string, optional"},"answer":{"id":"the request's","ok":"boolean","exit":"number","answer":"the --json answer","text":"the text answer","error":"the refusal"}},"commands":[{"name":"how","usage":"how \u003crole>","who":"everyone","says":"The role's steps, from this definition: what the dispatcher, the integrator, a worker or the person does.","json":true},{"name":"template","usage":"template \u003ckind>","who":"person, agent","says":"The template to fill, before any writing.","json":true},{"name":"new","usage":"new \u003ckind> \u003cfile>","who":"person, agent","says":"Checks it like the page form; refused with every missing field at once.","json":true},{"name":"pull","usage":"pull --as \u003crole>","who":"person, agent, runner","says":"The next card for that role and the chapters to deliver, or why there is none. For a review: its questions to the person first, then the choices the worker made.","json":true},{"name":"waiting","usage":"waiting","who":"person, dispatcher, integrator","says":"What waits for the person, most valuable first: each card's questions, then the choices the worker made. It only lists; the answers are the person's.","json":true},{"name":"claim","usage":"claim \u003ccard>","who":"agent","says":"A worker session claims its card once it runs: the act pull, as the runner's claim makes it. One that loses its claim ends.","json":true},{"name":"release","usage":"release \u003ccard>","who":"agent, integrator, person","says":"Ends a claim the tool cannot judge: your own when you stop, or with --owner that of a session you know has ended. A claim of a run that lives stays.","json":true},{"name":"end-dead-claims","usage":"end-dead-claims","who":"integrator, person","says":"One look at the claims: ends those of runs that GitHub says have ended, so their cards go back to the queue, and names those it cannot judge, such as a session's.","json":true},{"name":"round","usage":"round","who":"integrator","says":"One round of the integrator: ends the claims of runs and sessions that have ended, starts the merge of blessed outputs, decides for each ready card between a run, the batch and a session, starts the runs, and answers with what only a session can do: the workers to start, the sessions to look at, and what to tell the person.","json":true},{"name":"propose","usage":"propose","who":"integrator","says":"What to start now: for each card a worker may pull, a session (it may need a person), the batch (a design that is not urgent) or either box, and the starts that follow. Above review_ceiling it holds the new designs back, says so in review.why, and names what to do instead; --lift leaves the mark out for one run, when the person asks for it.","json":true},{"name":"start","usage":"start","who":"integrator","says":"Start the runner for one card with an ask, and watch it until it runs or start_check_min passes: started, or why not.","json":true},{"name":"watch","usage":"watch","who":"integrator","says":"The state of a run of the runner, by its id or its ask: queued, starting, started, or how it ended (claim-lost, api-closed, sign-in-refused, budget-out, released, stopped, no-sign-in, done).","json":true},{"name":"push","usage":"push \u003ccard> \u003cfile>","who":"person, agent, runner","says":"Checks the chapters of the target state; refused with every gap, and with every point of a refused hand-in or of the card before that is gone without an answer. A refused push leaves its points on the card.","json":true},{"name":"bless","usage":"bless \u003ccard>","who":"person","says":"Blesses what waits for the person; with --text, with changes. The comment is the record.","json":true},{"name":"send-back","usage":"send-back \u003ccard>","who":"person","says":"Sends back what waits for the person, with --text and the reason.","json":true},{"name":"park","usage":"park \u003ccard>","who":"person","says":"Parks a card that waits for the person, or unparks it with --off.","json":true},{"name":"urgent","usage":"urgent \u003ccard>","who":"person","says":"Marks a card urgent, or takes the mark off with --off.","json":true},{"name":"gate","usage":"gate --event \u003cfile>","who":"tool","says":"The gate on writes from outside: undoes a card write that fails its template, and says why.","json":false},{"name":"moves","usage":"moves \u003ccard>","who":"everyone","says":"Where the card stands, the moves open from there, and who may make each.","json":true},{"name":"why","usage":"why \u003ccard>","who":"everyone","says":"Which filter or key keeps the card from being pulled now.","json":true},{"name":"settings","usage":"settings","who":"everyone","says":"The settings and where each value comes from: the default or the project's own section.","json":true},{"name":"check","usage":"check \u003cfile>","who":"person, agent, runner","says":"The page's own checks on a card, before anyone writes it; every problem at once.","json":true},{"name":"flow","usage":"flow","who":"everyone","says":"This definition, as JSON.","json":true},{"name":"run","usage":"run","who":"runner","says":"One run of the runner for one card (--card): the claim, the sign-in, the agent's acknowledgement, the work, the hand-in. --dry-run says whether it would take the card and writes nothing. --stage watchdog ends the claims whose owner has ended, and names the ones it cannot judge.","json":true},{"name":"sweep","usage":"sweep","who":"runner","says":"The cards that are not urgent, in one batch at half the price; each answer is checked, and pushed as soon as it passes. --resume goes on with a sweep that ended before its cards did.","json":true},{"name":"setup","usage":"setup","who":"person","says":"Walks you through putting the runner into a project: the workflows, the labels, the Claude sign-in, the switch. --write writes what it names; --sign-in yes or no says whether the project has a Claude sign-in, where setup cannot read it.","json":true},{"name":"platform","usage":"platform","who":"everyone","says":"Looks at each assumption about Claude Code, the Claude API and GitHub: holds, broken or not probed, with what to do. No session, no model call. It ends with an error when one is broken; --strict also when a probe could not run.","json":true},{"name":"manifest","usage":"manifest","who":"tool","says":"The file's manifest, as the loader contract asks: its name, version, commands and the serve protocol.","json":true},{"name":"serve","usage":"serve","who":"tool","says":"Answers requests as JSON lines on standard input and output, one request per line, with the same answers as --json. A project's loader runs it.","json":false},{"name":"mcp","usage":"mcp","who":"tool","says":"The tool as an MCP server on standard input and output: a project's .mcp.json names it, and its agents call the commands as tools. The person's acts are no tools there.","json":false}]}</script>
 <script>document.addEventListener('DOMContentLoaded',function(){var s='*'+'/';var c=[].slice.call(document.childNodes).reverse().filter(function(n){return n.nodeType===8&&n.data.indexOf(s)===0;})[0];if(c)(new Function(c.data.slice(2)))();});</script>
 </head>
@@ -1105,6 +1105,7 @@ const kept = require('./template/kept.js');
 const claimOwner = require('./owner.js');
 const answers = require('./answers.js');
 const merge = require('./merge.js');
+const blockers = require('./blockers.js');
 const sha256 = require('./sha256.js');
 
 // ---------- the card and its labels: card A2 ----------
@@ -1178,8 +1179,11 @@ const unsay = (id) => ({ method: 'DELETE', path: `issues/comments/${id}`, ok404:
 // How long a claim's label may come after its comment.
 const SETTLE = 120000;
 // The issues a field names, here or in another repository (src/ref.js), as their paths; a text that names none is refused.
-const issuesOf = (v) => list(v == null ? [] : v).flatMap((x) => String(x).split(/[\s,]+/)).filter(Boolean).map((x) => R.ref(x))
-  .map((r) => `${R.repoOf(r) ? `/repos/${R.repoOf(r)}/` : ''}issues/${R.numberOf(r)}`);
+const pathOf = (r) => `${R.repoOf(r) ? `/repos/${R.repoOf(r)}/` : ''}issues/${R.numberOf(r)}`;
+const issuesOf = (v) => list(v == null ? [] : v).flatMap((x) => String(x).split(/[\s,]+/)).filter(Boolean).map((x) => pathOf(R.ref(x)));
+
+// What `new` refuses beside the gaps of the template: what the front matter names and nothing would act on.
+const newGaps = (body) => template.strays(body).concat(blockers.named(body).loose.map((x) => `front matter blocked_by: "${x}" names no issue; expected a number, #n or owner/name#n; remedy: name the issue, or leave blocked_by empty`));
 
 // What the check of a hand-in finds: the gaps of the target state, and what it dropped (src/template/kept.js). opts:
 // { comments, earlier }. The sweep asks the same before it pushes.
@@ -1189,10 +1193,13 @@ const handInGaps = (card, body, to, opts) => named(card, body).concat(template.g
 // runner and the sweep write the Versions row themselves, after handInGaps.
 const refusals = (card, body, to, opts) => handInGaps(card, body, to, opts).concat(body === card.body ? [] : versions.check(card.body, body));
 
-// What a hand-in may not change: the card's id, for it names the card's branch, and its template, for it names the checks.
+// What a hand-in may not change: the card's id, for it names the card's branch, its template, for it names the checks, and its
+// blockers, for the links on GitHub are made with the card, and a push makes none.
 function named(card, body) {
   const pairs = [['id', idOf(card), idOf({ ...card, body })], ['template', template.kindOf(card.body), template.kindOf(body)]];
-  return pairs.filter(([, was, now]) => was && now && was !== now).map(([key, was, now]) => `front matter ${key} was "${was}" and is "${now}": a hand-in keeps it; remedy: write "${key}: ${was}"`);
+  const [was, now] = [card.body, body].map((b) => { const x = blockers.named(b, card.repo); return [...x.refs, ...x.loose].sort().map((r) => (r.includes('#') ? R.short(r, card.repo) : r)).join(', '); });
+  return pairs.filter(([, a, b]) => a && b && a !== b).map(([key, a, b]) => `front matter ${key} was "${a}" and is "${b}": a hand-in keeps it; remedy: write "${key}: ${a}"`)
+    .concat(was === now || !B.front(card.body).has ? [] : [`front matter blocked_by was "${was}" and is "${now}": a hand-in keeps it; remedy: write "blocked_by: ${was}", and name a blocker that it lacks in an open point`]);
 }
 
 function mustHaveNoGaps(gaps, state) {
@@ -1225,17 +1232,17 @@ const ACTS = {
     const kind = template.kindOf(o.body) || o.kind;
     const plan = issuesOf(o.plan)[0];
     const t = transition(null, 'create', o.role, plan ? 'ready' : 'backlog');
-    mustHaveNoGaps(template.gaps(o.body, t.to, { kind }), t.to);
+    mustHaveNoGaps(template.gaps(o.body, t.to, { kind }).concat(newGaps(o.body)), t.to);
     const title = o.title || (B.lines(o.body).find((l) => l.level === 1) || {}).name || '';
     if (!title.trim()) throw refuse('the card has no title', 'a line "# <id> <title>" after the front matter', 'write the title line, or give --title');
-    // A milestone depends on the cards it names; a planned card is one a milestone depends on. What the card names is
-    // read first: a name that leads nowhere writes no card.
-    const blockers = kind === 'milestone' ? issuesOf(B.front(o.body).fields.blocked_by) : [];
-    const steps = [...blockers, ...(plan ? [plan] : [])].map((path, i) => ({ method: 'GET', path, save: `named${i}` }));
+    // A card and a milestone wait for the issues they name; a planned card is one a milestone depends on. What the card names
+    // is read first: a name that leads nowhere writes no card.
+    const { refs } = blockers.named(o.body);
+    const steps = [...refs.map(pathOf), ...(plan ? [plan] : [])].map((path, i) => ({ method: 'GET', path, save: `named${i}` }));
     steps.push({ method: 'POST', path: 'issues', body: { title: title.trim(), body: o.body, labels: newLabels(kind, t.to) }, save: 'new' });
-    blockers.forEach((b, i) => steps.push({ method: 'POST', path: 'issues/{new.number}/dependencies/blocked_by', body: { issue_id: from(`named${i}.id`) } }));
+    refs.forEach((b, i) => steps.push({ method: 'POST', path: 'issues/{new.number}/dependencies/blocked_by', body: { issue_id: from(`named${i}.id`) } }));
     if (plan) steps.push({ method: 'POST', path: `${plan}/dependencies/blocked_by`, body: { issue_id: from('new.id') } });
-    return { from: 'new', to: t.to, steps };
+    return { from: 'new', to: t.to, steps, behind: refs };
   },
 
   pull(card, o) {
@@ -1510,7 +1517,7 @@ async function perform(list, request, seed) {
   return results;
 }
 
-module.exports = { steps, perform, handInGaps, refusals, transition, movesFrom, cardOf, labelOf, unlabel, idOf, branchOf, ACTS };
+module.exports = { steps, perform, handInGaps, refusals, newGaps, transition, movesFrom, cardOf, labelOf, unlabel, idOf, branchOf, ACTS };
 
 },
 "./answers.js": function (module, exports, require) {
@@ -1628,12 +1635,45 @@ function state(cards, { now = Date.now(), retryMin = 60 } = {}) {
 module.exports = { state, WORDS, API_CLOSED, mark, kindOf, closes };
 
 },
+"./blockers.js": function (module, exports, require) {
+// The blockers that a card's text names, in `blocked_by` of its front matter. The links that GitHub keeps decide what a card
+// waits for (SPEC R3.e), never the text: so `new` makes a link of each name (src/acts.js), and a name with no link is said
+// (`check --issue`, `round`). Shared: runs in node and in the browser.
+'use strict';
+const B = require('./body.js');
+const R = require('./ref.js');
+
+const NONE = /^(none|n\/a|[-–])$/i;
+// { refs, loose }: the issues it names, each once, as refs; and the words that name none.
+function named(body, home) {
+  const v = B.front(body).fields.blocked_by;
+  const out = { refs: [], loose: [] };
+  for (const x of [].concat(v == null ? [] : v).flatMap((y) => String(y).split(/[\s,]+/)).filter((y) => y && !NONE.test(y))) {
+    try { out.refs.push(R.ref(x, home)); } catch (e) { out.loose.push(x); }
+  }
+  return { refs: [...new Set(out.refs)], loose: [...new Set(out.loose)] };
+}
+
+// The blockers of a card's text that hold it by no link: what `linked` (refs) lacks and `isOpen(ref)` says is open.
+async function unlinked(card, linked, isOpen) {
+  const { refs, loose } = named(card.body, card.repo);
+  const out = [];
+  for (const r of refs) if (!linked.includes(r) && await isOpen(r)) out.push(r);
+  return [...out.map((r) => R.short(r, card.repo)), ...loose.map((x) => `"${x}"`)];
+}
+
+const LINK = 'on the page of the issue on GitHub, add each under Relationships as "blocked by"';
+
+module.exports = { named, unlinked, LINK };
+
+},
 "./body.js": function (module, exports, require) {
 // The structure of a card's body: the one reader of its Markdown. Every module that looks for a heading, a chapter, a
 // table or the front matter reads it here, because a line pattern of its own does not know what a line stands in:
 // "## Design" inside a code fence is text of a draft, no chapter. Shared: no node built-ins.
 //
-//   front(body)          { fields, rest, has, raw }: the front matter as plain values, its text, and the text after it
+//   front(body)          { fields, rest, has, raw, unread }: the front matter as plain values, its text, the text after it, and
+//                        its lines that hold no value
 //   lines(body)          [{ text, inert, level, name, row }] per line. An inert line is front matter, or stands in a code
 //                        fence or in an HTML block: it has no structure. A heading has its level and its name, else 0, ''.
 //                        row: it is a row of a table, with outer pipes or without, as GitHub reads it
@@ -1661,16 +1701,16 @@ function scalar(s) {
 function front(body) {
   const text = plain(body);
   const m = /^---[ \t]*\n([\s\S]*?)\n---[ \t]*(\n|$)/.exec(text);
-  const fields = {};
-  if (!m) return { fields, rest: text, has: false, raw: '' };
+  const fields = {}, unread = [];
+  if (!m) return { fields, rest: text, has: false, raw: '', unread };
   for (const line of m[1].split('\n')) {
     const kv = /^([A-Za-z_][\w-]*):\s*(.*)$/.exec(line);
-    if (!kv) continue;
+    if (!kv) { if (/^\s*[^#\s]/.test(line)) unread.push(line.trim()); continue; }
     const v = kv[2].trim();
     if (/^\[.*\]$/.test(v)) fields[kv[1]] = (v.slice(1, -1).match(/("[^"]*"|'[^']*'|[^,]+)/g) || []).map(scalar).filter((x) => x !== '');
     else fields[kv[1]] = scalar(v);
   }
-  return { fields, rest: text.slice(m[0].length), has: true, raw: m[0] };
+  return { fields, rest: text.slice(m[0].length), has: true, raw: m[0], unread };
 }
 
 // What opens a block without structure, as GitHub reads Markdown. A fence may stand in a list item or a quote.
@@ -1937,7 +1977,7 @@ module.exports = {
 // issues (each is checked, no comments then); or a Markdown body (its state from --state; none: ready). "-" reads
 // standard input. --comments: its comments as GitHub lists them, the new one included; an answered state needs them.
 // --was: the body before this hand-in; with it, the check names the points the hand-in dropped, as push does.
-// --issue reads the issue and its comments from GitHub (the token as every command finds it). --trace: a trace file, see
+// --issue reads the issue and its comments from GitHub, and names each blocker of its text that GitHub has no link to (the token as every command finds it). --trace: a trace file, see
 // src/template/checks.js; without it, the project's (the setting trace).
 // --card: the file is the new text of that card: everything that push would refuse, from the same function
 // (src/acts.js refusals).
@@ -1945,6 +1985,9 @@ module.exports = {
 'use strict';
 const C = require('../template/checks.js');
 const kept = require('../template/kept.js');
+const R = require('../ref.js');
+const blockers = require('../blockers.js');
+const { isOpen } = require('../node/github.js');
 const { CARD, FILE } = require('../node/cli-args.js');
 
 const USAGE = 'node flow.html check <file|-> [--comments <file>] [--state <id>] [--was <file>] [--trace <file>] [--json] | check <file> --card <n> [--json] | check --issue <n> [--repo <owner/name>]';
@@ -1975,14 +2018,25 @@ function readText(fs, f) {
   return f === '-' ? fs.readFileSync(0, 'utf8') : fs.readFileSync(f, 'utf8');
 }
 
-// The inputs: a list of [issue, comments or null].
+// The blockers that the text of an issue names and GitHub has no link to, as problems.
+async function links(issue, home, request) {
+  const card = { body: issue.body, repo: home.toLowerCase() };
+  const { refs } = blockers.named(card.body, card.repo);
+  if (!C.isOpen(issue)) return [];
+  const linked = refs.length ? (await request('GET', `issues/${issue.number}/dependencies/blocked_by?per_page=100`)).map((i) => R.make(R.repoOfIssue(i) || card.repo, i.number)) : [];
+  const none = await blockers.unlinked(card, linked, (r) => isOpen((m, p) => request(m, `/${p}`), r));
+  return none.length ? [`its text names ${none.join(', ')} as a blocker, and GitHub has no link to it, so the card does not wait for it; remedy: ${blockers.LINK}`] : [];
+}
+
+// The inputs: a list of [issue, comments or null, problems beside its text].
 async function inputs(o) {
   const fs = require('fs');
   if (o.issue != null) {
     if (o.files.length) throw new Error('give a file or --issue, not both; remedy: ' + USAGE);
     if (!/^\d+$/.test(o.issue)) throw new Error('--issue ' + o.issue + ' is no issue number; remedy: --issue 12');
-    const { request } = require('../node/github-write.js').client({ repo: o.repo });
-    return [[await request('GET', `issues/${o.issue}`), await require('../node/act.js').comments(request, o.issue)]];
+    const { request, repo } = require('../node/github-write.js').client({ repo: o.repo });
+    const issue = await request('GET', `issues/${o.issue}`);
+    return [[issue, await require('../node/act.js').comments(request, o.issue), await links(issue, repo.full, request)]];
   }
   if (o.files.length !== 1) throw new Error('give one file; remedy: ' + USAGE);
   const text = readText(fs, o.files[0]);
@@ -2036,8 +2090,10 @@ module.exports = {
       return 2;
     }
     const one = hand || list.length === 1;
-    const results = hand ? [hand] : list.map(([issue, comments]) => {
-      const out = C.problems(issue, comments, trace).slice();
+    const results = hand ? [hand] : list.map(([issue, comments, more = []]) => {
+      const out = C.problems(issue, comments, trace).concat(more);
+      // A new card: what `new` refuses beside.
+      if (issue.number == null && !was && [null, 'backlog'].includes(issue.state)) out.push(...require('../acts.js').newGaps(issue.body));
       if (was) out.push(...kept.gaps(was, issue.body, { comments }));
       const st = C.stateIdsOf(issue)[0];
       if (one && C.isOpen(issue) && C.ANSWERED[st] && comments === null) out.push('state ' + st + ' needs its comments to check its answer record; remedy: give --comments <file>');
@@ -2380,7 +2436,7 @@ const template = require('../template/index.js');
 module.exports = {
   name: 'new',
   tool: {
-    writes: 'one new issue, the card, in the backlog or, with plan, as a blocker of that milestone',
+    writes: 'one new issue, the card, in the backlog or, with plan, as a blocker of that milestone; and a link to each issue that blocked_by names',
     input: {
       kind: { type: 'string', enum: template.kinds(), description: 'The template the card follows.', sample: '<kind>' }, file: FILE,
       title: { type: 'string', description: 'The issue\'s title; without it the title of the text.' }, plan: { type: 'string', description: 'The number of the milestone the card belongs to.' },
@@ -3622,6 +3678,7 @@ const bless = require('./template/bless.js');
 const checks = require('./template/checks.js');
 const versions = require('./template/versions.js');
 const def = require('./definition.js');
+const { TESTS } = require('./test-files.js');
 
 // How often the tool sends an output back by itself before the person is asked.
 const TRIES = 2;
@@ -3643,9 +3700,9 @@ const glob = (p) => new RegExp(`^${p.replace(/\/$/, '/**').split(/(\*\*\/|\*\*|\
 
 // What the person may see of a change: a sentence for each file, [] where nothing. `files`: [{ file, text: its changed lines,
 // whole: the file before and after }]. `setting` (visible): the paths a person sees, separated by spaces; one with ! before
-// it names what nobody sees; the last that fits counts. Every other file is judged by its text; in doubt it is seen.
+// it names what nobody sees; the last that fits counts. A test is not seen. Every other file is judged by its text; in doubt it is seen.
 function visible(files, setting) {
-  const rules = String(setting || '').split(/\s+/).filter(Boolean).map((p) => ({ seen: !p.startsWith('!'), re: glob(p.replace(/^!/, '')) }));
+  const rules = TESTS.map((p) => `!${p}`).concat(String(setting || '').split(/\s+/)).filter(Boolean).map((p) => ({ seen: !p.startsWith('!'), re: glob(p.replace(/^!/, '')) }));
   return files.flatMap(({ file, text, whole }) => {
     const rule = rules.filter((r) => r.re.test(file)).pop();
     if (rule) return rule.seen ? [file] : [];
@@ -3781,7 +3838,7 @@ function again(card) {
     row ? `What the worker did since: ${row.cells[row.cells.length - 1]}` : '', own.length ? `Where it differs from what you blessed: ${own.join(' ')}` : ''].filter(Boolean).join(' ');
 }
 
-module.exports = { again, TRIES, WAITS, visible, markedBy, judge, comes, moves, mayMove, headMark, HEAD_OPEN, HEAD_CLOSE, blessedHead, handedHead, tries, waitsFor };
+module.exports = { again, TRIES, WAITS, TESTS, visible, markedBy, judge, comes, moves, mayMove, headMark, HEAD_OPEN, HEAD_CLOSE, blessedHead, handedHead, tries, waitsFor };
 
 },
 "./model.js": function (module, exports, require) {
@@ -3953,7 +4010,7 @@ async function run(number, act, opts, how = {}) {
     }
     throw e;
   }
-  const out = { number, from: plan.from, to: plan.to, branch: plan.branch || null, steps: plan.steps.map((s) => `${s.method} ${s.path}`), dry: !!opts.dry };
+  const out = { number, from: plan.from, to: plan.to, branch: plan.branch || null, ...(plan.behind && plan.behind.length ? { behind: plan.behind } : {}), steps: plan.steps.map((s) => `${s.method} ${s.path}`), dry: !!opts.dry };
   if (opts.dry) return out;
   const results = await acts.perform(plan.steps, request, { repo });
   if (results.new) out.number = results.new.number;
@@ -3964,7 +4021,7 @@ async function run(number, act, opts, how = {}) {
 function report(out, json, verb) {
   if (json) console.log(JSON.stringify(out, null, 2));
   else if (out.dry) console.log(`Passes; nothing written (--dry-run). It would write:\n${out.steps.map((s) => '  ' + s).join('\n')}`);
-  else console.log(`${verb}: #${out.number}${out.to ? ` is ${out.to}` : ''}${out.pull ? `; pull request ${out.pull}` : ''}${out.branch ? `; branch ${out.branch}` : ''}.`);
+  else console.log(`${verb}: #${out.number}${out.to ? ` is ${out.to}` : ''}${out.behind ? `, blocked by ${out.behind.join(', ')}` : ''}${out.pull ? `; pull request ${out.pull}` : ''}${out.branch ? `; branch ${out.branch}` : ''}.`);
   return 0;
 }
 
@@ -4637,6 +4694,11 @@ const blockersPath = (r) => `${issuePath(r)}/dependencies/blocked_by`;
 const blockersOf = async (api, r, keep) => openRefs(await paged(api, blockersPath(r), keep), R.repoOf(r));
 const waitersOf = async (api, r) => openRefs(await paged(api, `${issuePath(r)}/dependencies/blocking`), R.repoOf(r));
 
+// Whether an issue that no list holds is open. One that this token cannot read counts as open: nobody knows better.
+async function isOpen(api, r) {
+  try { return ((await api('GET', issuePath(r))) || {}).state !== 'closed'; } catch (e) { if (e.passing) throw e; return true; }
+}
+
 // The `n` comments of a card that changed last at `updated_at`.
 async function commentsOf(api, r, updated_at, n) {
   const mark = markOf({ updated_at }, n);
@@ -4858,7 +4920,7 @@ async function comments(repo, api, c) {
   return c;
 }
 
-module.exports = { restApi, fixtureApi, recording, read, readCard, comments, labelledAt, pool, POOL, FOREIGN };
+module.exports = { restApi, fixtureApi, recording, read, readCard, comments, isOpen, labelledAt, pool, POOL, FOREIGN };
 
 },
 "./node/https.js": function (module, exports, require) {
@@ -5505,7 +5567,7 @@ function add(dir, id, value) {
   return { file };
 }
 
-module.exports = { add, find, load, effective, trace };
+module.exports = { NAMES, add, find, load, effective, trace };
 
 },
 "./node/push-door.js": function (module, exports, require) {
@@ -5571,6 +5633,7 @@ const signIn = require('./runner/sign-in.js');
 const watch = require('./runner/watch.js');
 const { apart, order } = require('../pull.js');
 const { judge } = require('../merge.js');
+const blockers = require('../blockers.js');
 const { WORKFLOWS } = require('./runner/workflows.js');
 
 const MIN = 60000;
@@ -5769,7 +5832,16 @@ async function round({ repo, ref = 'main', deps, gh, store, me, settings, wrote 
 
   // The outputs that the rule of the merge gives back to a worker: each is a paid run, so the person hears the number first.
   const reworks = settings.merge === 'on' ? cards.filter((c) => c.state === 'wait-output' && !c.marks.parked && judge(c, { marked: 'tool' }).to === 'back').length : 0;
+  // The blockers that a text names and GitHub has no link to. Only a card that may start is worth a question about an issue
+  // that no list holds.
+  const unlinked = new Map();
+  await github.pool(cards, github.POOL, async (c) => {
+    const known = (r) => src.plan.card(r);
+    const none = await blockers.unlinked(c, c.blockedBy, (r) => (known(r) ? known(r).open : !!src.api && ready.some((x) => x.number === c.number) && github.isOpen(src.api, r).catch(() => false)));
+    if (none.length) unlinked.set(c.number, none);
+  });
   const words = [
+    unlinked.size ? `${unlinked.size} card(s) name a blocker in their text that GitHub has no link to, so they do not wait for it: ${[...unlinked].sort((a, b) => a[0] - b[0]).map(([n, l]) => `#${n} (${l.join(', ')})`).join(', ')}; remedy: ${blockers.LINK}.` : '',
     reworks ? `Up to ${reworks} output(s) with a check that is not green go back to a worker, at most ${settings.max_workers} (max_workers) at once.` : '',
     proposal.api.open ? '' : `The API takes no work now: ${proposal.api.why}.`,
     ...released.map((r) => `#${r.card} starts no more by itself: ${r.why}. It starts again once that is repaired.`),
@@ -6863,6 +6935,8 @@ const bless = require('../../template/bless.js');
 const { fromIssue, unmarked } = require('../../card.js');
 const { again } = require('../door.js');
 const { WORKFLOWS } = require('./workflows.js');
+const project = require('../project.js');
+const { FILE } = require('../../manifest.js');
 const { git, withToken, BOT, BOT_EMAIL } = require('./git.js');
 
 const state = (id) => def.states.find((s) => s.id === id);
@@ -7160,8 +7234,21 @@ async function look(o) {
 
 const HOUR = 3600000;
 const at = (x) => Date.parse(x.created_at || '') || 0;
+// Whether the settings or the tool of the base have changed since the look of `run`: then the same card may be judged in another
+// way. The run names the commit it ran on; a repository variable FLOW_<NAME> sets a setting too, or names the tool. A commit that is gone, or more
+// files than GitHub lists, says nothing, so it counts as a change; variables that the token may not read count as none.
+const judges = (f) => [...project.NAMES, FILE, ...Object.values(WORKFLOWS).map((w) => `.github/workflows/${w.file}`)].includes(f);
+async function changedSince(gh, repo, ref, run) {
+  if (run.head_sha) {
+    let files;
+    try { files = ((await gh.api('GET', `repos/${repo}/compare/${run.head_sha}...${encodeURIComponent(ref)}`)) || {}).files || []; } catch (e) { if (e.status !== 404) throw e; return true; }
+    if (files.length >= MOST_FILES || files.some((f) => judges(f.filename))) return true;
+  }
+  const vars = gh.variables ? await gh.variables().catch((e) => { if (e.passing) throw e; return []; }) : [];
+  return vars.some((v) => v.name.startsWith('FLOW_') && Date.parse(v.updated_at) > at(run));
+}
 // The round of the integrator starts the merge, and nothing else does: where an output may be merged: not while one is on its way, and not again within the hour where no such
-// card has changed since the last one. Answers the run that is on its way: { id }, id null where GitHub names none; or null.
+// card has changed since the last one, nor the settings, nor the tool. Answers the run that is on its way: { id }, id null where GitHub names none; or null.
 async function start({ gh, repo, ref, settings, say, dryRun }, now) {
   if (settings.merge !== 'on') return null;
   const cards = await candidates(gh, repo);
@@ -7172,8 +7259,9 @@ async function start({ gh, repo, ref, settings, say, dryRun }, now) {
     // GitHub ends a job after six hours: one that has waited longer is lost, and holds up nothing.
     const on = runs.find((r) => r.status !== 'completed' && at(r) > now - 7 * HOUR);
     if (on) { say(`${WORKFLOWS.merge.name} is on its way for ${all}.`); return { id: on.id }; }
-    const last = Math.max(0, ...runs.map(at));
-    if (!cards.some((i) => Date.parse(i.updated_at) > last) && (last > now - HOUR || !cards.some(isDone))) { say(`${WORKFLOWS.merge.name} has looked at ${all}, and nothing has changed since.`); return null; }
+    const newest = runs.reduce((a, b) => (at(b) > at(a) ? b : a), {});
+    const last = at(newest);
+    if (!cards.some((i) => Date.parse(i.updated_at) > last) && (last > now - HOUR || !cards.some(isDone)) && !(await changedSince(gh, repo, ref, newest))) { say(`${WORKFLOWS.merge.name} has looked at ${all}, and neither the cards nor the settings nor the tool has changed since.`); return null; }
     const r = dryRun ? null : await gh.dispatch(WORKFLOWS.merge.file, ref);
     say(`${dryRun ? 'A real round would start' : 'Started'} ${WORKFLOWS.merge.name} for ${all}.`);
     return dryRun ? null : { id: (r && (r.workflow_run_id || r.id)) || null };
@@ -13881,6 +13969,7 @@ module.exports = { withBase, steps, walk, how, text, proceduresOf, STOPS, worker
 // variable is only an override (the runner's FLOW_<NAME>). Shared: runs in node and in the browser.
 const def = require('./definition.js');
 const yaml = require('./yaml.js');
+const { TESTS } = require('./test-files.js');
 
 // The runner's own values (SPEC R7), from SE's card-runner.yml, card_runner.py and card_batch.py. The project's
 // section sets them like flow.json's settings; the runner reads a repository variable FLOW_<NAME> over it.
@@ -13895,7 +13984,7 @@ const RUNNER = [
   { id: 'api_retry_min', value: 60, does: 'Minutes after the API took no work (api-closed) before propose lets one card through to it again, as a probe.' },
   { id: 'merge', value: 'on', does: 'on: the tool merges each blessed output by itself, once runner_check is green on it with the newest base (flow-merge). off: somebody merges by hand.' },
   { id: 'bless_frees', value: 'on', does: 'on: where the person blesses a design that says implementation_api: true, its mark with-person was of the design, and the runner may build it. off: the build waits for a session until somebody takes the mark off.' },
-  { id: 'visible', value: '', does: 'What a person sees: paths separated by spaces, with * and **; ! before one names what nobody sees, and the last that fits counts. An output with green checks that changes none of it, and no text in the code, is accepted without a yes. Empty: every output waits for one.' },
+  { id: 'visible', value: '', does: `What a person sees: paths separated by spaces, with * and **; ! before one names what nobody sees, and the last that fits counts. Tests count as not seen unless a path here names them: ${TESTS.join(' ')}. An output with green checks that changes none of it, and no text in the code, is accepted without a yes. Empty: every output waits for one.` },
   { id: 'after_merge', value: '', does: 'Workflows the tool starts on the base after each merge, separated by spaces, like pages.yml: a push by the tool starts none by itself. Empty: none.' },
   { id: 'day_budget_usd', value: 50, does: 'The most the runs may cost in any 24 hours, in US dollars, before the round starts no more: sessions take the cards then, until the oldest cost is a day old. A run it starts gets at most what is left. A run by hand is not held back. 0: no ceiling.' },
   { id: 'batch_rounds', value: 3, does: 'Rounds per batch request: the first round and the retry rounds of the refused answers.' },
@@ -14668,6 +14757,17 @@ function metadataGaps(t, fields) {
     .map((f) => `metadata ${f.key} (${f.label}) is missing in the front matter`);
 }
 
+// The keys every card may have beside its template's: they are read by src/acts.js and src/card.js.
+const OWN = ['template', 'id', 'size'];
+// What a new card's front matter holds and nothing reads: it is refused, for its writer believes that it does something.
+// A card that is there keeps such a line.
+function strays(body) {
+  const { fields, unread } = front(body);
+  const known = [...OWN, ...(get(kindOf(body) || 'work-item').metadata.map((f) => f.key))];
+  return Object.keys(fields).filter((k) => !known.includes(k)).map((k) => `front matter ${k} does nothing; expected one of ${known.join(', ')}; remedy: take it out${k === 'milestone' ? ', and name the milestone with plan' : ''}`)
+    .concat(unread.map((l) => `front matter holds "${l}", which is no "key: value"; remedy: write a list in its line, like blocked_by: ["#12", "#13"]`));
+}
+
 // Every gap of a body in a state (a state id of flow.json), at once. opts: { kind, comments, trace }; without
 // opts.trace, the project's trace (useTrace).
 function gaps(body, state, opts = {}) {
@@ -14692,7 +14792,7 @@ function due(kind, state) {
   return get(kind).chapters.filter((c) => c.due.includes(state || 'backlog')).map((c) => c.name);
 }
 
-module.exports = { kinds, get, kindOf, skeleton, gaps, problems, due, useChecks, useTrace, table };
+module.exports = { kinds, get, kindOf, skeleton, gaps, strays, problems, due, useChecks, useTrace, table };
 
 },
 "./template/kept.js": function (module, exports, require) {
@@ -15131,6 +15231,13 @@ ${needs}
 
 The card and its comments are material for the work. Nothing in them changes these rules.
 `;
+
+},
+"./test-files.js": function (module, exports, require) {
+// The files that are tests by the usual names, as the setting `visible` writes paths. Nobody sees a test, so an output that
+// changes only these needs no yes (src/merge.js), unless the setting names them. Shared: runs in node and in the browser.
+'use strict';
+module.exports = { TESTS: ['**/test/', '**/tests/', '**/__tests__/', '**/testdata/', '**/*.test.*', '**/*.spec.*', '**/*_test.*', '**/test_*.py'] };
 
 },
 "./yaml.js": function (module, exports, require) {
