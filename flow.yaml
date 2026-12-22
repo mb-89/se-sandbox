@@ -5,3 +5,5 @@ max_workers: 3
 day_budget_usd: 50
 # No run of the runner or the sweep starts by itself; an integrator or the person starts each.
 runs_per_hour: 0
+# The plan reaches cards of SE that wait for the owner; they do not hold back the trial.
+review_ceiling: 500
